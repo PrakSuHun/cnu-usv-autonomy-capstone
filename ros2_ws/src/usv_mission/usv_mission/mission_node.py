@@ -27,12 +27,14 @@ CAM_HFOV = 1.3962634   # 80°, vrx wamv_camera.xacro
 class ObstacleAvoider:
     """LaserScan(선체 좌표 극좌표 히스토그램) 기반의 VFH 식 방향 선택."""
 
-    def __init__(self, lookahead, half_width, slow_dist, max_turn_deg=90, step_deg=5):
+    def __init__(self, lookahead, half_width, slow_dist, danger_dist=6.0, max_turn_deg=90, step_deg=5):
         self.lookahead = lookahead
         self.half_width = half_width
         self.slow_dist = slow_dist
+        self.danger = danger_dist
         self.cands = [math.radians(d) for d in range(-max_turn_deg, max_turn_deg + 1, step_deg)]
         self.prev = 0.0
+        self.last_clear = float('inf')
 
     def choose(self, scan: LaserScan, goal_bearing):
         """goal_bearing: 선체 기준 목표 방위(rad). 반환 (선택 방위, 그 방향 여유거리)."""
@@ -53,11 +55,14 @@ class ObstacleAvoider:
                 if along > 0 and lateral < self.half_width:
                     clear = min(clear, along)
             cost = abs(wrap_angle(th - goal_bearing)) + 0.15 * abs(th - self.prev)
-            if clear < self.lookahead:
-                cost += 3.0 + (self.lookahead - clear) * 0.4
+            if clear < self.danger:
+                cost += 4.0 + (self.danger - clear) * 0.5          # 임박: 강하게 배제
+            elif clear < self.lookahead:
+                cost += 1.2 * (self.lookahead - clear) / (self.lookahead - self.danger)   # 멀리: 완만한 패널티
             if cost < best_cost:
                 best, best_cost, best_clear = th, cost, clear
         self.prev = best
+        self.last_clear = best_clear
         return best, best_clear
 
     def front_min(self, scan: LaserScan, half_angle_deg=20.0):
@@ -93,6 +98,7 @@ class MissionNode(Node):
         d('avoid_half_width', 3.5)
         d('avoid_slow_distance', 10.0)
         d('emergency_distance', 3.0)
+        d('avoid_danger_distance', 6.0)
         # 경로
         d('waypoints', [0.0, 0.0])            # [x0,y0,x1,y1,...]
         d('station_point', [0.0, 0.0])
@@ -122,7 +128,8 @@ class MissionNode(Node):
         self.wp_radius = g('waypoint_radius')
         self.undock_dist, self.undock_speed = g('undock_reverse_distance'), g('undock_reverse_speed')
         self.emergency = g('emergency_distance')
-        self.avoider = ObstacleAvoider(g('avoid_lookahead'), g('avoid_half_width'), g('avoid_slow_distance'))
+        self.avoider = ObstacleAvoider(g('avoid_lookahead'), g('avoid_half_width'), g('avoid_slow_distance'),
+                                       g('avoid_danger_distance'))
 
         wp = g('waypoints')
         self.waypoints = [(wp[i], wp[i + 1]) for i in range(0, len(wp) - 1, 2)]
@@ -398,6 +405,7 @@ class MissionNode(Node):
             'yaw_deg': round(math.degrees(self.pose[2]), 1),
             'v_cmd': round(v, 2), 'r_cmd': round(r, 2),
             'wp_idx': self.wp_idx, 'bay': self.chosen_bay, 'votes': self.bay_votes,
+            'clear': round(min(self.avoider.last_clear, 99.0), 1),
         }
         if self.state == 'STATION':
             s['station_err'] = round(self.dist_to(self.station), 2)

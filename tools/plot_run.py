@@ -4,8 +4,8 @@
 사용법: python3 tools/plot_run.py output/run3_status.csv media/trajectory.png
 코스 요소(부두, 부표, 위치 유지 링, 도크)는 tools/gen_world.py 의 배치와 동일하게 그린다.
 """
-import json
 import math
+import re
 import sys
 
 import matplotlib
@@ -20,25 +20,30 @@ COLORS = {'WAIT': '#9e9e9e', 'UNDOCK': '#7b1fa2', 'TRANSIT': '#1976d2', 'STATION
           'TO_DOCK': '#0097a7', 'ALIGN': '#e64a19', 'APPROACH': '#c62828', 'DOCKED': '#2e7d32'}
 
 
+_FIELD = re.compile(r'"(state|elapsed|x|y|yaw_deg|station_err|bay)":\s*("?[-\w.]+"?)')
+
+
 def load(path):
+    """상태 JSON 기록을 읽는다. `ros2 topic echo --csv` 가 128자에서 잘라 놓은 줄도 정규식으로 복구."""
     rows = []
     for line in open(path, encoding='utf-8'):
-        line = line.strip()
-        if not line:
+        if '"state"' not in line:
             continue
-        # --csv 는 문자열 필드를 그대로 쓰므로 첫 '{' 부터 마지막 '}' 까지가 JSON
-        s, e = line.find('{'), line.rfind('}')
-        if s < 0 or e < 0:
-            continue
-        try:
-            rows.append(json.loads(line[s:e + 1].replace("'", '"')))
-        except json.JSONDecodeError:
-            continue
+        row = {}
+        for k, v in _FIELD.findall(line):
+            v = v.strip('"')
+            try:
+                row[k] = float(v) if k not in ('state', 'bay') else v
+            except ValueError:
+                row[k] = v
+        if {'state', 'elapsed', 'x', 'y'} <= row.keys():
+            if rows and row['elapsed'] < rows[-1]['elapsed'] - 1.0:
+                rows = []           # 기록기가 여러 실행에 걸쳐 돌았으면 마지막 실행만 사용
+            rows.append(row)
     return rows
 
 
 def buoy_positions():
-    import re
     xml = gw.buoys()
     return [(float(a), float(b)) for a, b in re.findall(r'<pose>([-\d.]+) ([-\d.]+) 0', xml)]
 
@@ -63,7 +68,7 @@ def draw_course(ax):
     xs, ys = zip(w(5, -1), w(7, -1), w(7, 19), w(5, 19))
     ax.fill(xs, ys, fc='#90a4ae', ec='#37474f', label='도크 (3 베이)')
     for i, (shape, color) in gw.PLACARDS.items():
-        px, py = w(5.75, gw.bay_y(i) if hasattr(gw, 'bay_y') else [3, 9, 15][i - 1])
+        px, py = w(5.75, [3, 9, 15][i - 1])
         ax.plot(px, py, 's', c=color, ms=7, mec='k')
         ax.annotate(f'bay{i}', (px, py), textcoords='offset points', xytext=(4, 4), fontsize=7)
 

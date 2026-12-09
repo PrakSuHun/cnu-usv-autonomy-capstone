@@ -41,10 +41,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     mesa-utils libgl1-mesa-dri libegl1-mesa libglu1-mesa \
     xvfb x11-utils x11-xserver-utils dbus-x11 \
     xfce4 xfce4-terminal tigervnc-standalone-server novnc websockify \
-    ffmpeg python3-opencv python3-numpy python3-scipy python3-yaml \
+    ffmpeg python3-opencv python3-numpy python3-scipy python3-yaml fonts-nanum \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pip3 install --no-cache-dir "setuptools==58.2.0" transforms3d shapely
+RUN pip3 install --no-cache-dir "setuptools==58.2.0" transforms3d shapely matplotlib
 
 # ---------- 사용자 ----------
 ARG USER=cnu

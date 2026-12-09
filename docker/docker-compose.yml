@@ -13,6 +13,7 @@ services:
       - ../output:/home/cnu/output          # 영상/로그 결과물
       - ./entrypoint.sh:/home/cnu/entrypoint.sh:ro   # 수정 즉시 반영
       - ../scripts:/home/cnu/scripts:ro     # stop_sim.sh, record_demo.sh
+      - ../tools:/home/cnu/tools:ro         # plot_run.py 등
     environment:
       - VNC_GEOMETRY=1600x900
     stdin_open: true
