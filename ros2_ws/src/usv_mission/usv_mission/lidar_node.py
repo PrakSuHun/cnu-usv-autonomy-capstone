@@ -39,10 +39,13 @@ class LidarNode(Node):
         self.get_logger().info('lidar_node 시작 (PointCloud2 → /usv/scan)')
 
     def on_cloud(self, msg: PointCloud2):
-        pts = point_cloud2.read_points_numpy(msg, field_names=('x', 'y', 'z'), skip_nans=True)
+        # 필드 dtype 이 섞여 있어(ring 등) read_points_numpy 는 못 쓰고 구조화 배열로 읽는다
+        pts = point_cloud2.read_points(msg, field_names=('x', 'y', 'z'), skip_nans=True)
         if pts.size == 0:
             return
-        x, y, z = pts[:, 0], pts[:, 1], pts[:, 2]
+        x = np.asarray(pts['x'], dtype=np.float32)
+        y = np.asarray(pts['y'], dtype=np.float32)
+        z = np.asarray(pts['z'], dtype=np.float32)
         r = np.hypot(x, y)
         keep = (z > self.z_min) & (z < self.z_max) & (r > self.min_r) & (r < self.max_r)
         x, y, r = x[keep], y[keep], r[keep]

@@ -80,10 +80,14 @@ ENV GZ_VERSION=garden \
     ROS_DOMAIN_ID=0 \
     ROS_LOCALHOST_ONLY=1
 
-RUN echo 'source /opt/ros/humble/setup.bash' >> ~/.bashrc \
- && echo 'source ~/vrx_ws/install/setup.bash' >> ~/.bashrc \
- && echo '[ -f ~/ros2_ws/install/setup.bash ] && source ~/ros2_ws/install/setup.bash' >> ~/.bashrc \
- && echo 'export GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:$HOME/ros2_ws/src/usv_worlds/models:$HOME/ros2_ws/src/usv_worlds/worlds' >> ~/.bashrc
+# 대화형(.bashrc)·비대화형(BASH_ENV, docker exec bash -c) 모두에서 ROS 환경이 잡히도록 한 파일로 모은다
+RUN printf '%s\n' \
+      'source /opt/ros/humble/setup.bash' \
+      'source $HOME/vrx_ws/install/setup.bash' \
+      '[ -f $HOME/ros2_ws/install/setup.bash ] && source $HOME/ros2_ws/install/setup.bash' \
+      > ~/.ros_env \
+ && echo 'source ~/.ros_env' >> ~/.bashrc
+ENV BASH_ENV=/home/cnu/.ros_env
 
 COPY --chown=${USER}:${USER} entrypoint.sh /home/${USER}/entrypoint.sh
 RUN chmod +x /home/${USER}/entrypoint.sh

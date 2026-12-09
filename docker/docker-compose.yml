@@ -11,8 +11,9 @@ services:
     volumes:
       - ../ros2_ws:/home/cnu/ros2_ws        # 우리 코드 (호스트와 공유)
       - ../output:/home/cnu/output          # 영상/로그 결과물
+      - ./entrypoint.sh:/home/cnu/entrypoint.sh:ro   # 수정 즉시 반영
+      - ../scripts:/home/cnu/scripts:ro     # stop_sim.sh, record_demo.sh
     environment:
-      - VNC_PASSWORD=usv2026
       - VNC_GEOMETRY=1600x900
     stdin_open: true
     tty: true

@@ -233,8 +233,8 @@ class MissionNode(Node):
         if dist > self.station_tol:
             v = clamp(0.6 * dist, 0.3, 1.2)
             b = self.bearing_to(pt)
-            if abs(b) > math.radians(90):       # 뒤에 있으면 후진으로 복귀
-                return -min(v, 0.6), clamp(-self.kp_h * wrap_angle(b - math.pi), -self.r_max, self.r_max)
+            if abs(b) > math.radians(90):       # 뒤에 있으면 후진으로 복귀 (선미가 목표 쪽으로 돌도록)
+                return -min(v, 0.6), clamp(self.kp_h * wrap_angle(b - math.pi), -self.r_max, self.r_max)
             return v * (0.4 if abs(b) > math.radians(45) else 1.0), clamp(self.kp_h * b, -self.r_max, self.r_max)
         r = 0.0 if heading is None else self.heading_cmd(heading)
         return 0.0, r

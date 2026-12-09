@@ -36,8 +36,8 @@ mission_node:
     dock_origin: [-480.0, 190.0, 1.0]     # x, y, yaw(rad) — usv_course.sdf 의 usv_dock 포즈
     dock_bay_y: [3.0, 9.0, 15.0]          # 베이1/2/3 중심선 (모델 y)
     dock_placard_x: 5.75
-    dock_standoff_x: -13.0
-    dock_inside_x: 2.5
+    dock_standoff_x: -10.0
+    dock_inside_x: 2.0
     dock_front_stop: 2.0
     target_shape: triangle                # 지정 표식: 녹색 삼각형 = 베이 2
     target_color: green
@@ -70,7 +70,7 @@ lidar_node:
 
 camera_node:
   ros__parameters:
-    min_area: 120.0
-    max_area: 60000.0
+    min_area: 40.0            # 640x360 영상에서 15 m 거리 표식 ≈ 14x19 px
+    max_area: 30000.0
     roi_bottom_ratio: 0.75
     publish_debug: true

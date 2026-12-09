@@ -27,25 +27,16 @@
         </material>
         <transparency>0.85</transparency>
       </visual>
-      <visual name="center_pole">
-        <pose>0 0 1.0 0 0 0</pose>
+      <!-- 중심 표시: 낮은 원판 (LiDAR 수면 필터 높이 아래라 장애물로 잡히지 않음) -->
+      <visual name="center_disc">
+        <pose>0 0 0.3 0 0 0</pose>
         <geometry>
-          <cylinder><radius>0.08</radius><length>2.0</length></cylinder>
+          <cylinder><radius>0.5</radius><length>0.1</length></cylinder>
         </geometry>
         <material>
           <ambient>1 0.85 0 1</ambient>
           <diffuse>1 0.85 0 1</diffuse>
           <emissive>0.3 0.25 0 1</emissive>
-        </material>
-      </visual>
-      <visual name="center_flag">
-        <pose>0.3 0 1.8 0 0 0</pose>
-        <geometry>
-          <box><size>0.6 0.02 0.4</size></box>
-        </geometry>
-        <material>
-          <ambient>1 0.85 0 1</ambient>
-          <diffuse>1 0.85 0 1</diffuse>
         </material>
       </visual>
     </link>
