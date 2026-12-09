@@ -1,0 +1,76 @@
+# 미션 파라미터. 좌표는 모두 sydney_regatta 월드 ENU (x=동, y=북, m)
+# 코스 배치는 usv_worlds/worlds/usv_course.sdf (tools/gen_world.py) 와 일치해야 한다.
+mission_node:
+  ros__parameters:
+    start_delay: 5.0
+    rate_hz: 10.0
+
+    cruise_speed: 2.0
+    approach_speed: 1.0
+    dock_speed: 0.6
+    kp_heading: 1.2
+    max_yaw_rate: 0.6
+    waypoint_radius: 4.0
+
+    # 1) 이안: 부두(베이)에서 직후진으로 빠져나오는 거리
+    undock_reverse_distance: 12.0
+    undock_reverse_speed: 0.8
+
+    # 2) 장애물 회피 (LiDAR 2D 히스토그램 기반)
+    avoid_lookahead: 16.0
+    avoid_half_width: 3.5
+    avoid_slow_distance: 10.0
+    emergency_distance: 3.0
+
+    # 부표 36개 해역을 통과하는 웨이포인트 [x0, y0, x1, y1, ...]
+    waypoints: [-540.0, 196.0,  -528.0, 226.0,  -510.0, 212.0]
+
+    # 3) 위치 유지: 반경 5 m 안에서 5 초
+    station_point: [-494.0, 212.0]
+    station_radius: 5.0
+    station_hold_sec: 5.0
+    station_tolerance: 1.5
+
+    # 4) 도킹: 도크 전방 대기점까지의 경유점, 도크 좌표계(dock_2022 모델 기준)
+    dock_waypoints: [-508.0, 194.0]
+    dock_origin: [-480.0, 190.0, 1.0]     # x, y, yaw(rad) — usv_course.sdf 의 usv_dock 포즈
+    dock_bay_y: [3.0, 9.0, 15.0]          # 베이1/2/3 중심선 (모델 y)
+    dock_placard_x: 5.75
+    dock_standoff_x: -13.0
+    dock_inside_x: 2.5
+    dock_front_stop: 2.0
+    target_shape: triangle                # 지정 표식: 녹색 삼각형 = 베이 2
+    target_color: green
+    default_bay: 2
+    align_vote_sec: 6.0
+    align_timeout_sec: 20.0
+    visual_servo_gain: 0.5
+
+controller_node:
+  ros__parameters:
+    x_u: 51.3
+    x_uu: 72.4
+    kp_v: 250.0
+    ki_v: 40.0
+    i_limit: 400.0
+    kp_r: 900.0
+    kff_r: 300.0
+    max_thrust: 1200.0
+    max_diff: 800.0
+    rate_hz: 20.0
+    cmd_timeout: 1.0
+
+lidar_node:
+  ros__parameters:
+    num_bins: 72
+    min_range: 2.0
+    max_range: 40.0
+    water_z_min: -1.2
+    z_max: 3.0
+
+camera_node:
+  ros__parameters:
+    min_area: 120.0
+    max_area: 60000.0
+    roi_bottom_ratio: 0.75
+    publish_debug: true

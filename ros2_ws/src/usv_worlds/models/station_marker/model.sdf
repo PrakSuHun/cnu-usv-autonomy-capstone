@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <!-- 위치 유지 목표점: 반경 5 m 노란 링 + 중심 기둥. 충돌 형상 없음 (배가 통과 가능) -->
+  <model name="station_marker">
+    <static>true</static>
+    <link name="link">
+      <visual name="ring_outer">
+        <pose>0 0 0.25 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>5.0</radius><length>0.08</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>1 0.85 0 0.55</ambient>
+          <diffuse>1 0.85 0 0.55</diffuse>
+          <emissive>0.4 0.3 0 1</emissive>
+        </material>
+        <transparency>0.45</transparency>
+      </visual>
+      <visual name="ring_inner_mask">
+        <pose>0 0 0.26 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>4.4</radius><length>0.1</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.35 0.6 1</ambient>
+          <diffuse>0.1 0.35 0.6 1</diffuse>
+        </material>
+        <transparency>0.85</transparency>
+      </visual>
+      <visual name="center_pole">
+        <pose>0 0 1.0 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.08</radius><length>2.0</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>1 0.85 0 1</ambient>
+          <diffuse>1 0.85 0 1</diffuse>
+          <emissive>0.3 0.25 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="center_flag">
+        <pose>0.3 0 1.8 0 0 0</pose>
+        <geometry>
+          <box><size>0.6 0.02 0.4</size></box>
+        </geometry>
+        <material>
+          <ambient>1 0.85 0 1</ambient>
+          <diffuse>1 0.85 0 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

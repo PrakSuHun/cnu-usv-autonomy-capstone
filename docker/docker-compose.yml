@@ -1,0 +1,18 @@
+services:
+  usv:
+    build: .
+    image: usv-vrx:humble
+    container_name: usv
+    hostname: usv
+    shm_size: "2gb"
+    ports:
+      - "6080:6080"   # noVNC (브라우저에서 Gazebo 화면)
+      - "5901:5901"   # VNC
+    volumes:
+      - ../ros2_ws:/home/cnu/ros2_ws        # 우리 코드 (호스트와 공유)
+      - ../output:/home/cnu/output          # 영상/로그 결과물
+    environment:
+      - VNC_PASSWORD=usv2026
+      - VNC_GEOMETRY=1600x900
+    stdin_open: true
+    tty: true
