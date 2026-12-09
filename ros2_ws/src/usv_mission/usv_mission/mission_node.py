@@ -46,15 +46,21 @@ class ObstacleAvoider:
             a += scan.angle_increment
 
         best, best_cost, best_clear = goal_bearing, float('inf'), float('inf')
+        margin = self.half_width + 1.5          # 이 안으로 스치는 장애물에는 완만한 비용
         for th in self.cands:
             clear = float('inf')
+            graze = 0.0
             for r, ang in pts:
                 d = ang - th
                 along = r * math.cos(d)
                 lateral = abs(r * math.sin(d))
-                if along > 0 and lateral < self.half_width:
+                if along <= 0:
+                    continue
+                if lateral < self.half_width:
                     clear = min(clear, along)
-            cost = abs(wrap_angle(th - goal_bearing)) + 0.15 * abs(th - self.prev)
+                elif lateral < margin and along < self.slow_dist:
+                    graze = max(graze, (margin - lateral) / (margin - self.half_width))
+            cost = abs(wrap_angle(th - goal_bearing)) + 0.15 * abs(th - self.prev) + 0.8 * graze
             if clear < self.danger:
                 cost += 4.0 + (self.danger - clear) * 0.5          # 임박: 강하게 배제
             elif clear < self.lookahead:
