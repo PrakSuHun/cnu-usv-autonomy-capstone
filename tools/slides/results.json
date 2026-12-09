@@ -1,0 +1,18 @@
+{
+  "github": "https://github.com/PrakSuHun/cnu-usv-autonomy-capstone",
+  "total_time_s": 135.0,
+  "undock_s": 17.0,
+  "transit_s": 47.0,
+  "station_s": 18.0,
+  "dock_s": 53.0,
+  "station_mean_err_m": 1.54,
+  "station_hold_s": 8.0,
+  "buoy_contacts": 4,
+  "buoy_min_dist_m": 0.96,
+  "dock_bay_selected": 2,
+  "dock_bay_correct": 2,
+  "dock_votes": 34,
+  "dock_centerline_err_m": 0.23,
+  "rtf": 0.93,
+  "video": "media/demo.mp4"
+}

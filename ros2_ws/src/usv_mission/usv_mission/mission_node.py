@@ -56,7 +56,9 @@ class ObstacleAvoider:
                 lateral = abs(r * math.sin(d))
                 if along <= 0:
                     continue
-                if lateral < self.half_width:
+                # 가까운 장애물은 선회 중 선체가 호를 그리며 스치므로 통로 폭을 더 넓게 본다
+                hw = self.half_width + (1.2 if r < 6.0 else 0.0)
+                if lateral < hw:
                     clear = min(clear, along)
                 elif lateral < margin and along < self.slow_dist:
                     graze = max(graze, (margin - lateral) / (margin - self.half_width))
@@ -231,7 +233,9 @@ class MissionNode(Node):
         if avoid and self.scan is not None:
             th, clear = self.avoider.choose(self.scan, goal_b)
             front = self.avoider.front_min(self.scan)
-            v = speed * clamp(clear / self.avoider.slow_dist, 0.3, 1.0)
+            near = self.avoider.front_min(self.scan, 60.0)      # 전방 ±60° 안 가장 가까운 장애물
+            # 선택 방향의 여유와 전방 장애물 거리 중 작은 쪽으로 감속 → 선회 반경을 줄여 스침 방지
+            v = speed * clamp(min(clear, near) / self.avoider.slow_dist, 0.25, 1.0)
             if abs(goal_b) > math.radians(60):
                 v *= 0.3        # 목표가 옆/뒤에 있으면 감속해서 제자리 선회 (전속으로 원을 그리는 것 방지)
             if front < self.emergency:
