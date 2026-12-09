@@ -55,8 +55,8 @@ def buoys(seed=2026):
     i = 0
     for r in range(ny):
         for c in range(nx):
-            x = FIELD_X[0] + c * dx + rnd.uniform(-2.2, 2.2)
-            y = FIELD_Y[0] + r * dy + rnd.uniform(-2.0, 2.0)
+            x = FIELD_X[0] + c * dx + rnd.uniform(-1.0, 1.0)
+            y = FIELD_Y[0] + r * dy + rnd.uniform(-0.8, 0.8)
             for (kx, ky), kr in KEEP_CLEAR:
                 if (x - kx) ** 2 + (y - ky) ** 2 < kr ** 2:
                     x += kr if x > kx else -kr
