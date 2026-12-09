@@ -199,7 +199,7 @@ pres.addSection({ title: '알고리즘' });
   s.addText('판단(Guidance): 상태기계 + LOS 유도 + VFH 회피', { placeholder: 'title' });
   const st = [['WAIT', '9e9e9e'], ['UNDOCK', '7b1fa2'], ['TRANSIT', '1976d2'], ['STATION', 'f9a825'], ['TO_DOCK', '0097a7'], ['ALIGN', 'e64a19'], ['APPROACH', 'c62828'], ['DOCKED', '2e7d32']];
   st.forEach(([n, col], i) => { const x = 0.6 + i * 1.55; box(s, x, 1.5, 1.35, 0.6, col, n, { fs: 12 }); if (i < 7) arrow(s, x + 1.35, 1.8, x + 1.55, 1.8); });
-  const desc = ['', '직후진 12 m', 'WP 3개, 회피', '반경 5 m·8 s', '도크 전방 10 m', '헤딩 정렬·투표', '중심선 LOS·서보', 'x≥1.3 m 정지'];
+  const desc = ['', '직후진 12 m', 'WP 4개, 회피', '반경 5 m·8 s', '도크 전방 10 m', '헤딩 정렬·투표', '중심선 LOS·서보', 'x≥1.3 m 정지'];
   desc.forEach((d, i) => s.addText(d, { x: 0.6 + i * 1.55, y: 2.15, w: 1.35, h: 0.5, fontSize: 9.5, color: '556677', align: 'center', isTextBox: true, margin: 0, objectName: 'sd' + i }));
   s.addText([
     { text: 'VFH 식 회피 — 후보 방향 θ ∈ [−90°, 90°], 5° 간격', options: { bold: true, fontSize: 15, color: THEME.colors.dk2, breakLine: true } },

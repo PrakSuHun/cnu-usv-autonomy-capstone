@@ -6,7 +6,6 @@
 #   ./scripts/run.sh headless  GUI 없이 실행
 #   ./scripts/run.sh stop      시뮬레이터/노드만 종료
 #   ./scripts/run.sh demo [월드]  미션 전체를 GUI 로 실행하며 mp4 녹화 → output/demo_*.mp4
-#   ./scripts/run.sh record [초]  컨테이너 화면 녹화 → output/demo_*.mp4
 #   ./scripts/run.sh shell     컨테이너 bash
 #   ./scripts/run.sh down      컨테이너 종료
 set -e
@@ -22,7 +21,6 @@ case "${1:-}" in
   headless) $IN "$ENV ros2 launch usv_mission usv_bringup.launch.py headless:=true";;
   stop)     docker exec usv bash ~/scripts/stop_sim.sh;;
   demo)     docker exec usv bash ~/scripts/record_mission.sh "${2:-usv_course}" "/home/cnu/output/demo_$(date +%Y%m%d_%H%M%S).mp4";;
-  record)   docker exec usv bash ~/scripts/record_demo.sh "${2:-300}";;
   shell)    docker exec -it usv bash -l;;
   down)     $C down;;
   *)        sed -n '2,11p' "$0";;

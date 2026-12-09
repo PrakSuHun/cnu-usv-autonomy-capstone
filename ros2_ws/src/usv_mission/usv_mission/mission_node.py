@@ -57,7 +57,7 @@ class ObstacleAvoider:
                 if along <= 0:
                     continue
                 # 가까운 장애물은 선회 중 선체가 호를 그리며 스치므로 통로 폭을 더 넓게 본다
-                hw = self.half_width + (1.2 if r < 6.0 else 0.0)
+                hw = self.half_width + (0.6 if r < 6.0 else 0.0)
                 if lateral < hw:
                     clear = min(clear, along)
                 elif lateral < margin and along < self.slow_dist:
@@ -163,6 +163,9 @@ class MissionNode(Node):
         self.scan = None
         self.placards = None      # 최근 검출 dict
         self.wp_idx = 0
+        self.wp_best = None          # 현재 웨이포인트까지의 최근접 거리 (정체 감시)
+        self.wp_best_t = 0.0
+        self.stall_sec = 25.0
         self.undock_start = None
         self.station_enter_t = None
         self.station_errors = []
@@ -325,10 +328,19 @@ class MissionNode(Node):
             self.set_state('STATION')
             return 0.0, 0.0
         wp = self.waypoints[self.wp_idx]
-        if self.dist_to(wp) < self.wp_radius:
+        d = self.dist_to(wp)
+        # 진전 감시: 25 s 동안 목표에 가까워지지 못하면(회피 국소 최소) 다음 웨이포인트로 넘어간다
+        if self.wp_best is None or d < self.wp_best - 0.5:
+            self.wp_best, self.wp_best_t = d, self.now()
+        elif self.now() - self.wp_best_t > self.stall_sec:
+            self.get_logger().warn(f'웨이포인트 {self.wp_idx + 1} 접근 정체 {self.stall_sec:.0f}s (최근접 {self.wp_best:.1f} m) — 다음 점으로')
+            self.wp_idx += 1
+            self.wp_best = None
+            return self.go_to(wp, self.v_cruise)
+        if d < self.wp_radius:
             self.get_logger().info(f'웨이포인트 {self.wp_idx + 1}/{len(self.waypoints)} 도달')
             self.wp_idx += 1
-            return self.go_to(wp, self.v_cruise)
+            self.wp_best = None
         return self.go_to(wp, self.v_cruise)
 
     def st_station(self):

@@ -14,7 +14,7 @@ from usv_mission.mission_node import ObstacleAvoider  # noqa: E402
 from usv_mission.virtual_sensors_node import Circle  # noqa: E402
 from sensor_msgs.msg import LaserScan  # noqa: E402
 
-WP = [(-540, 196), (-528, 226), (-510, 212)]
+WP = [(-540, 195), (-535, 208), (-527, 213), (-510, 214)]
 
 
 def make_scan(buoys, x, y, yaw, n=72):
@@ -48,7 +48,7 @@ def main(path, bx, by):
         if d > 10:
             continue
         yaw = math.radians(r['yaw_deg'])
-        g = WP[min(int(r.get('wp_idx', 0)), 2)]
+        g = WP[min(int(r.get('wp_idx', 0)), len(WP) - 1)]
         gb = wrap(math.atan2(g[1] - r['y'], g[0] - r['x']) - yaw)
         s = make_scan(buoys, r['x'], r['y'], yaw)
         th, clear = av.choose(s, gb)
