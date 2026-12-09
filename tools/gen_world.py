@@ -102,7 +102,7 @@ def make_world(vrx):
     base = base.replace('<world name="scan_dock_deliver_task">', '<world name="usv_course">')
     # 초기 카메라: 코스 전체가 보이도록
     base = re.sub(r'<camera_pose>[^<]*</camera_pose>',
-                  '<camera_pose>-518 135 70 0 0.8 1.5708</camera_pose>', base)   # 코스 전체 조감
+                  '<camera_pose>-516 152 42 0 0.66 1.5708</camera_pose>', base)   # 코스 전체 조감
     # 기본 환경(레가타 지형, 파랑, 바람)까지만 남기고 과제 전용 모델은 제거
     head = base.split('<include>\n      <name>platform</name>')[0]
     # 시연 영상용: 오른쪽 도킹 패널(컴포넌트 인스펙터, 엔티티 트리, 시점 각도)을 빼서 3D 화면을 넓힌다

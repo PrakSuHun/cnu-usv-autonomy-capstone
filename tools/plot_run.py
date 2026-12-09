@@ -17,7 +17,8 @@ sys.path.insert(0, __file__.rsplit('/', 1)[0])
 import gen_world as gw  # noqa: E402
 
 COLORS = {'WAIT': '#9e9e9e', 'UNDOCK': '#7b1fa2', 'TRANSIT': '#1976d2', 'STATION': '#f9a825',
-          'TO_DOCK': '#0097a7', 'ALIGN': '#e64a19', 'APPROACH': '#c62828', 'DOCKED': '#2e7d32'}
+          'TO_DOCK': '#0097a7', 'ALIGN': '#e64a19', 'APPROACH': '#c62828', 'DOCKED': '#2e7d32',
+          'ESCAPE': '#616161'}
 
 
 _FIELD = re.compile(r'"(state|elapsed|x|y|yaw_deg|station_err|bay)":\s*("?[-\w.]+"?)')

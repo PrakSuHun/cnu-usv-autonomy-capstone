@@ -166,6 +166,11 @@ class MissionNode(Node):
         self.wp_best = None          # 현재 웨이포인트까지의 최근접 거리 (정체 감시)
         self.wp_best_t = 0.0
         self.stall_sec = 25.0
+        # 끼임 감시: 항해 상태에서 20 s 동안 2 m 이상 못 움직이면 후진·선회로 탈출(ESCAPE) 후 복귀
+        self.move_ref = None         # (x, y, t)
+        self.escape_until = 0.0
+        self.escape_return = None
+        self.escape_count = 0
         self.undock_start = None
         self.station_enter_t = None
         self.station_errors = []
@@ -301,13 +306,41 @@ class MissionNode(Node):
         if self.t0 is None:
             self.t0 = self.now()
             self.state_t0 = self.t0
-        v, r = 0.0, 0.0
+        self.check_stuck()
         handler = getattr(self, 'st_' + self.state.lower())
         v, r = handler()
         self.send(v, r)
         self.log_every += 1
         if self.log_every % 10 == 0:
             self.publish_status(v, r)
+
+    def check_stuck(self):
+        """항해 중(TRANSIT/STATION 접근/TO_DOCK) 20 s 동안 2 m 이상 못 움직이면 ESCAPE 로 전환."""
+        navigating = self.state in ('TRANSIT', 'TO_DOCK') or \
+            (self.state == 'STATION' and self.dist_to(self.station) > self.station_r)
+        t = self.now()
+        if not navigating:
+            self.move_ref = None
+            return
+        if self.move_ref is None or math.hypot(self.pose[0] - self.move_ref[0], self.pose[1] - self.move_ref[1]) > 2.0:
+            self.move_ref = (self.pose[0], self.pose[1], t)
+        elif t - self.move_ref[2] > 20.0:
+            self.escape_count += 1
+            self.get_logger().warn(f'끼임 감지 ({self.state}, 20 s 동안 2 m 미만 이동) — 후진·선회 탈출 #{self.escape_count}')
+            self.escape_return = self.state
+            self.escape_until = t + 7.0
+            self.move_ref = None
+            self.set_state('ESCAPE')
+
+    def st_escape(self):
+        if self.now() >= self.escape_until:
+            self.set_state(self.escape_return)
+            return 0.0, 0.0
+        # 장애물이 적은 쪽으로 선회하며 후진
+        turn = 0.35
+        if self.scan is not None:
+            turn = 0.35 if self.avoider.choose(self.scan, 0.0)[0] >= 0 else -0.35
+        return -0.6, turn
 
     def st_wait(self):
         if self.elapsed() > self.start_delay and self.scan is not None:

@@ -5,6 +5,9 @@ pkill -f "ros2 launch" 2>/dev/null
 pkill -f "gz sim" 2>/dev/null
 pkill -f "parameter_bridge" 2>/dev/null
 pkill -f "_node" 2>/dev/null
+pkill -f "status_overlay" 2>/dev/null
+pkill -f "topic echo" 2>/dev/null
+pkill -INT -f "x11grab" 2>/dev/null
 sleep 2
 pkill -9 -f "gz sim" 2>/dev/null
 pkill -9 -f "ruby" 2>/dev/null

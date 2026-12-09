@@ -19,7 +19,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from plot_run import COLORS, draw_course, load  # noqa: E402
 
 STATE_KO = {'WAIT': '대기', 'UNDOCK': '① 이안', 'TRANSIT': '② 장애물 회피', 'STATION': '③ 위치 유지',
-            'TO_DOCK': '④ 도크 접근', 'ALIGN': '④ 정렬·표식 인식', 'APPROACH': '④ 베이 진입', 'DOCKED': '✔ 도킹 완료'}
+            'TO_DOCK': '④ 도크 접근', 'ALIGN': '④ 정렬·표식 인식', 'APPROACH': '④ 베이 진입', 'DOCKED': '✔ 도킹 완료',
+            'ESCAPE': '끼임 탈출'}
 
 
 def main(csv_path, out_path, speed=2.0):
