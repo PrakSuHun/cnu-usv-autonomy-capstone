@@ -14,8 +14,9 @@ for cfg in "$@"; do
   sleep "${BENCH_SEC:-40}"
   img=$(timeout 20 gz topic -e -t $P/front_left_camera_sensor/image 2>/dev/null | grep -c '^header')
   pts=$(timeout 20 gz topic -e -t $P/lidar_wamv_sensor/scan/points 2>/dev/null | grep -c '^header')
-  rtf=$(timeout 8 gz topic -e -t /stats 2>/dev/null | grep -m1 real_time_factor | awk '{print $2}')
-  echo "== [$cfg] image ${img}/20s  points ${pts}/20s  RTF ${rtf:-?}"
+  # RTF = 20초 동안 진행한 시뮬레이션 시간 / 20
+  rtf=$(timeout 20 ros2 topic echo /clock --field clock.sec 2>/dev/null | grep -E '^[0-9]' | awk 'NR==1{f=$1} {l=$1} END{if(f!="") printf "%.3f", (l-f)/20; else print "?"}')
+  echo "== [$cfg] image ${img}/20s  points ${pts}/20s  RTF ${rtf}"
   bash /home/cnu/scripts/stop_sim.sh >/dev/null 2>&1
   sleep 3
 done

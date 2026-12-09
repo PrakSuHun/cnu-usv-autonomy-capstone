@@ -68,6 +68,23 @@ lidar_node:
     water_z_min: -1.2
     z_max: 3.0
 
+# 가상 센서 (GPU 없는 개발 PC용). 배치 값은 mission_node / gen_world.py 와 동일해야 한다
+virtual_sensors_node:
+  ros__parameters:
+    emulate_lidar: true
+    emulate_camera: true
+    num_bins: 72
+    max_range: 40.0
+    min_range: 2.0
+    range_noise: 0.05
+    rate_hz: 10.0
+    pier_origin: [-548.0, 190.0, 3.14159]
+    dock_origin: [-480.0, 190.0, 1.0]
+    dock_bay_y: [3.0, 9.0, 15.0]
+    dock_placard_x: 5.75
+    placards: ["red:circle", "green:triangle", "blue:cross"]
+    camera_max_range: 35.0
+
 camera_node:
   ros__parameters:
     min_area: 40.0            # 640x360 영상에서 15 m 거리 표식 ≈ 14x19 px

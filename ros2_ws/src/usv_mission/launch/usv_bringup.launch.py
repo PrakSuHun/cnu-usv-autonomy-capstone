@@ -13,7 +13,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (AppendEnvironmentVariable, DeclareLaunchArgument,
                             OpaqueFunction, TimerAction)
-from launch.conditions import IfCondition
+from launch.conditions import IfCondition, UnlessCondition
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
@@ -34,8 +34,12 @@ def launch_sim(context):
     extra = LaunchConfiguration('extra_gz_args').perform(context)
     world_name = LaunchConfiguration('world').perform(context)      # usv_course | usv_course_lite
     world_path = os.path.join(WORLDS_SHARE, 'worlds', world_name)   # 확장자 없이 (vrx_gz 가 .sdf 붙임)
+    if LaunchConfiguration('virtual_sensors').perform(context).lower() == 'true':
+        # 가상 센서 모드: 렌더링 센서(카메라/LiDAR)를 WAM-V 에서 빼서 시뮬레이션을 실시간으로 돌린다
+        os.environ['USV_CAMERA'] = '0'
+        os.environ['USV_LIDAR'] = '0'
     wamv = Model('wamv', 'wam-v', SPAWN_POSE)
-    wamv.set_urdf(WAMV_URDF)
+    wamv.set_urdf(os.environ.get('USV_URDF', WAMV_URDF))   # 디버그용: 환경변수로 URDF 교체 가능
     actions = []
     actions.extend(vrx_gz.launch.simulation(world_path, headless=headless, paused=False, extra_gz_args=extra))
     actions.extend(vrx_gz.launch.spawn('full', world_name, [wamv]))
@@ -48,14 +52,25 @@ def generate_launch_description():
         return Node(package='usv_mission', executable=exe, name=exe,
                     parameters=[PARAMS, {'use_sim_time': True}], output='screen', emulate_tty=True)
 
+    virtual = LaunchConfiguration('virtual_sensors')
+    world_file = [os.path.join(WORLDS_SHARE, 'worlds', ''), LaunchConfiguration('world'), '.sdf']
+    virtual_node = Node(package='usv_mission', executable='virtual_sensors_node', name='virtual_sensors_node',
+                        parameters=[PARAMS, {'use_sim_time': True, 'world_file': world_file}],
+                        output='screen', emulate_tty=True, condition=IfCondition(virtual))
+    real_nodes = [Node(package='usv_mission', executable=exe, name=exe,
+                       parameters=[PARAMS, {'use_sim_time': True}], output='screen', emulate_tty=True,
+                       condition=UnlessCondition(virtual)) for exe in ('lidar_node', 'camera_node')]
+
     autonomy_nodes = TimerAction(
         period=LaunchConfiguration('node_delay'),
-        actions=[node('localization_node'), node('lidar_node'), node('camera_node'),
+        actions=[node('localization_node'), virtual_node, *real_nodes,
                  node('controller_node'), node('mission_node')],
         condition=IfCondition(LaunchConfiguration('autonomy')))
 
     return LaunchDescription([
         DeclareLaunchArgument('headless', default_value='false'),
+        # true: 월드 기반 가상 LiDAR/카메라 (GPU 없는 개발 PC용) / false: Gazebo 렌더링 센서 + lidar_node/camera_node
+        DeclareLaunchArgument('virtual_sensors', default_value='true'),
         # usv_course: 전체(지형 포함) / usv_course_lite: 지형 메시 제외(소프트웨어 렌더링 개발용)
         DeclareLaunchArgument('world', default_value='usv_course'),
         DeclareLaunchArgument('autonomy', default_value='true'),

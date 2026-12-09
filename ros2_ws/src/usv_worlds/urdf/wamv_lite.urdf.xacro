@@ -61,7 +61,8 @@
   <xacro:property name="lidar_samples" value="$(optenv USV_LIDAR_SAMPLES 720)"/>
   <xacro:property name="lidar_hz" value="$(optenv USV_LIDAR_HZ 10)"/>
 
-  <xacro:if value="${camera_on == '1'}">
+  <!-- xacro 는 "1" 을 정수로 평가하므로 str() 로 비교 -->
+  <xacro:if value="${str(camera_on) == '1'}">
     <xacro:include filename="$(find usv_worlds)/urdf/camera_lite.xacro"/>
     <xacro:usv_camera_lite name="front_left_camera" y="0.1" x="0.75" P="${radians(15)}"
                            width="${cam_w}" height="${cam_h}" rate="${cam_hz}"/>
@@ -70,7 +71,7 @@
   <xacro:wamv_gps name="gps_wamv" x="-0.85" />
   <xacro:wamv_imu name="imu_wamv" y="-0.2" />
 
-  <xacro:if value="${lidar_on == '1'}">
+  <xacro:if value="${str(lidar_on) == '1'}">
     <xacro:wamv_3d_lidar name="lidar_wamv" y="-0.3" vertical_lasers="16"
                          samples="${lidar_samples}" update_rate="${lidar_hz}"/>
   </xacro:if>
