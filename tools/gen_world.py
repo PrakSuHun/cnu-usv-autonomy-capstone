@@ -39,7 +39,7 @@ BUOY_PLUGIN = """      <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPo
 PIER = (-548.0, 190.0, 3.14159)
 FIELD_X = (-546.0, -506.0)
 FIELD_Y = (196.0, 232.0)
-STATION = (-494.0, 212.0)
+STATION = (-498.0, 220.0)
 DOCK = (-480.0, 190.0, 1.0)
 PLACARDS = {1: ('circle', 'red'), 2: ('triangle', 'green'), 3: ('cross', 'blue')}
 # 웨이포인트 주변은 비워서 통과 가능하게 (회피 알고리즘이 할 일을 남기되 불가능하지 않게)

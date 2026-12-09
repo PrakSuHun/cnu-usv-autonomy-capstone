@@ -27,14 +27,14 @@ mission_node:
     waypoints: [-540.0, 196.0,  -528.0, 226.0,  -510.0, 212.0]
 
     # 3) 위치 유지: 반경 5 m 안에서 5 초
-    station_point: [-494.0, 212.0]
+    station_point: [-498.0, 220.0]   # 도크 북쪽 모서리(-492,206)와 부표 해역 동쪽 가장자리 사이, 양쪽 모두 10 m 이상
     station_radius: 5.0
     station_hold_sec: 8.0          # 요구 5 초 + 여유 (반경 안에서 안정적으로 정지하는 모습이 보이도록)
     station_tolerance: 1.5
 
     # 4) 도킹: 도크 전방 대기점까지의 경유점, 도크 좌표계(dock_2022 모델 기준)
     # 위치 유지점 → 부표 해역 동쪽 가장자리와 도크 서쪽 모서리 사이(폭 ~10 m)를 지나 도크 전방으로
-    dock_waypoints: [-501.5, 199.5,  -499.5, 189.5]
+    dock_waypoints: [-502.0, 205.0,  -500.0, 191.0]
     dock_origin: [-480.0, 190.0, 1.0]     # x, y, yaw(rad) — usv_course.sdf 의 usv_dock 포즈
     dock_bay_y: [3.0, 9.0, 15.0]          # 베이1/2/3 중심선 (모델 y)
     dock_placard_x: 5.75

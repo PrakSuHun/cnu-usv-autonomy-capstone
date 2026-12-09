@@ -1000,7 +1000,7 @@
     <!-- 3) 위치 유지 목표점 (반경 5 m 링) -->
     <include>
       <name>station_marker</name>
-      <pose>-494.0 212.0 0 0 0 0</pose>
+      <pose>-498.0 220.0 0 0 0 0</pose>
       <uri>station_marker</uri>
     </include>
 

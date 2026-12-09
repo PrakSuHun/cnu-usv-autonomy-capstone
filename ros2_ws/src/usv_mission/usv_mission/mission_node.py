@@ -226,6 +226,8 @@ class MissionNode(Node):
             th, clear = self.avoider.choose(self.scan, goal_b)
             front = self.avoider.front_min(self.scan)
             v = speed * clamp(clear / self.avoider.slow_dist, 0.3, 1.0)
+            if abs(goal_b) > math.radians(60):
+                v *= 0.3        # 목표가 옆/뒤에 있으면 감속해서 제자리 선회 (전속으로 원을 그리는 것 방지)
             if front < self.emergency:
                 v = -0.3  # 코앞 장애물: 잠깐 후진
             r = clamp(self.kp_h * th, -self.r_max, self.r_max)
