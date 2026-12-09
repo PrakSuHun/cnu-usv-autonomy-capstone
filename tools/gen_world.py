@@ -105,6 +105,10 @@ def make_world(vrx):
                   '<camera_pose>-560 150 60 0 0.75 0.75</camera_pose>', base)
     # 기본 환경(레가타 지형, 파랑, 바람)까지만 남기고 과제 전용 모델은 제거
     head = base.split('<include>\n      <name>platform</name>')[0]
+    # 시연 영상용: 오른쪽 도킹 패널(컴포넌트 인스펙터, 엔티티 트리, 시점 각도)을 빼서 3D 화면을 넓힌다
+    for plugin in ('ComponentInspector', 'EntityTree', 'ViewAngle'):
+        head = re.sub(r'\n\s*<plugin filename="%s"[^>]*>.*?</plugin>' % plugin, '', head, flags=re.S)
+    assert 'ComponentInspector' not in head
     wind = re.search(r'    <!-- Load the plugin for the wind -->.*?</plugin>\n', base, re.S).group(0)
 
     body = f"""

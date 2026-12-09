@@ -1,0 +1,258 @@
+{"state": "WAIT", "elapsed": 0.9, "x": -548.7, "y": 181.0, "yaw_deg": -180.0, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "WAIT", "elapsed": 1.9, "x": -548.7, "y": 181.0, "yaw_deg": -179.9, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "WAIT", "elapsed": 2.9, "x": -548.7, "y": 181.0, "yaw_deg": -179.8, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "WAIT", "elapsed": 3.9, "x": -548.7, "y": 181.0, "yaw_deg": -179.7, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "WAIT", "elapsed": 4.9, "x": -548.7, "y": 181.0, "yaw_deg": -179.7, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 5.9, "x": -548.5, "y": 181.0, "yaw_deg": -179.6, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 6.9, "x": -547.7, "y": 181.0, "yaw_deg": -179.5, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 7.9, "x": -547.0, "y": 181.0, "yaw_deg": -179.6, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 8.9, "x": -546.2, "y": 181.1, "yaw_deg": -179.6, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 9.9, "x": -545.5, "y": 181.1, "yaw_deg": -179.5, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 10.9, "x": -544.8, "y": 181.1, "yaw_deg": -179.6, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 11.9, "x": -544.0, "y": 181.1, "yaw_deg": -179.5, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 12.9, "x": -543.2, "y": 181.1, "yaw_deg": -179.6, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 13.9, "x": -542.4, "y": 181.1, "yaw_deg": -179.7, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 14.9, "x": -541.7, "y": 181.1, "yaw_deg": -179.7, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 15.9, "x": -540.9, "y": 181.1, "yaw_deg": -179.7, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 16.9, "x": -540.2, "y": 181.1, "yaw_deg": -179.5, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 17.9, "x": -539.4, "y": 181.1, "yaw_deg": -179.5, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 18.9, "x": -538.6, "y": 181.1, "yaw_deg": -179.5, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 19.9, "x": -537.8, "y": 181.1, "yaw_deg": -179.5, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 20.9, "x": -537.0, "y": 181.1, "yaw_deg": -179.5, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 21.9, "x": -536.4, "y": 181.0, "yaw_deg": 176.3, "v_cmd": 0.6, "r_cmd": -0.6, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 22.9, "x": -537.0, "y": 180.9, "yaw_deg": 148.9, "v_cmd": 2.0, "r_cmd": -0.6, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 23.9, "x": -538.8, "y": 181.5, "yaw_deg": 121.2, "v_cmd": 2.0, "r_cmd": -0.52, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 24.9, "x": -540.4, "y": 182.6, "yaw_deg": 98.5, "v_cmd": 2.0, "r_cmd": -0.21, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 25.9, "x": -541.4, "y": 184.2, "yaw_deg": 88.0, "v_cmd": 2.0, "r_cmd": -0.1, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 26.9, "x": -542.0, "y": 186.0, "yaw_deg": 82.0, "v_cmd": 2.0, "r_cmd": -0.1, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 27.9, "x": -542.2, "y": 187.9, "yaw_deg": 77.1, "v_cmd": 2.0, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 28.9, "x": -542.1, "y": 189.7, "yaw_deg": 74.9, "v_cmd": 2.0, "r_cmd": -0.1, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 29.9, "x": -542.0, "y": 191.5, "yaw_deg": 67.8, "v_cmd": 2.0, "r_cmd": -0.1, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 30.9, "x": -541.7, "y": 193.4, "yaw_deg": 62.4, "v_cmd": 2.0, "r_cmd": 0.0, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 31.9, "x": -541.1, "y": 195.1, "yaw_deg": 62.1, "v_cmd": 2.0, "r_cmd": -0.1, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 32.9, "x": -540.4, "y": 196.9, "yaw_deg": 57.5, "v_cmd": 2.0, "r_cmd": -0.1, "wp_idx": 1, "bay": null, "votes": {}, "clear": 11.2}
+{"state": "TRANSIT", "elapsed": 33.9, "x": -539.6, "y": 198.6, "yaw_deg": 49.6, "v_cmd": 2.0, "r_cmd": 0.0, "wp_idx": 1, "bay": null, "votes": {}, "clear": 13.7}
+{"state": "TRANSIT", "elapsed": 34.9, "x": -538.8, "y": 200.4, "yaw_deg": 30.4, "v_cmd": 2.0, "r_cmd": -0.52, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 35.9, "x": -537.5, "y": 202.0, "yaw_deg": 9.7, "v_cmd": 2.0, "r_cmd": -0.31, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 36.9, "x": -536.4, "y": 202.9, "yaw_deg": 7.8, "v_cmd": 0.6, "r_cmd": 0.6, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 37.9, "x": -535.0, "y": 203.4, "yaw_deg": 33.7, "v_cmd": 2.0, "r_cmd": 0.6, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 38.9, "x": -533.7, "y": 203.4, "yaw_deg": 55.9, "v_cmd": 2.0, "r_cmd": 0.6, "wp_idx": 1, "bay": null, "votes": {}, "clear": 12.8}
+{"state": "TRANSIT", "elapsed": 39.9, "x": -532.2, "y": 204.6, "yaw_deg": 80.1, "v_cmd": 2.0, "r_cmd": 0.42, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 40.9, "x": -531.0, "y": 206.4, "yaw_deg": 103.8, "v_cmd": 2.0, "r_cmd": 0.6, "wp_idx": 1, "bay": null, "votes": {}, "clear": 13.7}
+{"state": "TRANSIT", "elapsed": 41.9, "x": -531.3, "y": 207.9, "yaw_deg": 99.8, "v_cmd": 2.0, "r_cmd": -0.6, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 42.9, "x": -532.8, "y": 209.8, "yaw_deg": 70.1, "v_cmd": 2.0, "r_cmd": 0.52, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 43.9, "x": -532.9, "y": 211.9, "yaw_deg": 86.8, "v_cmd": 2.0, "r_cmd": 0.21, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 44.9, "x": -533.0, "y": 213.9, "yaw_deg": 94.1, "v_cmd": 2.0, "r_cmd": 0.0, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 45.9, "x": -533.2, "y": 215.9, "yaw_deg": 94.9, "v_cmd": 2.0, "r_cmd": -0.1, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 46.9, "x": -533.5, "y": 217.8, "yaw_deg": 87.9, "v_cmd": 2.0, "r_cmd": -0.31, "wp_idx": 1, "bay": null, "votes": {}, "clear": 13.6}
+{"state": "TRANSIT", "elapsed": 47.9, "x": -533.7, "y": 219.8, "yaw_deg": 72.9, "v_cmd": 2.0, "r_cmd": -0.21, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 48.9, "x": -533.6, "y": 221.9, "yaw_deg": 60.6, "v_cmd": 2.0, "r_cmd": -0.1, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 49.9, "x": -533.1, "y": 224.0, "yaw_deg": 50.3, "v_cmd": 2.0, "r_cmd": -0.1, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 50.9, "x": -532.3, "y": 225.9, "yaw_deg": 37.9, "v_cmd": 2.0, "r_cmd": -0.21, "wp_idx": 1, "bay": null, "votes": {}, "clear": 13.6}
+{"state": "TRANSIT", "elapsed": 51.9, "x": -531.4, "y": 227.6, "yaw_deg": 23.7, "v_cmd": 2.0, "r_cmd": -0.42, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 52.9, "x": -530.1, "y": 228.9, "yaw_deg": 1.0, "v_cmd": 2.0, "r_cmd": -0.52, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 53.9, "x": -528.3, "y": 229.4, "yaw_deg": -14.9, "v_cmd": 2.0, "r_cmd": -0.21, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 54.9, "x": -526.1, "y": 229.5, "yaw_deg": -28.5, "v_cmd": 2.0, "r_cmd": -0.21, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 55.9, "x": -524.0, "y": 229.2, "yaw_deg": -39.1, "v_cmd": 2.0, "r_cmd": 0.42, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 56.9, "x": -522.1, "y": 228.4, "yaw_deg": -34.3, "v_cmd": 2.0, "r_cmd": -0.42, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 57.9, "x": -520.3, "y": 227.5, "yaw_deg": -47.0, "v_cmd": 2.0, "r_cmd": -0.42, "wp_idx": 2, "bay": null, "votes": {}, "clear": 10.7}
+{"state": "TRANSIT", "elapsed": 58.9, "x": -518.4, "y": 226.4, "yaw_deg": -69.1, "v_cmd": 2.0, "r_cmd": -0.52, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 59.9, "x": -516.8, "y": 224.8, "yaw_deg": -91.8, "v_cmd": 0.96, "r_cmd": -0.6, "wp_idx": 2, "bay": null, "votes": {}, "clear": 4.8}
+{"state": "TRANSIT", "elapsed": 60.9, "x": -516.4, "y": 223.1, "yaw_deg": -87.5, "v_cmd": 2.0, "r_cmd": 0.6, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 61.9, "x": -516.6, "y": 221.0, "yaw_deg": -60.0, "v_cmd": 0.6, "r_cmd": 0.1, "wp_idx": 2, "bay": null, "votes": {}, "clear": 3.0}
+{"state": "TRANSIT", "elapsed": 62.9, "x": -517.0, "y": 219.9, "yaw_deg": -48.9, "v_cmd": -0.3, "r_cmd": 0.0, "wp_idx": 2, "bay": null, "votes": {}, "clear": 2.2}
+{"state": "TRANSIT", "elapsed": 63.9, "x": -517.3, "y": 219.4, "yaw_deg": -47.4, "v_cmd": -0.3, "r_cmd": 0.0, "wp_idx": 2, "bay": null, "votes": {}, "clear": 2.0}
+{"state": "TRANSIT", "elapsed": 64.9, "x": -517.0, "y": 218.6, "yaw_deg": -46.6, "v_cmd": 2.0, "r_cmd": 0.1, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 65.9, "x": -515.8, "y": 217.0, "yaw_deg": -43.0, "v_cmd": 2.0, "r_cmd": 0.0, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 66.9, "x": -514.5, "y": 215.6, "yaw_deg": -42.2, "v_cmd": 2.0, "r_cmd": 0.1, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TRANSIT", "elapsed": 67.9, "x": -513.1, "y": 214.2, "yaw_deg": -37.4, "v_cmd": 2.0, "r_cmd": 0.0, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "STATION", "elapsed": 68.9, "x": -512.2, "y": 213.1, "yaw_deg": -21.8, "v_cmd": 1.0, "r_cmd": 0.6, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 15.77}
+{"state": "STATION", "elapsed": 69.9, "x": -511.2, "y": 212.1, "yaw_deg": 5.8, "v_cmd": 1.0, "r_cmd": 0.42, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 15.38}
+{"state": "STATION", "elapsed": 70.9, "x": -509.9, "y": 211.5, "yaw_deg": 23.2, "v_cmd": 1.0, "r_cmd": 0.21, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 14.59}
+{"state": "STATION", "elapsed": 71.9, "x": -508.5, "y": 211.4, "yaw_deg": 34.0, "v_cmd": 1.0, "r_cmd": 0.1, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 13.59}
+{"state": "STATION", "elapsed": 72.9, "x": -507.2, "y": 211.6, "yaw_deg": 50.1, "v_cmd": 1.0, "r_cmd": 0.6, "wp_idx": 3, "bay": null, "votes": {}, "clear": 13.6, "station_err": 12.47}
+{"state": "STATION", "elapsed": 73.9, "x": -505.9, "y": 212.1, "yaw_deg": 71.4, "v_cmd": 1.0, "r_cmd": -0.52, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 11.16}
+{"state": "STATION", "elapsed": 74.9, "x": -505.2, "y": 213.1, "yaw_deg": 52.1, "v_cmd": 1.0, "r_cmd": -0.21, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 9.99}
+{"state": "STATION", "elapsed": 75.9, "x": -504.6, "y": 214.0, "yaw_deg": 43.7, "v_cmd": 1.0, "r_cmd": 0.0, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 8.88}
+{"state": "STATION", "elapsed": 76.9, "x": -503.8, "y": 214.9, "yaw_deg": 42.5, "v_cmd": 1.0, "r_cmd": 0.0, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 7.77}
+{"state": "STATION", "elapsed": 77.9, "x": -503.0, "y": 215.7, "yaw_deg": 41.7, "v_cmd": 1.2, "r_cmd": -0.03, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 6.6}
+{"state": "STATION", "elapsed": 78.9, "x": -502.1, "y": 216.6, "yaw_deg": 40.4, "v_cmd": 1.2, "r_cmd": -0.02, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 5.33}
+{"state": "STATION", "elapsed": 79.9, "x": -501.2, "y": 217.5, "yaw_deg": 39.2, "v_cmd": 1.2, "r_cmd": -0.03, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 4.07}
+{"state": "STATION", "elapsed": 80.9, "x": -500.3, "y": 218.4, "yaw_deg": 37.5, "v_cmd": 1.2, "r_cmd": -0.05, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 2.84}
+{"state": "STATION", "elapsed": 81.9, "x": -499.4, "y": 219.2, "yaw_deg": 34.3, "v_cmd": 0.97, "r_cmd": -0.11, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 1.62}
+{"state": "STATION", "elapsed": 82.9, "x": -498.9, "y": 219.7, "yaw_deg": 31.7, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 0.94}
+{"state": "STATION", "elapsed": 83.9, "x": -498.7, "y": 219.9, "yaw_deg": 31.6, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 0.72}
+{"state": "STATION", "elapsed": 84.9, "x": -498.6, "y": 220.1, "yaw_deg": 31.7, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 0.57}
+{"state": "STATION", "elapsed": 85.9, "x": -498.5, "y": 220.3, "yaw_deg": 31.7, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 0.53}
+{"state": "STATION", "elapsed": 86.9, "x": -498.5, "y": 220.3, "yaw_deg": 31.8, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0, "station_err": 0.57}
+{"state": "TO_DOCK", "elapsed": 87.9, "x": -498.4, "y": 220.5, "yaw_deg": 22.7, "v_cmd": 0.6, "r_cmd": -0.6, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 88.9, "x": -497.9, "y": 221.1, "yaw_deg": -5.4, "v_cmd": 0.6, "r_cmd": -0.6, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 89.9, "x": -497.2, "y": 221.5, "yaw_deg": -33.0, "v_cmd": 0.6, "r_cmd": -0.6, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 90.9, "x": -496.3, "y": 221.6, "yaw_deg": -61.3, "v_cmd": 2.0, "r_cmd": -0.6, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 91.9, "x": -494.9, "y": 220.3, "yaw_deg": -89.5, "v_cmd": 2.0, "r_cmd": -0.52, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 92.9, "x": -494.1, "y": 218.4, "yaw_deg": -111.7, "v_cmd": 2.0, "r_cmd": -0.21, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 93.9, "x": -494.0, "y": 216.4, "yaw_deg": -121.3, "v_cmd": 2.0, "r_cmd": -0.1, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 94.9, "x": -494.4, "y": 214.6, "yaw_deg": -127.0, "v_cmd": 2.0, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 95.9, "x": -495.1, "y": 212.8, "yaw_deg": -128.1, "v_cmd": 2.0, "r_cmd": -0.1, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 96.9, "x": -496.1, "y": 211.2, "yaw_deg": -132.2, "v_cmd": 2.0, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 97.9, "x": -497.2, "y": 209.6, "yaw_deg": -130.5, "v_cmd": 2.0, "r_cmd": -0.1, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 98.9, "x": -498.2, "y": 208.2, "yaw_deg": -130.4, "v_cmd": 2.0, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 12.8}
+{"state": "TO_DOCK", "elapsed": 99.9, "x": -499.3, "y": 206.7, "yaw_deg": -141.9, "v_cmd": 2.0, "r_cmd": 0.6, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 100.9, "x": -500.7, "y": 205.4, "yaw_deg": -118.2, "v_cmd": 2.0, "r_cmd": 0.6, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 101.9, "x": -502.1, "y": 203.9, "yaw_deg": -92.8, "v_cmd": 2.0, "r_cmd": 0.21, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 102.9, "x": -502.9, "y": 202.0, "yaw_deg": -80.4, "v_cmd": 2.0, "r_cmd": 0.1, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 103.9, "x": -503.2, "y": 200.0, "yaw_deg": -74.1, "v_cmd": 2.0, "r_cmd": 0.21, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 104.9, "x": -503.3, "y": 197.9, "yaw_deg": -57.9, "v_cmd": 2.0, "r_cmd": -0.1, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 105.9, "x": -502.7, "y": 196.0, "yaw_deg": -60.3, "v_cmd": 2.0, "r_cmd": 0.0, "wp_idx": 1, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 106.9, "x": -501.9, "y": 194.3, "yaw_deg": -61.2, "v_cmd": 1.0, "r_cmd": 0.42, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 107.9, "x": -501.5, "y": 192.9, "yaw_deg": -47.2, "v_cmd": 1.0, "r_cmd": 0.21, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 108.9, "x": -501.0, "y": 191.8, "yaw_deg": -37.4, "v_cmd": 1.0, "r_cmd": 0.1, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 109.9, "x": -500.3, "y": 190.8, "yaw_deg": -32.3, "v_cmd": 1.0, "r_cmd": 0.0, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 110.9, "x": -499.5, "y": 190.0, "yaw_deg": -31.6, "v_cmd": 1.0, "r_cmd": 0.1, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 111.9, "x": -498.6, "y": 189.2, "yaw_deg": -27.4, "v_cmd": 1.0, "r_cmd": 0.0, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 112.9, "x": -497.7, "y": 188.5, "yaw_deg": -26.8, "v_cmd": 1.0, "r_cmd": 0.1, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 113.9, "x": -496.8, "y": 187.8, "yaw_deg": -21.7, "v_cmd": 1.0, "r_cmd": 0.0, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 114.9, "x": -495.8, "y": 187.3, "yaw_deg": -19.7, "v_cmd": 1.0, "r_cmd": 0.1, "wp_idx": 2, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "TO_DOCK", "elapsed": 115.9, "x": -494.9, "y": 186.7, "yaw_deg": -14.3, "v_cmd": 2.0, "r_cmd": 0.1, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "ALIGN", "elapsed": 116.9, "x": -494.1, "y": 186.2, "yaw_deg": -1.2, "v_cmd": 0.0, "r_cmd": 0.6, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "ALIGN", "elapsed": 117.9, "x": -493.8, "y": 185.7, "yaw_deg": 26.7, "v_cmd": 0.0, "r_cmd": 0.6, "wp_idx": 3, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "ALIGN", "elapsed": 118.9, "x": -493.3, "y": 185.4, "yaw_deg": 49.8, "v_cmd": 0.0, "r_cmd": 0.16, "wp_idx": 3, "bay": null, "votes": {"2": 3}, "clear": 99.0}
+{"state": "ALIGN", "elapsed": 119.9, "x": -492.9, "y": 185.3, "yaw_deg": 56.8, "v_cmd": 0.0, "r_cmd": 0.01, "wp_idx": 3, "bay": null, "votes": {"2": 13}, "clear": 99.0}
+{"state": "ALIGN", "elapsed": 120.9, "x": -492.6, "y": 185.4, "yaw_deg": 57.5, "v_cmd": 0.0, "r_cmd": -0.0, "wp_idx": 3, "bay": null, "votes": {"2": 23}, "clear": 99.0}
+{"state": "ALIGN", "elapsed": 121.9, "x": -492.5, "y": 185.4, "yaw_deg": 57.4, "v_cmd": 0.0, "r_cmd": -0.0, "wp_idx": 3, "bay": null, "votes": {"2": 33}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 122.9, "x": -492.3, "y": 185.6, "yaw_deg": 61.4, "v_cmd": 1.0, "r_cmd": 0.12, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 123.9, "x": -491.7, "y": 186.4, "yaw_deg": 66.7, "v_cmd": 1.0, "r_cmd": 0.02, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 124.9, "x": -491.2, "y": 187.1, "yaw_deg": 67.1, "v_cmd": 1.0, "r_cmd": -0.05, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 125.9, "x": -490.8, "y": 188.0, "yaw_deg": 65.1, "v_cmd": 1.0, "r_cmd": -0.02, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 126.9, "x": -490.4, "y": 188.8, "yaw_deg": 64.2, "v_cmd": 1.0, "r_cmd": -0.02, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 127.9, "x": -490.1, "y": 189.7, "yaw_deg": 63.4, "v_cmd": 1.0, "r_cmd": -0.02, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 128.9, "x": -489.7, "y": 190.5, "yaw_deg": 62.3, "v_cmd": 0.6, "r_cmd": -0.02, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 129.9, "x": -489.4, "y": 191.2, "yaw_deg": 61.3, "v_cmd": 0.6, "r_cmd": -0.01, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 130.9, "x": -489.1, "y": 191.7, "yaw_deg": 60.9, "v_cmd": 0.6, "r_cmd": -0.01, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 131.9, "x": -488.9, "y": 192.3, "yaw_deg": 60.4, "v_cmd": 0.6, "r_cmd": -0.02, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 132.9, "x": -488.7, "y": 192.8, "yaw_deg": 59.4, "v_cmd": 0.6, "r_cmd": -0.02, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 133.9, "x": -488.5, "y": 193.4, "yaw_deg": 58.3, "v_cmd": 0.6, "r_cmd": -0.02, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 134.9, "x": -488.2, "y": 193.9, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.0, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 135.9, "x": -487.9, "y": 194.5, "yaw_deg": 57.2, "v_cmd": 0.6, "r_cmd": -0.0, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 136.9, "x": -487.6, "y": 195.0, "yaw_deg": 56.8, "v_cmd": 0.6, "r_cmd": -0.01, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 137.9, "x": -487.4, "y": 195.5, "yaw_deg": 56.0, "v_cmd": 0.6, "r_cmd": -0.02, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 138.9, "x": -487.1, "y": 196.1, "yaw_deg": 54.9, "v_cmd": 0.6, "r_cmd": -0.02, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 139.9, "x": -486.9, "y": 196.3, "yaw_deg": 55.8, "v_cmd": 0.6, "r_cmd": -0.02, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 140.9, "x": -486.7, "y": 196.3, "yaw_deg": 58.0, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 141.9, "x": -486.6, "y": 196.4, "yaw_deg": 57.9, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 142.9, "x": -486.6, "y": 196.4, "yaw_deg": 57.9, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 143.9, "x": -486.7, "y": 196.3, "yaw_deg": 57.8, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 144.9, "x": -486.8, "y": 196.3, "yaw_deg": 57.3, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 145.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 146.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 147.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 148.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 149.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 150.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 151.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 152.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 153.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 154.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 155.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 156.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 157.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 158.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 159.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 160.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 161.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 162.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 163.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 164.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 165.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 166.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 167.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 168.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 169.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 170.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 171.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 172.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 173.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 174.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 175.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 176.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 177.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 178.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.3, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 179.9, "x": -486.8, "y": 196.3, "yaw_deg": 57.3, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 180.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 181.9, "x": -486.7, "y": 196.5, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 182.9, "x": -486.7, "y": 196.5, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 183.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.4, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 184.9, "x": -486.8, "y": 196.3, "yaw_deg": 57.3, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 185.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.6, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 186.9, "x": -486.6, "y": 196.5, "yaw_deg": 57.6, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 187.9, "x": -486.6, "y": 196.5, "yaw_deg": 57.6, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 188.9, "x": -486.7, "y": 196.4, "yaw_deg": 57.6, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 189.9, "x": -486.8, "y": 196.3, "yaw_deg": 57.3, "v_cmd": 0.6, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "APPROACH", "elapsed": 190.9, "x": -486.5, "y": 196.4, "yaw_deg": 60.9, "v_cmd": 0.6, "r_cmd": -0.05, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 191.9, "x": -486.3, "y": 196.4, "yaw_deg": 64.3, "v_cmd": 0.15, "r_cmd": -0.07, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 192.9, "x": -486.1, "y": 196.3, "yaw_deg": 66.2, "v_cmd": 0.15, "r_cmd": -0.09, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 193.9, "x": -486.3, "y": 196.3, "yaw_deg": 64.5, "v_cmd": 0.15, "r_cmd": -0.08, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 194.9, "x": -486.5, "y": 196.4, "yaw_deg": 61.4, "v_cmd": 0.15, "r_cmd": -0.04, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 195.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 196.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 197.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 198.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 199.9, "x": -486.5, "y": 196.4, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 200.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 201.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 202.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 203.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 204.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 205.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 206.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 207.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 208.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 209.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 210.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 211.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 212.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 213.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 214.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 215.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 216.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 217.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 218.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 219.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 220.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 221.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 222.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 223.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 224.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 225.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 226.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 227.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 228.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 229.9, "x": -486.6, "y": 196.4, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 230.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 231.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 232.9, "x": -486.5, "y": 196.5, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 233.9, "x": -486.5, "y": 196.4, "yaw_deg": 60.0, "v_cmd": 0.15, "r_cmd": -0.03, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 234.9, "x": -486.6, "y": 196.4, "yaw_deg": 59.4, "v_cmd": 0.15, "r_cmd": -0.02, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 235.9, "x": -486.3, "y": 196.5, "yaw_deg": 62.9, "v_cmd": 0.15, "r_cmd": -0.06, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 236.9, "x": -486.2, "y": 196.6, "yaw_deg": 64.1, "v_cmd": 0.15, "r_cmd": -0.07, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "WAIT", "elapsed": 0.9, "x": -486.2, "y": 196.6, "yaw_deg": 64.1, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 237.9, "x": -486.2, "y": 196.5, "yaw_deg": 64.1, "v_cmd": 0.15, "r_cmd": -0.07, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "WAIT", "elapsed": 1.9, "x": -486.3, "y": 196.5, "yaw_deg": 64.1, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 238.9, "x": -486.3, "y": 196.4, "yaw_deg": 64.1, "v_cmd": 0.15, "r_cmd": -0.07, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "WAIT", "elapsed": 2.9, "x": -486.3, "y": 196.4, "yaw_deg": 63.8, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 239.9, "x": -486.3, "y": 196.4, "yaw_deg": 63.6, "v_cmd": 0.15, "r_cmd": -0.07, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "WAIT", "elapsed": 3.9, "x": -486.3, "y": 196.5, "yaw_deg": 63.3, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 240.9, "x": -486.3, "y": 196.5, "yaw_deg": 62.8, "v_cmd": 0.15, "r_cmd": -0.06, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "WAIT", "elapsed": 4.9, "x": -486.3, "y": 196.6, "yaw_deg": 62.7, "v_cmd": 0.0, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 241.9, "x": -486.3, "y": 196.6, "yaw_deg": 62.7, "v_cmd": 0.15, "r_cmd": -0.06, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 5.9, "x": -486.3, "y": 196.6, "yaw_deg": 62.7, "v_cmd": -0.8, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 242.9, "x": -486.3, "y": 196.6, "yaw_deg": 62.7, "v_cmd": 0.15, "r_cmd": -0.06, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 6.9, "x": -486.4, "y": 196.5, "yaw_deg": 62.7, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 243.9, "x": -486.4, "y": 196.5, "yaw_deg": 62.7, "v_cmd": 0.15, "r_cmd": -0.06, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 7.9, "x": -486.4, "y": 196.4, "yaw_deg": 63.0, "v_cmd": -0.8, "r_cmd": -0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 244.9, "x": -486.4, "y": 196.4, "yaw_deg": 63.2, "v_cmd": 0.15, "r_cmd": -0.06, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 8.9, "x": -486.4, "y": 196.4, "yaw_deg": 62.4, "v_cmd": -0.8, "r_cmd": 0.0, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 245.9, "x": -486.4, "y": 196.4, "yaw_deg": 61.5, "v_cmd": 0.15, "r_cmd": -0.04, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 9.9, "x": -486.4, "y": 196.5, "yaw_deg": 61.3, "v_cmd": -0.8, "r_cmd": 0.01, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
+{"state": "DOCKED", "elapsed": 246.9, "x": -486.4, "y": 196.5, "yaw_deg": 61.3, "v_cmd": 0.15, "r_cmd": -0.04, "wp_idx": 3, "bay": 2, "votes": {"2": 35}, "clear": 99.0}
+{"state": "UNDOCK", "elapsed": 10.9, "x": -486.4, "y": 196.5, "yaw_deg": 61.3, "v_cmd": -0.8, "r_cmd": 0.01, "wp_idx": 0, "bay": null, "votes": {}, "clear": 99.0}
