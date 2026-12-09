@@ -364,7 +364,7 @@
     <!-- 2) 장애물 부표 36개 -->
     <include>
       <name>buoy_00_red</name>
-      <pose>-547.68 196.01 0 0 0 0</pose>
+      <pose>-549.68 194.01 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_red</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -381,7 +381,7 @@
     </include>
     <include>
       <name>buoy_01_green</name>
-      <pose>-532.95 197.44 0 0 0 0</pose>
+      <pose>-532.95 195.44 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_green</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -398,7 +398,7 @@
     </include>
     <include>
       <name>buoy_02_white</name>
-      <pose>-531.75 194.89 0 0 0 0</pose>
+      <pose>-529.75 192.89 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_white</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -415,7 +415,7 @@
     </include>
     <include>
       <name>buoy_03_black</name>
-      <pose>-521.56 196.23 0 0 0 0</pose>
+      <pose>-517.56 194.23 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_black</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -432,7 +432,7 @@
     </include>
     <include>
       <name>buoy_04_red</name>
-      <pose>-512.75 196.19 0 0 0 0</pose>
+      <pose>-506.75 194.19 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_red</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -449,7 +449,7 @@
     </include>
     <include>
       <name>buoy_05_green</name>
-      <pose>-504.99 197.07 0 0 0 0</pose>
+      <pose>-496.99 195.07 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_green</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -466,7 +466,7 @@
     </include>
     <include>
       <name>buoy_06_white</name>
-      <pose>-544.90 203.55 0 0 0 0</pose>
+      <pose>-546.90 203.15 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_white</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -483,7 +483,7 @@
     </include>
     <include>
       <name>buoy_07_black</name>
-      <pose>-539.14 203.66 0 0 0 0</pose>
+      <pose>-539.14 203.26 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_black</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -500,7 +500,7 @@
     </include>
     <include>
       <name>buoy_08_red</name>
-      <pose>-531.71 204.47 0 0 0 0</pose>
+      <pose>-529.71 204.07 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_red</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -517,7 +517,7 @@
     </include>
     <include>
       <name>buoy_09_green</name>
-      <pose>-522.22 204.46 0 0 0 0</pose>
+      <pose>-518.22 204.06 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_green</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -534,7 +534,7 @@
     </include>
     <include>
       <name>buoy_10_white</name>
-      <pose>-513.19 203.92 0 0 0 0</pose>
+      <pose>-507.19 203.52 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_white</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -551,7 +551,7 @@
     </include>
     <include>
       <name>buoy_11_black</name>
-      <pose>-507.28 202.21 0 0 0 0</pose>
+      <pose>-499.28 201.81 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_black</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -568,7 +568,7 @@
     </include>
     <include>
       <name>buoy_12_red</name>
-      <pose>-543.89 212.12 0 0 0 0</pose>
+      <pose>-545.89 213.32 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_red</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -585,7 +585,7 @@
     </include>
     <include>
       <name>buoy_13_green</name>
-      <pose>-536.66 212.40 0 0 0 0</pose>
+      <pose>-536.66 213.60 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_green</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -602,7 +602,7 @@
     </include>
     <include>
       <name>buoy_14_white</name>
-      <pose>-529.94 208.71 0 0 0 0</pose>
+      <pose>-527.94 209.91 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_white</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -619,7 +619,7 @@
     </include>
     <include>
       <name>buoy_15_black</name>
-      <pose>-522.70 210.63 0 0 0 0</pose>
+      <pose>-518.70 211.83 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_black</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -636,7 +636,7 @@
     </include>
     <include>
       <name>buoy_16_red</name>
-      <pose>-514.91 210.23 0 0 0 0</pose>
+      <pose>-503.91 211.43 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_red</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -653,7 +653,7 @@
     </include>
     <include>
       <name>buoy_17_green</name>
-      <pose>-504.34 211.22 0 0 0 0</pose>
+      <pose>-496.34 212.42 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_green</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -670,7 +670,7 @@
     </include>
     <include>
       <name>buoy_18_white</name>
-      <pose>-545.66 215.70 0 0 0 0</pose>
+      <pose>-547.66 218.50 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_white</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -687,7 +687,7 @@
     </include>
     <include>
       <name>buoy_19_black</name>
-      <pose>-537.07 217.05 0 0 0 0</pose>
+      <pose>-537.07 219.85 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_black</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -704,7 +704,7 @@
     </include>
     <include>
       <name>buoy_20_red</name>
-      <pose>-530.34 217.20 0 0 0 0</pose>
+      <pose>-528.34 220.00 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_red</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -721,7 +721,7 @@
     </include>
     <include>
       <name>buoy_21_green</name>
-      <pose>-521.62 217.59 0 0 0 0</pose>
+      <pose>-517.62 220.39 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_green</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -738,7 +738,7 @@
     </include>
     <include>
       <name>buoy_22_white</name>
-      <pose>-515.69 217.63 0 0 0 0</pose>
+      <pose>-509.69 220.43 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_white</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -755,7 +755,7 @@
     </include>
     <include>
       <name>buoy_23_black</name>
-      <pose>-504.90 218.00 0 0 0 0</pose>
+      <pose>-496.90 220.80 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_black</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -772,7 +772,7 @@
     </include>
     <include>
       <name>buoy_24_red</name>
-      <pose>-546.04 226.47 0 0 0 0</pose>
+      <pose>-548.04 230.87 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_red</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -789,7 +789,7 @@
     </include>
     <include>
       <name>buoy_25_green</name>
-      <pose>-539.06 224.48 0 0 0 0</pose>
+      <pose>-539.06 228.88 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_green</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -806,7 +806,7 @@
     </include>
     <include>
       <name>buoy_26_white</name>
-      <pose>-528.12 224.72 0 0 0 0</pose>
+      <pose>-526.12 229.12 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_white</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -823,7 +823,7 @@
     </include>
     <include>
       <name>buoy_27_black</name>
-      <pose>-521.92 222.90 0 0 0 0</pose>
+      <pose>-517.92 227.30 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_black</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -840,7 +840,7 @@
     </include>
     <include>
       <name>buoy_28_red</name>
-      <pose>-515.21 223.32 0 0 0 0</pose>
+      <pose>-509.21 227.72 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_red</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -857,7 +857,7 @@
     </include>
     <include>
       <name>buoy_29_green</name>
-      <pose>-507.98 225.62 0 0 0 0</pose>
+      <pose>-499.98 230.02 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_green</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -874,7 +874,7 @@
     </include>
     <include>
       <name>buoy_30_white</name>
-      <pose>-544.30 230.41 0 0 0 0</pose>
+      <pose>-546.30 236.41 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_white</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -891,7 +891,7 @@
     </include>
     <include>
       <name>buoy_31_black</name>
-      <pose>-537.46 231.88 0 0 0 0</pose>
+      <pose>-537.46 237.88 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_black</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -908,7 +908,7 @@
     </include>
     <include>
       <name>buoy_32_red</name>
-      <pose>-530.08 230.92 0 0 0 0</pose>
+      <pose>-528.08 236.92 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_red</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -925,7 +925,7 @@
     </include>
     <include>
       <name>buoy_33_green</name>
-      <pose>-520.30 232.51 0 0 0 0</pose>
+      <pose>-516.30 238.51 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_green</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -942,7 +942,7 @@
     </include>
     <include>
       <name>buoy_34_white</name>
-      <pose>-514.19 231.88 0 0 0 0</pose>
+      <pose>-508.19 237.88 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_white</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -959,7 +959,7 @@
     </include>
     <include>
       <name>buoy_35_black</name>
-      <pose>-504.11 233.95 0 0 0 0</pose>
+      <pose>-496.11 239.95 0 0 0 0</pose>
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/mb_marker_buoy_black</uri>
       <plugin name="vrx::PolyhedraBuoyancyDrag" filename="libPolyhedraBuoyancyDrag.so">
         <fluid_density>1000</fluid_density>
@@ -978,7 +978,7 @@
     <!-- 3) 위치 유지 목표점 (반경 5 m 링) -->
     <include>
       <name>station_marker</name>
-      <pose>-498.0 220.0 0 0 0 0</pose>
+      <pose>-470.0 215.0 0 0 0 0</pose>
       <uri>station_marker</uri>
     </include>
 

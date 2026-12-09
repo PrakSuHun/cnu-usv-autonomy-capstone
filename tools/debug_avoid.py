@@ -14,7 +14,7 @@ from usv_mission.mission_node import ObstacleAvoider  # noqa: E402
 from usv_mission.virtual_sensors_node import Circle  # noqa: E402
 from sensor_msgs.msg import LaserScan  # noqa: E402
 
-WP = [(-540, 195), (-535, 208), (-527, 213), (-510, 214)]
+WP = [(-541, 194), (-535, 208), (-533, 225), (-512, 214)]
 
 
 def make_scan(buoys, x, y, yaw, n=72):
