@@ -10,7 +10,7 @@ mission_node:
     dock_speed: 0.6
     kp_heading: 1.2
     max_yaw_rate: 0.6
-    waypoint_radius: 4.0
+    waypoint_radius: 6.0           # 경유점은 경로 안내용 — 6 m 안이면 통과로 간주 (부표 옆까지 파고들지 않게)
 
     # 1) 이안: 부두(베이)에서 직후진으로 빠져나오는 거리
     undock_reverse_distance: 12.0
@@ -20,7 +20,7 @@ mission_node:
     avoid_lookahead: 14.0
     avoid_half_width: 2.8          # 선체 반폭 1.22 m + 여유 1.6 m (부표 간격 7~8 m 통과 가능)
     avoid_slow_distance: 10.0
-    avoid_danger_distance: 7.0     # 이보다 가까운 장애물 방향은 강하게 배제
+    avoid_danger_distance: 6.0     # 이보다 가까운 장애물 방향은 강하게 배제
     emergency_distance: 3.0
 
     # 부표 36개 해역을 통과하는 웨이포인트 [x0, y0, x1, y1, ...]

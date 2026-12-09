@@ -166,6 +166,7 @@ class MissionNode(Node):
         self.wp_best = None          # 현재 웨이포인트까지의 최근접 거리 (정체 감시)
         self.wp_best_t = 0.0
         self.stall_sec = 25.0
+        self.wp_stalls = 0
         # 끼임 감시: 항해 상태에서 20 s 동안 2 m 이상 못 움직이면 후진·선회로 탈출(ESCAPE) 후 복귀
         self.move_ref = None         # (x, y, t)
         self.escape_until = 0.0
@@ -366,14 +367,24 @@ class MissionNode(Node):
         if self.wp_best is None or d < self.wp_best - 0.5:
             self.wp_best, self.wp_best_t = d, self.now()
         elif self.now() - self.wp_best_t > self.stall_sec:
-            self.get_logger().warn(f'웨이포인트 {self.wp_idx + 1} 접근 정체 {self.stall_sec:.0f}s (최근접 {self.wp_best:.1f} m) — 다음 점으로')
+            self.wp_stalls += 1
+            if self.wp_stalls == 1:
+                # 1차: 후진·선회로 빠져나온 뒤 다시 시도
+                self.get_logger().warn(f'웨이포인트 {self.wp_idx + 1} 접근 정체 {self.stall_sec:.0f}s (최근접 {self.wp_best:.1f} m) — 탈출 후 재시도')
+                self.wp_best = None
+                self.escape_return, self.escape_until = 'TRANSIT', self.now() + 7.0
+                self.set_state('ESCAPE')
+                return -0.6, 0.0
+            self.get_logger().warn(f'웨이포인트 {self.wp_idx + 1} 접근 정체 재발 — 다음 점으로')
             self.wp_idx += 1
             self.wp_best = None
+            self.wp_stalls = 0
             return self.go_to(wp, self.v_cruise)
         if d < self.wp_radius:
             self.get_logger().info(f'웨이포인트 {self.wp_idx + 1}/{len(self.waypoints)} 도달')
             self.wp_idx += 1
             self.wp_best = None
+            self.wp_stalls = 0
         return self.go_to(wp, self.v_cruise)
 
     def st_station(self):
