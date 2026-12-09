@@ -27,9 +27,13 @@ FF=$!
 echo "[record] 녹화 시작 → $OUT"
 
 sleep 22
-gz service -s /gui/follow --reqtype gz.msgs.StringMsg --reptype gz.msgs.Boolean --timeout 3000 --req 'data: "wamv"' >/dev/null
-gz service -s /gui/follow/offset --reqtype gz.msgs.Vector3d --reptype gz.msgs.Boolean --timeout 3000 --req 'x: -16, y: -9, z: 8' >/dev/null
-echo "[record] 카메라 추적 시작"
+if [ "${FOLLOW:-0}" = "1" ]; then
+  gz service -s /gui/follow --reqtype gz.msgs.StringMsg --reptype gz.msgs.Boolean --timeout 3000 --req 'data: "wamv"' >/dev/null
+  gz service -s /gui/follow/offset --reqtype gz.msgs.Vector3d --reptype gz.msgs.Boolean --timeout 3000 --req 'x: -16, y: -9, z: 8' >/dev/null
+  echo "[record] 카메라 추적 시작"
+else
+  echo "[record] 고정 조감 카메라 (FOLLOW=1 이면 WAM-V 추적)"
+fi
 
 until timeout 5 ros2 topic echo --once /usv/status 2>/dev/null | grep -q DOCKED; do sleep 2; done
 echo "[record] DOCKED 감지"

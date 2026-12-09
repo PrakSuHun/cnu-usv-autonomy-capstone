@@ -176,10 +176,13 @@ Simulink 로 옮길 경우 ROS Toolbox 의 `Subscribe(/usv/cmd, /usv/odom)` → 
 
 | 임무 | 결과 | 비고 |
 |------|------|------|
-| 이안 | ✅ 16 s | 부두 접촉 없음 |
-| 장애물 회피 | ✅ 통과 | 접촉 추정 4~5회 (선회 중 스침, `tools/analyze_run.py` 기준) — 개선 중 |
-| 위치 유지 | ✅ 8 s 유지 | 평균 오차 1.5~2.6 m (허용 5 m) |
-| 도킹 | ✅ 베이 2 (정답) | 표식 투표 34~37표, 베이 중심선 오차 0.1~0.2 m |
-| 총 소요 | 135~170 s | 이안 시작 → 도킹 완료 |
+| 이안 | ✅ 16 s | 12 m 직후진 후 선회, 부두 접촉 없음 |
+| 장애물 회피 | ✅ 119 s, 웨이포인트 4/4 | 부표 최근접 1.61 m (접촉 기준 1.65 m → 접촉 추정 1회, 스침 수준) |
+| 위치 유지 | ✅ 반경 5 m 내 8 s | 평균 오차 2.10 m (허용 5 m) |
+| 도킹 | ✅ 베이 2 (정답) | 표식 투표 33표, 베이 중심선 오차 0.15 m |
+| 총 소요 | 236 s | 이안 시작 → 도킹 완료 (시뮬레이션 시간, RTF ≈ 0.9) |
 
-세부 수치는 `tools/slides/results.json`, 재현은 `scripts/validate_mission.sh` 로 할 수 있다.
+- `media/demo.mp4` — Gazebo 화면 녹화 (지형 제외 월드, 상태 오버레이 포함)
+- `media/demo_topdown.mp4` — 같은 실행의 미션 로그를 2D 탑다운으로 재생 (`tools/animate_run.py`)
+- `media/mission_log.csv` — 위 실행의 `/usv/status` 기록, 수치는 `tools/analyze_run.py media/mission_log.csv` 로 재계산 가능
+- 재현: `docker exec usv bash /home/cnu/scripts/validate_mission.sh usv_course_lite`

@@ -22,7 +22,7 @@
         <scene>scene</scene>
         <ambient_light>0.4 0.4 0.4</ambient_light>
         <background_color>0.8 0.8 0.8</background_color>
-        <camera_pose>-560 150 60 0 0.75 0.75</camera_pose>
+        <camera_pose>-518 135 70 0 0.8 1.5708</camera_pose>
         <camera_clip>
           <near>0.25</near>
           <far>10000</far>
