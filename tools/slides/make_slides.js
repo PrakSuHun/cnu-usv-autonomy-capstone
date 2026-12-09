@@ -92,7 +92,7 @@ pres.addSection({ title: '과제' });
   });
   const f = img('trajectory.png');
   if (f) s.addImage({ path: f, x: 6.4, y: 1.4, w: 6.4, h: 5.2, objectName: 'course map' });
-  s.addText('코스: 출발 부두 → 부표 36개 해역 → 위치 유지 링(반경 5 m) → 3베이 도크 · sydney_regatta 월드 ENU 좌표', { x: 6.4, y: 6.6, w: 6.4, h: 0.35, fontSize: 10, color: '667788', isTextBox: true, margin: 0, objectName: 'map caption' });
+  s.addText('코스: 출발 부두 → 부표 36개(10×8.8 m 격자, ±1 m) → 위치 유지 링(반경 5 m) → 3베이 도크 · sydney_regatta 월드 ENU 좌표', { x: 6.4, y: 6.6, w: 6.4, h: 0.35, fontSize: 10, color: '667788', isTextBox: true, margin: 0, objectName: 'map caption' });
 }
 
 // ---------- 3. 시스템 구성 ----------
@@ -199,7 +199,7 @@ pres.addSection({ title: '알고리즘' });
   s.addText('판단(Guidance): 상태기계 + LOS 유도 + VFH 회피', { placeholder: 'title' });
   const st = [['WAIT', '9e9e9e'], ['UNDOCK', '7b1fa2'], ['TRANSIT', '1976d2'], ['STATION', 'f9a825'], ['TO_DOCK', '0097a7'], ['ALIGN', 'e64a19'], ['APPROACH', 'c62828'], ['DOCKED', '2e7d32']];
   st.forEach(([n, col], i) => { const x = 0.6 + i * 1.55; box(s, x, 1.5, 1.35, 0.6, col, n, { fs: 12 }); if (i < 7) arrow(s, x + 1.35, 1.8, x + 1.55, 1.8); });
-  const desc = ['', '직후진 12 m', 'WP 4개, 회피', '반경 5 m·8 s', '도크 전방 10 m', '헤딩 정렬·투표', '중심선 LOS·서보', 'x≥1.3 m 정지'];
+  const desc = ['', '직후진 12 m', 'WP 3개, 회피', '반경 5 m·8 s', '도크 전방 10 m', '헤딩 정렬·투표', '중심선 LOS·서보', 'x≥1.3 m 정지'];
   desc.forEach((d, i) => s.addText(d, { x: 0.6 + i * 1.55, y: 2.15, w: 1.35, h: 0.5, fontSize: 9.5, color: '556677', align: 'center', isTextBox: true, margin: 0, objectName: 'sd' + i }));
   s.addText([
     { text: 'VFH 식 회피 — 후보 방향 θ ∈ [−90°, 90°], 5° 간격', options: { bold: true, fontSize: 15, color: THEME.colors.dk2, breakLine: true } },
@@ -253,8 +253,8 @@ pres.addSection({ title: '알고리즘' });
 pres.addSection({ title: '결과' });
 {
   const s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: '결과' });
-  s.addText('결과: 4개 임무 연속 완주 — 시연 영상 (media/demo.mp4)', { placeholder: 'title' });
-  const frames = [['frames/undock.png', '① 이안'], ['frames/transit.png', '② 장애물 회피'], ['frames/station.png', '③ 위치 유지'], ['frames/docked.png', '④ 도킹']];
+  s.addText('결과: 4개 임무 연속 완주 (영상 media/demo.mp4)', { placeholder: 'title' });
+  const frames = [['frames/td_undock.png', '① 이안'], ['frames/td_transit.png', '② 장애물 회피'], ['frames/td_station.png', '③ 위치 유지'], ['frames/td_docked.png', '④ 도킹 (베이 2)']];
   frames.forEach(([f, cap], i) => {
     const x = 0.6 + (i % 2) * 4.25, y = 1.4 + Math.floor(i / 2) * 2.75;
     const p = img(f);
@@ -283,7 +283,7 @@ pres.addSection({ title: '결과' });
     { text: '한계', options: { bold: true, fontSize: 15, color: THEME.colors.accent4, breakLine: true } },
     ...bullets([
       '인지 입력이 가상 센서(월드 기하 + GPS 위치) — 실제 센서 잡음·오검출은 검증 못 함',
-      '부표 밀집 구간에서 선회 관성으로 스치는 경우 발생 (접촉 추정 ' + R.buoy_contacts + '회)',
+      '부표 간격 8 m 이하에서는 VFH 국소 최소(맴돌기)가 재현됨 → 간격 10×8.8 m 로 조정하고 통로 경유점·탈출 안전장치로 해결 (최종 접촉 ' + R.buoy_contacts + '회)',
       '바람 0 m/s 조건; 외란 하의 위치 유지는 미검증',
     ], 12),
     { text: ' ', options: { breakLine: true } },
@@ -304,7 +304,7 @@ pres.addSection({ title: '결과' });
   const avoidScore = Math.max(0, 25 - R.buoy_contacts * 3);
   const rows = [
     ['① 이안', 20, 20, '부두 베이에서 사람 개입 없이 이탈, 접촉 없음'],
-    ['② 장애물 회피', 25, avoidScore, `36개 해역 통과, 접촉 추정 ${R.buoy_contacts}회 (−3점/회)`],
+    ['② 장애물 회피', 25, avoidScore, `36개 해역 통과, 접촉 ${R.buoy_contacts}회 · 최근접 ${R.buoy_min_dist_m} m (접촉 시 −3점/회)`],
     ['③ 위치 유지', 20, 20, `반경 5 m 내 ${R.station_hold_s} s 유지, 평균 오차 ${R.station_mean_err_m} m`],
     ['④ 도킹', 25, R.dock_bay_selected === R.dock_bay_correct ? 20 : 8, `표식 인식으로 정답 베이 접안 (−5: 카메라 입력이 가상 센서)`],
     ['코드·문서', 10, 9, 'README(실행법·파일별 기능), 커스텀 월드, 재현 가능한 Docker 환경'],
