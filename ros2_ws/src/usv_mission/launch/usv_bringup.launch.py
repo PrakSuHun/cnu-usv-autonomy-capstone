@@ -44,6 +44,10 @@ def launch_sim(context):
     actions.extend(vrx_gz.launch.simulation(world_path, headless=headless, paused=False, extra_gz_args=extra))
     actions.extend(vrx_gz.launch.spawn('full', world_name, [wamv]))
     actions.extend(vrx_gz.launch.competition_bridges(world_name))   # /clock 등 공통 브리지
+    # gz-sim 7.0.0 Thruster 플러그인은 <topic> 미지원 → 기본 cmd_thrust 토픽으로 추력 명령을 추가 연결
+    actions.append(Node(package='ros_gz_bridge', executable='parameter_bridge', name='thrust_bridge',
+                        parameters=[{'config_file': os.path.join(WORLDS_SHARE, 'config', 'thrust_bridge.yaml')}],
+                        output='screen'))
     return actions
 
 
