@@ -83,7 +83,7 @@ class VirtualSensorsNode(Node):
         d('emulate_camera', True)
         d('num_bins', 72)
         d('max_range', 40.0)
-        d('min_range', 2.0)
+        d('min_range', 0.3)      # 실제 LiDAR 와 달리 선체 반사가 없으므로 근접 장애물도 그대로 본다
         d('range_noise', 0.05)
         d('rate_hz', 10.0)
         d('pier_origin', [-548.0, 190.0, 3.14159])

@@ -167,6 +167,7 @@ class MissionNode(Node):
         self.wp_best_t = 0.0
         self.stall_sec = 25.0
         self.wp_stalls = 0
+        self.prog = {}               # 상태별 목표 접근 진전 기록 (progress_guard)
         # 끼임 감시: 항해 상태에서 20 s 동안 2 m 이상 못 움직이면 후진·선회로 탈출(ESCAPE) 후 복귀
         self.move_ref = None         # (x, y, t)
         self.escape_until = 0.0
@@ -315,6 +316,21 @@ class MissionNode(Node):
         if self.log_every % 10 == 0:
             self.publish_status(v, r)
 
+    def progress_guard(self, target, key):
+        """목표점까지 최근접 거리가 25 s 동안 0.5 m 도 줄지 않으면 ESCAPE 로 전환하고 True 를 돌려준다."""
+        d = self.dist_to(target)
+        best = self.prog.get(key)
+        if best is None or d < best[0] - 0.5:
+            self.prog[key] = (d, self.now())
+            return False
+        if self.now() - best[1] > self.stall_sec:
+            self.get_logger().warn(f'{self.state}: 목표 접근 정체 {self.stall_sec:.0f}s (최근접 {best[0]:.1f} m) — 후진 탈출 후 재시도')
+            self.prog[key] = None
+            self.escape_return, self.escape_until = self.state, self.now() + 7.0
+            self.set_state('ESCAPE')
+            return True
+        return False
+
     def check_stuck(self):
         """항해 중(TRANSIT/STATION 접근/TO_DOCK) 20 s 동안 2 m 이상 못 움직이면 ESCAPE 로 전환."""
         navigating = self.state in ('TRANSIT', 'TO_DOCK') or \
@@ -407,6 +423,8 @@ class MissionNode(Node):
             self.station_enter_t = None
             self.station_errors = []
         if dist > self.station_r * 1.5:
+            if self.progress_guard(self.station, 'station'):
+                return -0.6, 0.0
             return self.go_to(self.station, self.v_app)
         return self.hold_at(self.station)
 
@@ -420,6 +438,9 @@ class MissionNode(Node):
         wp = pts[self.wp_idx]
         if self.dist_to(wp) < (self.wp_radius if self.wp_idx < len(pts) - 1 else 2.0):
             self.wp_idx += 1
+            self.prog.pop('dock', None)
+        elif self.progress_guard(wp, 'dock'):
+            return -0.6, 0.0
         return self.go_to(wp, self.v_app if self.wp_idx == len(pts) - 1 else self.v_cruise)
 
     def st_align(self):
