@@ -240,6 +240,9 @@ class MissionNode(Node):
     def go_to(self, pt, speed, avoid=True):
         """목표점으로 향하는 (v, r). avoid=True 면 LiDAR 회피 방향 선택."""
         goal_b = self.bearing_to(pt)
+        if abs(goal_b) > math.radians(100):
+            # 목표가 뒤쪽: 전진하지 말고 제자리 선회로 먼저 목표를 바라본다 (회피 후보 ±90° 로는 못 돌아섬)
+            return 0.0, math.copysign(self.r_max, goal_b)
         if avoid and self.scan is not None:
             th, clear = self.avoider.choose(self.scan, goal_b)
             front = self.avoider.front_min(self.scan)
