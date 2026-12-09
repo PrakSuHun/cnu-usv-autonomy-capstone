@@ -52,10 +52,26 @@
   <xacro:include filename="$(find wamv_description)/urdf/cpu_cases.xacro" />
   <xacro:cpu_cases position="-0.15 0 1.53" orientation="0 0 0"/>
 
-  <xacro:include filename="$(find usv_worlds)/urdf/camera_lite.xacro"/>
-  <xacro:usv_camera_lite name="front_left_camera" y="0.1" x="0.75" P="${radians(15)}" width="640" height="360" rate="10.0"/>
+  <!-- 환경변수로 센서 on/off 및 해상도 조절 (성능 벤치/튜닝용). 기본값은 모두 on -->
+  <xacro:property name="camera_on" value="$(optenv USV_CAMERA 1)"/>
+  <xacro:property name="lidar_on" value="$(optenv USV_LIDAR 1)"/>
+  <xacro:property name="cam_w" value="$(optenv USV_CAM_W 640)"/>
+  <xacro:property name="cam_h" value="$(optenv USV_CAM_H 360)"/>
+  <xacro:property name="cam_hz" value="$(optenv USV_CAM_HZ 10.0)"/>
+  <xacro:property name="lidar_samples" value="$(optenv USV_LIDAR_SAMPLES 720)"/>
+  <xacro:property name="lidar_hz" value="$(optenv USV_LIDAR_HZ 10)"/>
+
+  <xacro:if value="${camera_on == '1'}">
+    <xacro:include filename="$(find usv_worlds)/urdf/camera_lite.xacro"/>
+    <xacro:usv_camera_lite name="front_left_camera" y="0.1" x="0.75" P="${radians(15)}"
+                           width="${cam_w}" height="${cam_h}" rate="${cam_hz}"/>
+  </xacro:if>
 
   <xacro:wamv_gps name="gps_wamv" x="-0.85" />
   <xacro:wamv_imu name="imu_wamv" y="-0.2" />
-  <xacro:wamv_3d_lidar name="lidar_wamv" y="-0.3" vertical_lasers="16" samples="720" update_rate="10"/>
+
+  <xacro:if value="${lidar_on == '1'}">
+    <xacro:wamv_3d_lidar name="lidar_wamv" y="-0.3" vertical_lasers="16"
+                         samples="${lidar_samples}" update_rate="${lidar_hz}"/>
+  </xacro:if>
 </robot>
