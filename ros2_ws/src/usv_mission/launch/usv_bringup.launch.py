@@ -22,7 +22,6 @@ from vrx_gz.model import Model
 
 WORLDS_SHARE = get_package_share_directory('usv_worlds')
 MISSION_SHARE = get_package_share_directory('usv_mission')
-WORLD = os.path.join(WORLDS_SHARE, 'worlds', 'usv_course')           # 확장자 없이 (vrx_gz 가 .sdf 붙임)
 WAMV_URDF = os.path.join(WORLDS_SHARE, 'urdf', 'wamv_lite.urdf.xacro')
 PARAMS = os.path.join(MISSION_SHARE, 'config', 'mission.yaml')
 
@@ -32,12 +31,15 @@ SPAWN_POSE = [-549.5, 181.0, 0.0, 0.0, 0.0, 3.14159]
 
 def launch_sim(context):
     headless = LaunchConfiguration('headless').perform(context).lower() == 'true'
+    extra = LaunchConfiguration('extra_gz_args').perform(context)
+    world_name = LaunchConfiguration('world').perform(context)      # usv_course | usv_course_lite
+    world_path = os.path.join(WORLDS_SHARE, 'worlds', world_name)   # 확장자 없이 (vrx_gz 가 .sdf 붙임)
     wamv = Model('wamv', 'wam-v', SPAWN_POSE)
     wamv.set_urdf(WAMV_URDF)
     actions = []
-    actions.extend(vrx_gz.launch.simulation(WORLD, headless=headless, paused=False, extra_gz_args=''))
-    actions.extend(vrx_gz.launch.spawn('full', 'usv_course', [wamv]))
-    actions.extend(vrx_gz.launch.competition_bridges('usv_course'))   # /clock 등 공통 브리지
+    actions.extend(vrx_gz.launch.simulation(world_path, headless=headless, paused=False, extra_gz_args=extra))
+    actions.extend(vrx_gz.launch.spawn('full', world_name, [wamv]))
+    actions.extend(vrx_gz.launch.competition_bridges(world_name))   # /clock 등 공통 브리지
     return actions
 
 
@@ -54,8 +56,12 @@ def generate_launch_description():
 
     return LaunchDescription([
         DeclareLaunchArgument('headless', default_value='false'),
+        # usv_course: 전체(지형 포함) / usv_course_lite: 지형 메시 제외(소프트웨어 렌더링 개발용)
+        DeclareLaunchArgument('world', default_value='usv_course'),
         DeclareLaunchArgument('autonomy', default_value='true'),
         DeclareLaunchArgument('node_delay', default_value='12.0'),
+        # 소프트웨어 렌더링 환경에서는 센서 렌더 엔진을 ogre(1세대)로 두는 것이 훨씬 빠르다
+        DeclareLaunchArgument('extra_gz_args', default_value='--render-engine-server ogre'),
         AppendEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.join(WORLDS_SHARE, 'models')),
         AppendEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.join(WORLDS_SHARE, 'worlds')),
         OpaqueFunction(function=launch_sim),

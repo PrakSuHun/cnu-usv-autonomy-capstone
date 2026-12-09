@@ -142,6 +142,16 @@ def make_world(vrx):
     open(out, 'w').write(head.rstrip() + '\n' + body)
     print('wrote', out)
 
+    # 경량판: 지형 메시(sydney_regatta) 제외. 소프트웨어 렌더링 환경에서 센서 렌더 초기화/속도용.
+    lite_head = re.sub(r'    <include>\n      <pose> 0 0 0\.2 0 0 0 </pose>\n'
+                       r'      <uri>https://fuel\.gazebosim\.org/1\.0/openrobotics/models/sydney_regatta</uri>\n'
+                       r'    </include>\n', '', head)
+    lite_head = lite_head.replace('<world name="usv_course">', '<world name="usv_course_lite">')
+    assert 'sydney_regatta</uri>' not in lite_head, '지형 include 제거 실패'
+    out_lite = os.path.join(WORLDS_PKG, 'worlds', 'usv_course_lite.sdf')
+    open(out_lite, 'w').write(lite_head.rstrip() + '\n' + body)
+    print('wrote', out_lite)
+
 
 if __name__ == '__main__':
     if len(sys.argv) < 2:
