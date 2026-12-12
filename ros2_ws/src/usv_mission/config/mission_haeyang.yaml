@@ -18,6 +18,7 @@ mission_haeyang_node:
     # ②⑤ 위치유지 — 부표 반경 5 m 안에서 대지속력 0.1 m/s 이하로 5 s
     wp1: [0.0, 10.0]
     wp2: [-20.0, -14.0]
+    wp2_via: [-28.0, 0.0]          # 탐색(노랑) → WP2 사이 경유점: 장애물 구역 모서리(진입 게이트 -30,-10 · 돔 -34,-11) 를 비켜 감
     station_radius: 5.0
     station_hold_sec: 6.0
     station_speed_max: 0.1
@@ -35,7 +36,7 @@ mission_haeyang_node:
     dock_sideways: true            # 순수 옆걸음 진입 (선수각 유지, 횡이동)
     dock_heading_deg: 0.0          # 옆걸음 때 유지할 선수각 (동향) — 북쪽(베이)으로 횡이동
     dock_sway_speed: 0.4
-    dock_look_via: [4.5, 11.0]     # WP1 부표를 동쪽으로 돌아 대기선으로 가는 경유점
+    dock_look_via: [5.5, 7.5, 5.5, 13.0]   # WP1 부표를 동쪽으로 돌아 대기선으로 가는 경유점 (x,y 쌍 — 부표에서 3 m 이상)
 
     # ④ 탐색 — 부표 3 개를 반경 5 m 로 1 회전. 빨강·초록 = 우현(시계) · 노랑 = 좌현(반시계)
     search_buoys: ["red:-31.0:28.0", "green:-57.0:23.0", "yellow:-42.0:7.0"]

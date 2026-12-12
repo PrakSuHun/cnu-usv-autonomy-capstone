@@ -12,7 +12,8 @@ LOG=~/output/hy_${TAG}.log
 ros2 launch usv_mission haeyang_bringup.launch.py headless:=true > "$LOG" 2>&1 &
 until ros2 topic list 2>/dev/null | grep -q /usv/status; do sleep 1; done
 ros2 topic echo --csv --full-length /usv/status > ~/output/hy_${TAG}_status.csv 2>/dev/null &
-ros2 topic echo /vrx/contacts > ~/output/hy_${TAG}_contacts.txt 2>/dev/null &
+# 접촉 토픽은 타입 조회가 늦어 세그폴트가 날 수 있어 타입을 명시하고 실패해도 무시
+(ros2 topic echo /vrx/contacts ros_gz_interfaces/msg/Contacts > ~/output/hy_${TAG}_contacts.txt 2>/dev/null || true) &
 T0=$(date +%s)
 until timeout 5 ros2 topic echo --once /usv/status 2>/dev/null | grep -q '"DONE"'; do
   sleep 3

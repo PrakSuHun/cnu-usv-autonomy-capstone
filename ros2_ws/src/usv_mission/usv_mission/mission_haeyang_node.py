@@ -31,12 +31,12 @@ class MissionHaeyangNode(Node):
         d('start_delay', 3.0); d('rate_hz', 10.0)
         d('cruise_speed', 1.5); d('slow_speed', 0.8); d('kp_heading', 1.2); d('max_yaw_rate', 0.6)
         d('gates', [0.0, -26.0]); d('gate_half_width', 4.5); d('gate_pass_radius', 1.5)
-        d('wp1', [0.0, 10.0]); d('wp2', [-20.0, -14.0]); d('station_radius', 5.0); d('station_hold_sec', 6.0)
+        d('wp1', [0.0, 10.0]); d('wp2', [-20.0, -14.0]); d('wp2_via', [-28.0, 0.0]); d('station_radius', 5.0); d('station_hold_sec', 6.0)
         d('station_speed_max', 0.1); d('station_stand_off', 2.0)
         d('dock_bay_x', [-8.6, 0.0, 8.6]); d('dock_placards', ['blue:square', 'green:circle', 'red:triangle'])
         d('dock_entrance_y', 22.5); d('dock_back_y', 29.8); d('dock_stage_y', 15.5); d('dock_inside_y', 26.0)
         d('dock_target_shape', 'circle'); d('dock_target_color', 'green'); d('dock_sideways', True)
-        d('dock_heading_deg', 0.0); d('dock_sway_speed', 0.4); d('dock_look_via', [4.5, 11.0])
+        d('dock_heading_deg', 0.0); d('dock_sway_speed', 0.4); d('dock_look_via', [5.5, 7.5, 5.5, 13.0])
         d('search_buoys', ['red:-31.0:28.0']); d('search_order', ['red', 'green', 'yellow'])
         d('search_radius', 5.0); d('search_points', 12)
         d('obs_entry', [-30.0, -15.0]); d('obs_waypoints', [-34.5, -16.5]); d('obs_boundary', [-70.0, -30.0, -46.0, -8.0])
@@ -50,13 +50,13 @@ class MissionHaeyangNode(Node):
         self.kp_h, self.r_max = g('kp_heading'), g('max_yaw_rate')
         gl = g('gates'); self.gates = [(gl[i], gl[i + 1]) for i in range(0, len(gl) - 1, 2)]
         self.gate_hw, self.gate_pr = g('gate_half_width'), g('gate_pass_radius')
-        self.wp1, self.wp2 = tuple(g('wp1')), tuple(g('wp2'))
+        self.wp1, self.wp2, self.wp2_via = tuple(g('wp1')), tuple(g('wp2')), tuple(g('wp2_via')); self.wp2_via_done = False
         self.st_r, self.st_hold, self.st_vmax, self.st_off = g('station_radius'), g('station_hold_sec'), g('station_speed_max'), g('station_stand_off')
         self.bay_x = g('dock_bay_x'); self.placards = [tuple(p.split(':')) for p in g('dock_placards')]
         self.dock_entry_y, self.dock_back_y, self.stage_y, self.inside_y = g('dock_entrance_y'), g('dock_back_y'), g('dock_stage_y'), g('dock_inside_y')
         self.target = (g('dock_target_shape'), g('dock_target_color'))
         self.dock_sideways, self.dock_heading = g('dock_sideways'), math.radians(g('dock_heading_deg'))
-        self.sway_v = g('dock_sway_speed'); self.look_via = tuple(g('dock_look_via')); self.look_via_done = False
+        self.sway_v = g('dock_sway_speed'); lv = g('dock_look_via'); self.look_via = [(lv[i], lv[i + 1]) for i in range(0, len(lv) - 1, 2)]; self.look_via_i = 0
         self.search = {}
         for s in g('search_buoys'):
             c, x, y = s.split(':'); self.search[c] = (float(x), float(y))
@@ -75,7 +75,7 @@ class MissionHaeyangNode(Node):
         self.search_i = 0; self.loiter = []; self.loiter_i = 0
         self.obs_i = 0; self.boundary_violation = False
         self.seg_times = {}; self.contacts = 0
-        self.escape_until = 0.0; self.escape_return = None; self.move_ref = None; self.prog = {}
+        self.escape_until = 0.0; self.escape_return = None; self.move_ref = None; self.prog = {}; self.stuck_t0 = None
         self.log_n = 0
 
         self.pub_cmd = self.create_publisher(Twist, '/usv/cmd', 10)
@@ -122,9 +122,9 @@ class MissionHaeyangNode(Node):
         t = Twist(); t.linear.x, t.linear.y, t.angular.z = float(v), float(vy), float(r)
         self.pub_cmd.publish(t)
 
-    def go_to(self, p, speed, avoid=True):
+    def go_to(self, p, speed, avoid=True, pivot_deg=100.0):
         gb = self.bearing_to(p)
-        if abs(gb) > math.radians(100):
+        if abs(gb) > math.radians(pivot_deg):          # 목표가 크게 벗어나면 제자리 선회부터
             return 0.0, math.copysign(self.r_max, gb)
         if avoid and self.scan is not None:
             th, clear = self.avoider.choose(self.scan, gb)
@@ -159,6 +159,21 @@ class MissionHaeyangNode(Node):
             self.set_state('ESCAPE'); return True
         return False
 
+    def check_stuck(self, v, r, vy):
+        """전진 명령(≥0.3 m/s) 인데 8 s 넘게 거의 움직이지 않으면(부표·벽에 걸림) ESCAPE 로 빠져나온다."""
+        if self.state in ('WAIT', 'DONE', 'ESCAPE', 'DOCK_SWAY', 'DOCKED', 'DOCK_EXIT'):
+            self.stuck_t0 = None; return v, r, vy
+        moving = math.hypot(*self.vel) > 0.08 or v < 0.3
+        if moving:
+            self.stuck_t0 = None; return v, r, vy
+        if self.stuck_t0 is None:
+            self.stuck_t0 = self.now(); return v, r, vy
+        if self.now() - self.stuck_t0 > 8.0:
+            self.get_logger().warn(f'{self.state}: 전진 명령 중 8 s 정지(걸림) — 후진 탈출')
+            self.stuck_t0 = None; self.escape_return = self.state; self.escape_until = self.now() + 6.0
+            self.set_state('ESCAPE'); return -0.5, 0.0, 0.0
+        return v, r, vy
+
     # ---------- 메인 ----------
     def step(self):
         if self.pose is None:
@@ -173,6 +188,7 @@ class MissionHaeyangNode(Node):
                 self.get_logger().error(f'가상경계선 이탈! ({x:.1f}, {y:.1f})')
         out = getattr(self, 'st_' + self.state.lower())()
         v, r, vy = (out + (0.0,))[:3]
+        v, r, vy = self.check_stuck(v, r, vy)
         self.send(v, r, vy)
         self.prev_pos = (x, y)
         self.log_n += 1
@@ -209,7 +225,9 @@ class MissionHaeyangNode(Node):
         if self.dist_to(goal) > 2.5 and self.station_enter is None:
             if self.progress_guard(goal, key):
                 return -0.5, 0.0
-            v, r = self.go_to(goal, self.v_slow, avoid=False)     # 부표 자체가 정면 장애물로 잡히므로 회피 없이 LOS
+            # 멀리서는 회피 켜고 순항, 6 m 안에서는 부표 자체가 정면 장애물로 잡히므로 회피 없이 LOS 로 접근
+            far = self.dist_to(goal) > 6.0
+            v, r = self.go_to(goal, self.v_cruise if far else self.v_slow, avoid=far)
             return min(v, 0.35 * self.dist_to(goal)), r           # 유지점에 가까워질수록 감속 (overshoot 방지)
         v, r, vy = self.hold_at(goal, self.pose[2] if self.station_enter else math.pi / 2)
         t = self.now()
@@ -231,19 +249,30 @@ class MissionHaeyangNode(Node):
         return self._station(self.wp1, 'DOCK_LOOK', 'wp1')
 
     def st_wp2(self):
+        # 노랑 부표에서 WP2 로 곧장 가면 장애물 구역 북동 모서리(진입 게이트·돔)를 스치므로 동쪽 경유점을 거친다
+        if not self.wp2_via_done:
+            if self.dist_to(self.wp2_via) < 3.0:
+                self.wp2_via_done = True
+            else:
+                if self.progress_guard(self.wp2_via, 'wp2_via'):
+                    return -0.5, 0.0
+                return self.go_to(self.wp2_via, self.v_cruise)
         return self._station(self.wp2, 'OBS', 'wp2')
 
     # ----- 도킹 -----
     def st_dock_look(self):
         """베이 앞 대기선 중앙에서 북쪽(도크)을 보며 표식을 투표로 식별한다."""
         stage = (self.bay_x[1], self.stage_y)
-        # WP1 부표(0,10) 가 대기선으로 가는 직선 위에 있으므로 동쪽 경유점으로 돌아간다
-        if not self.look_via_done:
-            if self.dist_to(self.look_via) < 2.0:
-                self.look_via_done = True
-            else:
-                v, r = self.go_to(self.look_via, self.v_slow, avoid=False)
-                return v, r
+        # WP1 부표(0,10) 가 대기선으로 가는 직선 위에 있으므로 동쪽 경유점들을 돌아간다 (부표에서 ≥3 m)
+        while self.look_via_i < len(self.look_via) and self.dist_to(self.look_via[self.look_via_i]) < 2.0:
+            self.look_via_i += 1
+        if self.look_via_i < len(self.look_via):
+            via = self.look_via[self.look_via_i]
+            if self.progress_guard(via, f'dock_via{self.look_via_i}'):
+                return -0.5, 0.0
+            # 바로 앞 3 m 에 부표가 있으므로 전진하며 돌지 않고 먼저 제자리에서 경유점을 바라본다
+            v, r = self.go_to(via, self.v_slow, avoid=False, pivot_deg=25.0)
+            return min(v, max(0.3, 0.35 * self.dist_to(via))), r
         if self.dist_to(stage) > 1.5:
             if self.progress_guard(stage, 'dock_look'):
                 return -0.5, 0.0
