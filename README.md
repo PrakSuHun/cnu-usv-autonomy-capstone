@@ -78,10 +78,18 @@ python3 tools/plot_haeyang.py --speed output/hy_r1_status.csv media/speed_haeyan
 
 ## 2. 실행 방법 (Simulink / MATLAB)
 
-> 이 절은 MATLAB 작업 상태에 따라 갱신한다. (현재: 교수님 `TP_manual` 기준 코드를 `official/60-텀프로젝트/TP_manual` 에 동봉, 자율주행판 `matlab/` 작업 중)
+```bash
+AUTONOMY=0 bash run_all.sh        # ① 컨테이너/WSL: 월드·배·측위·인지(+인지 요약 브리지)만 — 판단·제어는 Simulink
+```
+```matlab
+cd matlab; setup                  % ② 경로·파라미터 (교수님 TP_manual_setup 포함, ROS_DOMAIN_ID 7)
+build_tp_auto                     %    처음 한 번: TP_auto_vrx.slx 생성 + img/ 캡처
+open_system('TP_auto_vrx')        %    Run — InitFcn 이 토픽·RTF 를 확인하고 GCS 창을 띄운다
+```
 
-- 유도·제어·추력배분의 **기준 구현**은 ROS 2 노드(`controller_node.py`, `mission_haeyang_node.py`)이며, 아래 블록도와 1:1 로 대응한다.
-- Simulink 로 돌릴 때는 `run_all.sh` 를 `AUTONOMY=0 bash run_all.sh` 로 띄워 파이썬 쪽 판단·제어 노드를 빼고(인지·측위 노드만), MATLAB 에서 `matlab/setup.m` → `TP_auto_vrx.slx` Run.
+- 모델 구성·파일 설명은 `matlab/README.md`. 뼈대는 교수님 `TP_manual_vrx`(Navigation · Allocation · Thrusters · GCS · Logging)이고 ManualPad 자리에
+  **Mission(Stateflow 12 상태) → Guidance → Control** 이 들어간다. 인지는 파이썬 `percep_bridge_node` 가 `/usv/percep/*` 숫자 토픽으로 요약해 준다.
+- **현재 상태(정직하게)**: 개발 PC(Mac)에 MATLAB 이 없어 `matlab/` 은 **빌드·실행을 검증하지 못한 초안**이다. 검증된 기준 구현은 ROS 2 노드(`controller_node.py`, `mission_haeyang_node.py`)이며 아래 블록도와 1:1 로 대응한다.
 
 ```
  측위  /usv/odom (x, y, ψ, u, v, r)  ─┐
