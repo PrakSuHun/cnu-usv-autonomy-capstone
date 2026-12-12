@@ -209,7 +209,7 @@ class MissionHaeyangNode(Node):
         if self.dist_to(goal) > 2.5 and self.station_enter is None:
             if self.progress_guard(goal, key):
                 return -0.5, 0.0
-            return self.go_to(goal, self.v_slow)
+            return self.go_to(goal, self.v_slow, avoid=False)     # 부표 자체가 정면 장애물로 잡히므로 회피 없이 LOS
         v, r, vy = self.hold_at(goal, self.pose[2] if self.station_enter else math.pi / 2)
         t = self.now()
         if d_buoy <= self.st_r and spd <= self.st_vmax and self.dist_to(goal) < 1.5:

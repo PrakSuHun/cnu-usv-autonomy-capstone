@@ -21,7 +21,7 @@ mission_haeyang_node:
     station_radius: 5.0
     station_hold_sec: 6.0
     station_speed_max: 0.1
-    station_stand_off: 2.0         # 부표(반지름 0.5 m)에 닿지 않도록 중심에서 이만큼 떨어져 정지
+    station_stand_off: 2.5         # 부표(반지름 0.5 m)에 닿지 않도록 중심에서 이만큼 떨어져 정지
 
     # ③ 도킹 — 베이 중심 동 -8.6 / 0 / +8.6, 입구 북 22.5, 뒷벽 북 29.8 (폭 8 · 깊이 7)
     dock_bay_x: [-8.6, 0.0, 8.6]
