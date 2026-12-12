@@ -51,7 +51,8 @@ def prepare(context):
         if not os.path.exists(lite_urdf) or os.path.getmtime(URDF) > os.path.getmtime(lite_urdf):
             import re
             src = open(URDF, encoding='utf-8').read()
-            src = re.sub(r'<sensor type="(camera|gpu_ray|gpu_lidar)".*?</sensor>', '', src, flags=re.S)
+            # 속성 순서가 name/type 어느 쪽이든 렌더링 센서 블록을 통째로 뗀다
+            src = re.sub(r'<sensor\b[^>]*type="(camera|gpu_ray|gpu_lidar)"[^>]*>.*?</sensor>', '', src, flags=re.S)
             open(lite_urdf, 'w', encoding='utf-8').write(src)
         urdf = lite_urdf
     else:

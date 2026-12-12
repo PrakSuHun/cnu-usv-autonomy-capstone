@@ -1,0 +1,26 @@
+#!/bin/bash
+# 컨테이너 안에서 실행: 공식 월드(haeyangnuri) 7 구간 미션을 헤드리스로 돌려 DONE 까지 기다린 뒤 기록을 남긴다.
+#   bash /home/cnu/scripts/validate_haeyang.sh [최대 대기 초=900] [태그]
+# 결과: ~/output/hy_<태그>.log, ~/output/hy_<태그>_status.csv, ~/output/hy_<태그>_contacts.txt
+LIMIT="${1:-900}"; TAG="${2:-$(date +%H%M%S)}"
+source /opt/ros/humble/setup.bash
+source ~/vrx_ws/install/setup.bash
+source ~/ros2_ws/install/setup.bash
+export USV_REPO="${USV_REPO:-$HOME/repo}"
+bash ~/scripts/stop_sim.sh >/dev/null 2>&1
+LOG=~/output/hy_${TAG}.log
+ros2 launch usv_mission haeyang_bringup.launch.py headless:=true > "$LOG" 2>&1 &
+until ros2 topic list 2>/dev/null | grep -q /usv/status; do sleep 1; done
+ros2 topic echo --csv --full-length /usv/status > ~/output/hy_${TAG}_status.csv 2>/dev/null &
+ros2 topic echo /vrx/contacts > ~/output/hy_${TAG}_contacts.txt 2>/dev/null &
+T0=$(date +%s)
+until timeout 5 ros2 topic echo --once /usv/status 2>/dev/null | grep -q '"DONE"'; do
+  sleep 3
+  if [ $(( $(date +%s) - T0 )) -gt "$LIMIT" ]; then echo "[validate] 시간 초과 (${LIMIT}s)"; break; fi
+  if ! pgrep -f "gz sim server" >/dev/null; then echo "[validate] gz sim 종료됨"; break; fi
+done
+sleep 3
+pkill -f "topic echo"
+bash ~/scripts/stop_sim.sh >/dev/null 2>&1
+echo "[validate] 로그 $LOG"
+grep -a "mission_haeyang_node\]" "$LOG" | sed 's/\x1b\[[0-9;]*m//g; s/.*\]: //' | grep -v "process started" | tail -40
