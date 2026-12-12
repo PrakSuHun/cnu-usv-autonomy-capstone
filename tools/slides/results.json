@@ -1,18 +1,23 @@
 {
   "github": "https://github.com/PrakSuHun/cnu-usv-autonomy-capstone",
-  "total_time_s": 203.9,
-  "undock_s": 16.0,
-  "transit_s": 75.5,
-  "station_s": 45.4,
-  "dock_s": 67.0,
-  "station_mean_err_m": 1.73,
-  "station_hold_s": 8.0,
-  "buoy_contacts": 0,
-  "buoy_min_dist_m": 2.33,
-  "dock_bay_selected": 2,
-  "dock_bay_correct": 2,
-  "dock_votes": 31,
-  "dock_centerline_err_m": 0.01,
-  "rtf": 0.9,
-  "video": "media/demo.mp4"
+  "video": "media/demo_haeyang.mp4",
+  "rep": {
+    "mission_time_s": 505.3,
+    "seg": {"GATES": 25.1, "WP1": 16.3, "DOCK": 94.9, "SEARCH": 178.4, "WP2": 50.4, "OBS": 136.7, "GOAL": 8.5},
+    "gates": 6,
+    "wp1_mean_d": 3.91, "wp2_mean_d": 3.90,
+    "dock_bay": 2, "dock_votes": 42, "dock_herr_max": 4.1, "dock_herr_mean": 1.0, "dock_u_max": 0.05,
+    "search_sweep": {"red": -458, "green": -404, "yellow": 356},
+    "obs_min_clear": 10.1,
+    "contacts": 0,
+    "escapes": 0
+  },
+  "repeat": {
+    "n": 5,
+    "done": 5,
+    "time_mean": 0,
+    "time_std": 0,
+    "rows": []
+  },
+  "rtf": 0.95
 }
