@@ -144,8 +144,9 @@ class MissionHaeyangNode(Node):
         dx, dy = p[0] - self.pose[0], p[1] - self.pose[1]
         c, s = math.cos(self.pose[2]), math.sin(self.pose[2])
         ex, ey = dx * c + dy * s, -dx * s + dy * c        # 선체 좌표 오차 (앞, 좌)
-        v = clamp(0.5 * ex - 0.8 * self.vel[0], -0.6, 0.6)
-        vy = clamp(0.5 * ey - 0.8 * self.vel[1], -0.4, 0.4)
+        # PD 위치 유지 (낮은 게인 + 불감대: 파도 속에서 출렁이지 않게)
+        v = 0.0 if abs(ex) < 0.25 else clamp(0.3 * ex - 0.5 * self.vel[0], -0.45, 0.45)
+        vy = 0.0 if abs(ey) < 0.25 else clamp(0.3 * ey - 0.5 * self.vel[1], -0.3, 0.3)
         return v, self.heading_cmd(heading), vy
 
     def progress_guard(self, target, key):
@@ -205,7 +206,7 @@ class MissionHaeyangNode(Node):
         goal = (buoy[0], buoy[1] - self.st_off)          # 부표 남쪽 2 m 에 정지 (부표에 닿지 않게)
         d_buoy = self.dist_to(buoy)
         spd = math.hypot(*self.vel)
-        if d_buoy > self.st_r + 2.0:
+        if self.dist_to(goal) > 2.5 and self.station_enter is None:
             if self.progress_guard(goal, key):
                 return -0.5, 0.0
             return self.go_to(goal, self.v_slow)
@@ -220,7 +221,7 @@ class MissionHaeyangNode(Node):
                 self.get_logger().info(f'{key} 성공: {t - self.station_enter:.1f} s 정지, 평균 거리 {sum(self.station_errs) / len(self.station_errs):.2f} m')
                 self.station_enter = None; self.station_errs = []
                 self.set_state(next_state)
-        elif self.station_enter is not None and (d_buoy > self.st_r or spd > self.st_vmax * 2.5):
+        elif self.station_enter is not None and (d_buoy > self.st_r or spd > self.st_vmax * 3.5):
             self.get_logger().warn(f'{key}: 유지 중단 (거리 {d_buoy:.1f} m, 속력 {spd:.2f} m/s) — 다시')
             self.station_enter = None; self.station_errs = []
         return v, r, vy
