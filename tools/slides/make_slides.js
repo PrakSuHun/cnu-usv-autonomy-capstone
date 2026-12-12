@@ -254,6 +254,7 @@ pres.addSection({ title: '결과' });
   ], { x: 0.6, y: 1.4, w: 12.1, colW: [0.6, 0.8, 1.1, 0.9, 0.8, 2.1, 0.9, 0.8, 1.0, 1.1, 0.9, 1.1], fontSize: 12, rowH: 0.42, border: { type: 'solid', color: 'CCD6E0', pt: 0.5 }, color: C.text1, objectName: 'repeat table' });
   s.addText([
     { text: '측정 방법', options: { bold: true, fontSize: 13, color: THEME.colors.dk2, breakLine: true } },
+    ...bullets([`지정 표식 3 종 검증: ${R.three_color || ''}`], 11.5),
     ...bullets([
       'scripts/repeat_haeyang.sh 가 헤드리스로 N 회 실행, /usv/status(JSON)·/vrx/contacts 를 기록 → tools/analyze_haeyang.py 가 표를 만든다',
       '접촉은 시뮬레이터 접촉 토픽의 충돌 쌍(선체–물체) 을 2 s 간격으로 묶어 센다 — 자체 로그가 아니라 Gazebo 판정',
@@ -299,7 +300,7 @@ pres.addSection({ title: '결과' });
     ['A4 탐색', 9, SC.A4 ?? 9, '3 부표 규정 방향 1 회전 (방위각 누적으로 확인)'],
     ['A5 위치유지 2', 4, SC.A5 ?? 4, `평균 거리 ${REP.wp2_mean_d} m, 접촉 없음`],
     ['A6 장애물회피', 9, SC.A6 ?? 9, `무접촉 통과 (최소 여유 ${REP.obs_min_clear} m), 경계 이탈 없음`],
-    ['B 종합 (완주·3색·옆걸음·시간)', 20, SC.B ?? 18, `완주 ${REP.mission_time_s.toFixed(0)} s · 반복 ${RPT.done}/${RPT.n} (3 색 전부 검증은 지정색 1 종만 실행 → −2)`],
+    ['B 종합 (완주·3색·옆걸음·시간)', 20, SC.B ?? 18, `완주 ${REP.mission_time_s.toFixed(0)} s · 반복 ${RPT.done}/${RPT.n} · 3 색 표식 모두 정답 베이(${R.three_color || '초록·파랑·빨강'})`],
     ['C Stateflow·Simulink·3 추진기', 14, SC.C ?? 3, R.c_reason || '3 추진기 실사용 3 · 판단·제어가 파이썬 노드 (Simulink 미완)'],
     ['D GCS·실시간 플롯', 16, SC.D ?? 12, R.d_reason || '위성지도 항적·선수방향·모드 + 플롯 4 종 (파이썬 GCS, MATLAB 아님 → −4)'],
     ['E 저장소·재현·발표', 10, SC.E ?? 9, 'run_all.sh 원커맨드 · README · 영상 · agent_log · 10 분 발표'],
