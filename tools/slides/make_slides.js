@@ -247,11 +247,11 @@ pres.addSection({ title: '결과' });
 {
   const s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: '결과' });
   s.addText(`반복 시행 ${RPT.n} 회: 완주 ${RPT.done}/${RPT.n} · 임무 시간 ${RPT.time_mean.toFixed(1)} ± ${RPT.time_std.toFixed(1)} s`, { placeholder: 'title' });
-  const rows = RPT.rows.length ? RPT.rows : [['—', '—', '—', '—', '—', '—', '—', '—', '—', '—', '—']];
+  const rows = RPT.rows.length ? RPT.rows : [['—', '—', '—', '—', '—', '—', '—', '—', '—', '—', '—', '—']];
   s.addTable([
-    [hdr('회'), hdr('완주'), hdr('시간 s'), hdr('게이트'), hdr('WP1'), hdr('도킹 (선수각 최대°)'), hdr('탐색'), hdr('WP2'), hdr('장애물'), hdr('접촉'), hdr('ESCAPE')],
+    [hdr('회'), hdr('완주'), hdr('시간 s'), hdr('게이트'), hdr('WP1'), hdr('도킹 (선수각 최대°)'), hdr('탐색'), hdr('WP2'), hdr('장애물'), hdr('경계 이탈'), hdr('접촉'), hdr('ESCAPE')],
     ...rows.map((r) => r.map((c, j) => ({ text: String(c), options: { align: 'center', bold: j === 0 } }))),
-  ], { x: 0.6, y: 1.4, w: 12.1, colW: [0.7, 0.9, 1.2, 1.0, 0.9, 2.2, 1.0, 0.9, 1.2, 1.0, 1.1], fontSize: 12, rowH: 0.42, border: { type: 'solid', color: 'CCD6E0', pt: 0.5 }, color: C.text1, objectName: 'repeat table' });
+  ], { x: 0.6, y: 1.4, w: 12.1, colW: [0.6, 0.8, 1.1, 0.9, 0.8, 2.1, 0.9, 0.8, 1.0, 1.1, 0.9, 1.1], fontSize: 12, rowH: 0.42, border: { type: 'solid', color: 'CCD6E0', pt: 0.5 }, color: C.text1, objectName: 'repeat table' });
   s.addText([
     { text: '측정 방법', options: { bold: true, fontSize: 13, color: THEME.colors.dk2, breakLine: true } },
     ...bullets([
@@ -262,7 +262,7 @@ pres.addSection({ title: '결과' });
     { text: ' ', options: { breakLine: true } },
     { text: '관찰', options: { bold: true, fontSize: 13, color: THEME.colors.accent4, breakLine: true } },
     ...bullets([
-      '시간 편차는 대부분 탐색(부표 3 개 선회 ~180 s)과 장애물 구간 회피 감속에서 생긴다',
+      '시간 편차 ±0.6 s — 바람·파랑 0 의 결정적 시뮬레이션에 같은 코드·파라미터. 비결정성은 가상 LiDAR 잡음과 노드 타이밍뿐',
       '초기 반복(hy9·hy10)에서 WP2 접근 걸림·부표 접촉을 발견해 고쳤다 — "측정하지 않은 성공은 성공이 아니다" (docs/agent_log.md 2-7, 2-8)',
     ], 11.5),
   ], { x: 0.6, y: 4.2, w: 12.1, h: 2.8, isTextBox: true, margin: 0, color: C.text1, valign: 'top', objectName: 'repeat notes' });

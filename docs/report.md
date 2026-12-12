@@ -57,9 +57,10 @@ Docker 로 돌릴 때는 `./scripts/run.sh up → build → sim|headless|validat
 | ⑥ 장애물 | 최소 전방 여유 10.5 m, 가상경계 이탈 없음 |
 | 접촉 | `/vrx/contacts` **0 건**, ESCAPE 0 회 |
 
-### 5-2. 반복 시행 5 회
+### 5-2. 반복 시행 5 회 (`docs/repeat_table.md`)
 
-`docs/repeat_table.md` (scripts/repeat_haeyang.sh → tools/analyze_haeyang.py --table).
+**완주 5/5 · 임무 시간 506.0 ± 0.6 s · 접촉 0 · ESCAPE 0 · 경계 이탈 0.** 게이트 6/6, 위치유지 2 곳, 탐색 3/3(방향 전부 규정대로), 옆걸음 선수각 오차 최대 2.0~3.5°.
+시간 편차가 작은 것은 바람·파랑 0 의 결정적 시뮬레이션에 같은 코드·파라미터를 돌렸기 때문이며, 비결정성은 가상 LiDAR 잡음(0.05 m)과 노드 타이밍뿐이다.
 
 ## 6. 실패 분석 — 반복 실행에서 드러난 문제와 수정
 
