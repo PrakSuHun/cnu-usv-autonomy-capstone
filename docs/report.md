@@ -1,0 +1,88 @@
+# 텀프로젝트 보고서 — haeyangnuri 7 구간 자율운항
+
+박수훈 · 충남대학교 자율운항시스템공학과 캡스톤디자인 (2026-2) · 저장소 https://github.com/PrakSuHun/cnu-usv-autonomy-capstone
+
+## 1. 목표와 범위
+
+교수님 공식 월드 `haeyangnuri`(3·15 해양누리공원 앞, 원점 35.1862095 N 128.5665903 E)에서 WAM-V(선미 2 + 선수 1 추진기)가 출발선(동 0, 북 −32)에서
+① 항로추종(게이트 6 쌍) → ② 위치유지 WP1 → ③ 옆걸음 도킹 → ④ 탐색(부표 3 개 규정 방향 선회) → ⑤ 위치유지 WP2 → ⑥ 장애물 회피 → ⑦ 종료 게이트를
+**사람 개입 없이 한 번에** 지난다 (요구조건 1·3 장). 판정 수치(반경 5 m·0.1 m/s·5 s, 선수각 오차 ≤5°, 접촉 1.83 m, 가상경계)는 요구조건 3 장의 값을 그대로 쓴다.
+
+## 2. 개발 환경과 정직한 고지
+
+| 항목 | 내용 |
+|---|---|
+| PC | MacBook (Apple M4 Pro, 24 GB). Windows/WSL·GPU 없음 |
+| 시뮬레이터 | Docker(OrbStack) 컨테이너: Ubuntu 22.04 + ROS 2 Humble + Gazebo Garden 7.0.0(arm64 apt) + VRX humble + ros_gz 소스 빌드 |
+| 월드·배 | 교수님 `haeyangnuri.sdf`, `make_wamv_term.sh lite` 로 만든 `wamv_term_lite.urdf` (저장소에 `official/` 로 동봉) |
+| 인지 입력 | **가상 센서** — 소프트웨어 렌더링(llvmpipe)에서 Gazebo GPU LiDAR·카메라가 돌지 않아(ogre2: 출력 없음, ogre: ~1 Hz + 시뮬 정지) 월드 기하와 GPS/IMU 자선 위치로 LiDAR 스캔·표식 검출을 합성 (`virtual_sensors_node`). 실제 센서 노드(`lidar_node`, `camera_node`)는 같은 토픽으로 구현했으나 공식 월드에서는 GPU PC 가 없어 검증하지 못함 |
+| 시뮬레이션 그대로인 것 | GNSS·IMU·3 추진기·선체 유체역학·파랑·접촉 센서(`/vrx/contacts`) |
+| Simulink/Stateflow | 개발 PC 에 MATLAB 이 없어 판단·제어의 기준 구현은 ROS 2 파이썬 노드. 교수님 `TP_manual` 모델 위에 얹는 작업은 MATLAB 설치 뒤 진행 (README 2 절) |
+
+## 3. 설계 요약
+
+- **측위** `localization_node`: WGS84 → ECEF → ENU, IMU 쿼터니언 → 선수각, GPS 안테나(선체 중심 뒤 0.85 m)를 선수각으로 보정, 속도는 위치 미분 + 1 차 필터.
+- **인지** `virtual_sensors_node`: 월드 SDF 의 부표(원)·차단벽(22×0.9 m 상자)·도크 벽에 광선 72 개(5°)를 쏴 `LaserScan`, 표식·부표를 핀홀(640×360, HFOV 80°)로 투영해 `{shape, color, cx, cy}` JSON.
+- **판단** `mission_haeyang_node`: 상태기계 12 상태(`GATES → WP1 → DOCK_LOOK → DOCK_ALIGN → DOCK_SWAY → DOCKED → DOCK_EXIT → SEARCH → WP2 → OBS → GOAL → DONE` + `ESCAPE`). LOS 유도, VFH 축약판 회피(`avoid.py`), 표식 투표로 베이 식별, 3 자유도 PD 정지, 선수추진기 옆걸음. 모든 항해 상태에 공통 안전장치(25 s 접근 정체 · 8 s 걸림 → 6 s 후진 탈출).
+- **제어** `controller_node`: 전진 PI + 항력 피드포워드(X_u 51.3, X_uu 72.4), 선회 P + 피드포워드(차동 추력), 횡 PI(선수추진기 ±400 N). 20 Hz, 명령 1 s 끊기면 0 N.
+- **좌표·게인**은 전부 `ros2_ws/src/usv_mission/config/mission_haeyang.yaml` 한 곳.
+
+## 4. 재현 절차
+
+```bash
+git clone https://github.com/PrakSuHun/cnu-usv-autonomy-capstone.git && cd cnu-usv-autonomy-capstone
+bash run_all.sh                 # ROS_DOMAIN_ID=7 GZ_PARTITION=hy1 · 빌드 → URDF → 월드·노드 → 배 풀기 → 자율주행
+bash stop.sh
+# 반복 검증·분석
+bash scripts/repeat_haeyang.sh 5 r
+python3 tools/analyze_haeyang.py output/hy_r1_status.csv output/hy_r1_contacts.txt
+python3 tools/plot_haeyang.py output/hy_r1_status.csv media/trajectory_haeyang.png
+# 2 칸 영상 녹화 (Docker/noVNC 환경)
+bash scripts/record_haeyang.sh demo
+```
+Docker 로 돌릴 때는 `./scripts/run.sh up → build → sim|headless|validate|demo` (README 1-2 절).
+
+## 5. 결과
+
+### 5-1. 대표 주행 (`output/rec_rec2_*`, 영상 `media/demo_haeyang.mp4`)
+
+| 항목 | 값 |
+|---|---|
+| 임무 시간 (출발 → 종료 게이트) | **506.8 s** |
+| 구간 시간 [s] | 항로 25.1 · WP1 17.4 · 도킹 90.1 · 탐색 178.9 · WP2 50.3 · 장애물 136.5 · 종료 8.5 |
+| ① 게이트 | 6/6 통과, 중심선 x 오차 ≤ 1.05 m |
+| ②⑤ 위치유지 | WP1 평균 거리 3.91 m · WP2 3.88 m (반경 5 m, ≤0.1 m/s, 6 s) |
+| ③ 도킹 | 베이 2(지정 초록 원) 투표 42 표, 옆걸음 선수각 오차 최대 2.3°·평균 0.9°, 전진 |u| ≤ 0.04 m/s, 북 26.0 m 진입 |
+| ④ 탐색 | 빨강 −462°(시계) · 초록 −403°(시계) · 노랑 +354°(반시계), 부표 최근접 3.16 m |
+| ⑥ 장애물 | 최소 전방 여유 10.5 m, 가상경계 이탈 없음 |
+| 접촉 | `/vrx/contacts` **0 건**, ESCAPE 0 회 |
+
+### 5-2. 반복 시행 5 회
+
+`docs/repeat_table.md` (scripts/repeat_haeyang.sh → tools/analyze_haeyang.py --table).
+
+## 6. 실패 분석 — 반복 실행에서 드러난 문제와 수정
+
+| 회 | 증상 | 원인 | 수정 | 근거 |
+|---|---|---|---|---|
+| hy4~6 | 헤드리스인데 시뮬레이션이 멈춤 | 렌더링 센서 제거 정규식이 `<sensor name= type=>` 속성 순서를 가정 | 순서 무관 정규식 | 커밋 c5ff5be |
+| hy6 | 배가 전혀 안 움직임 | gz-sim 7.0.0 Thruster 가 VRX `<topic>` 무시 | 기본 토픽 `/model/wamv/joint/*/cmd_thrust` 로 브리지 (bow 포함) | 로그 "Thruster listening to …" |
+| hy7 | WP1 정지 중 진동·중단 | 게인 과대, 전환 거리 7 m, 부표가 비상 장애물로 잡힘 | 회피 없이 LOS 접근, 2.5 m 전환, PD 완화·불감대, 접근 감속 | 커밋 c7c7f78·860e0bd |
+| hy7 | 옆걸음 중 선수각 89.8° 틀어짐 | 선미 추진기 방위각 벡터링의 과도 응답 | 선수추진기 단독 횡추력 + 선수각 오차 >25° 정지·>10° 반속 | 커밋 d7964aa |
+| hy8 | DOCK_LOOK 에서 850 s 정지 | 경유점이 우측 40° 라 전진하며 돌다 3 m 앞 WP1 부표에 올라탐. 이 분기엔 정체 감시 없음 | 부표 근처는 제자리 선회 후 전진(pivot 25°), 경유점 2 개(부표 3 m 이격), **공통 걸림 감지**(전진 명령 중 8 s 정지 → ESCAPE) | 커밋 7086f20 |
+| hy9 | WP2 접근 중 진입 게이트 부표(−30,−10)에 걸림 | 위치유지 접근이 거리와 무관하게 회피 OFF LOS | 6 m 밖은 회피 ON 순항, 노랑 부표 → WP2 경유점(−28, 0) | 커밋 7086f20 |
+| hy10 | 자체 로그는 "성공"인데 `/vrx/contacts` 에 WP1·WP2 부표 접촉 4 s·15 s | 정지점 3 m = 선수 돌출 2.45 + 부표 0.5 → 여유 0.05 m, 제자리 선회 시 회전 중심이 선미 쪽이라 중심이 1~2 m 쓸림 | 정지점 4 m, 분석 도구가 접촉 토픽을 집계 | 커밋 43c46ce |
+| hy10·11 | 경계 이탈 오탐 | 진입점(−30,−15)이 경계선 위라 진입 직후 플래그 | 구역 안에 들어온 뒤부터 감시 | 커밋 92204c3 |
+
+교훈: (1) 안전장치는 상태별이 아니라 **공통 계층**에, (2) 성공 판정은 자체 로그가 아니라 **시뮬레이터 기록(접촉 토픽)** 으로, (3) 좌표·여유는 **계산으로 검증**(선체 치수 포함).
+
+## 7. 한계와 다음 단계
+
+- 인지 입력이 가상 센서: 실제 센서 잡음·오검출·가림은 검증하지 못함 → GPU PC 에서 `virtual_sensors:=false` 로 `lidar_node`·`camera_node` 검증.
+- 바람·조류 0 조건: 외란 하 위치유지·옆걸음 미검증.
+- 탐색 구간(≈180 s)이 전체의 1/3 — 선회 속도 상향과 경유점 수 조정으로 단축 여지.
+- Simulink/Stateflow·MATLAB GCS 미완(개발 PC 에 MATLAB 없음). 교수님 `TP_manual` 빌더(ROS 2 Subscribe/Publish·Allocation·GCS) 위에 Stateflow 미션 차트와 유도·제어 블록을 얹고, `run_all.sh` 의 `AUTONOMY=0` 모드(측위·인지만)와 짝지을 계획.
+
+## 8. AI 에이전트 활용
+
+`docs/agent_log.md` — 프롬프트 기록, 초안 → 최종 수정 사유 8 건, 자주 틀린 지점. 커밋 이력이 원본 기록.
