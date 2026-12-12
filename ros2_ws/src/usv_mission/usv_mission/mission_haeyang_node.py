@@ -211,7 +211,7 @@ class MissionHaeyangNode(Node):
             return self.go_to(goal, self.v_slow)
         v, r, vy = self.hold_at(goal, self.pose[2] if self.station_enter else math.pi / 2)
         t = self.now()
-        if d_buoy <= self.st_r and spd <= self.st_vmax:
+        if d_buoy <= self.st_r and spd <= self.st_vmax and self.dist_to(goal) < 1.5:
             if self.station_enter is None:
                 self.station_enter = t
                 self.get_logger().info(f'{key}: 반경 {d_buoy:.1f} m · 속력 {spd:.2f} m/s — 정지 유지 시작')

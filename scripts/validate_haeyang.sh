@@ -17,7 +17,7 @@ T0=$(date +%s)
 until timeout 5 ros2 topic echo --once /usv/status 2>/dev/null | grep -q '"DONE"'; do
   sleep 3
   if [ $(( $(date +%s) - T0 )) -gt "$LIMIT" ]; then echo "[validate] 시간 초과 (${LIMIT}s)"; break; fi
-  if ! pgrep -f "gz sim server" >/dev/null; then echo "[validate] gz sim 종료됨"; break; fi
+  if ! pgrep -f "ros2 launch" >/dev/null; then echo "[validate] launch 종료됨"; break; fi
 done
 sleep 3
 pkill -f "topic echo"
