@@ -96,3 +96,14 @@ virtual_sensors_node:
     range_noise: 0.05
     rate_hz: 10.0
     camera_max_range: 30.0
+
+percep_bridge_node:                # Simulink 모드(autonomy:=false)에서 인지 요약을 숫자 토픽으로
+  ros__parameters:
+    avoid_lookahead: 12.0
+    avoid_half_width: 2.4
+    avoid_slow_distance: 8.0
+    avoid_danger_distance: 5.0
+    dock_bay_x: [-8.6, 0.0, 8.6]
+    dock_back_y: 29.8
+    dock_target_shape: circle
+    dock_target_color: green

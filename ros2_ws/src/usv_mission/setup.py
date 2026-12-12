@@ -30,6 +30,7 @@ setup(
             'controller_node = usv_mission.controller_node:main',
             'virtual_sensors_node = usv_mission.virtual_sensors_node:main',
             'mission_haeyang_node = usv_mission.mission_haeyang_node:main',
+            'percep_bridge_node = usv_mission.percep_bridge_node:main',
         ],
     },
 )

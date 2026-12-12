@@ -99,6 +99,12 @@ def generate_launch_description():
     autonomy = TimerAction(period=LaunchConfiguration('node_delay'),
                            actions=[node('controller_node'), mission],
                            condition=IfCondition(LaunchConfiguration('autonomy')))
+    # Simulink 모드: 인지 요약 브리지(/usv/percep/*) 만 더 띄운다 — 판단·제어는 TP_auto_vrx.slx
+    simulink = TimerAction(period=LaunchConfiguration('node_delay'),
+                           actions=[node('percep_bridge_node', {
+                               'dock_target_shape': LaunchConfiguration('dock_shape'),
+                               'dock_target_color': LaunchConfiguration('dock_color')})],
+                           condition=UnlessCondition(LaunchConfiguration('autonomy')))
     return LaunchDescription([
         DeclareLaunchArgument('headless', default_value='false'),
         DeclareLaunchArgument('autonomy', default_value='true'),
@@ -110,4 +116,5 @@ def generate_launch_description():
         OpaqueFunction(function=prepare),
         perception,
         autonomy,
+        simulink,
     ])
