@@ -39,6 +39,7 @@ class ControllerNode(Node):
         self.declare_parameter('kp_sway', 500.0)
         self.declare_parameter('kff_sway', 150.0)
         self.declare_parameter('max_bow', 400.0)
+        self.declare_parameter('stern_sway', False)
 
         p = lambda n: self.get_parameter(n).value  # noqa: E731
         self.x_u, self.x_uu = p('x_u'), p('x_uu')
@@ -49,6 +50,7 @@ class ControllerNode(Node):
         self.dt = 1.0 / p('rate_hz')
         self.use_bow = p('use_bow')
         self.kp_sway, self.kff_sway, self.max_bow = p('kp_sway'), p('kff_sway'), p('max_bow')
+        self.stern_sway = p('stern_sway')
 
         self.v = 0.0
         self.vy = 0.0
@@ -105,12 +107,19 @@ class ControllerNode(Node):
         if self.use_bow and abs(self.vy_des) > 0.02:
             f_lat = clamp(self.kff_sway * self.vy_des + self.kp_sway * (self.vy_des - self.vy),
                           -self.max_bow * 1.3, self.max_bow * 1.3)
-            f_bow = clamp(f_lat / 1.32, -self.max_bow, self.max_bow)
-            f_each = 0.32 * f_bow / 2.0                       # 선미 한 쪽당 횡추력 (+ = 좌현)
-            self.az_l = math.atan2(f_each, fwd_l) if abs(fwd_l) + abs(f_each) > 1e-6 else 0.0
-            self.az_r = math.atan2(f_each, fwd_r) if abs(fwd_r) + abs(f_each) > 1e-6 else 0.0
-            left = clamp(math.hypot(fwd_l, f_each), 0.0, self.max_t)
-            right = clamp(math.hypot(fwd_r, f_each), 0.0, self.max_t)
+            if self.stern_sway:
+                # 선미 추진기도 횡으로 돌려 모멘트를 상쇄 (방위각 회전 지연 때문에 과도 응답이 생길 수 있음)
+                f_bow = clamp(f_lat / 1.32, -self.max_bow, self.max_bow)
+                f_each = 0.32 * f_bow / 2.0                       # 선미 한 쪽당 횡추력 (+ = 좌현)
+                self.az_l = math.atan2(f_each, fwd_l) if abs(fwd_l) + abs(f_each) > 1e-6 else 0.0
+                self.az_r = math.atan2(f_each, fwd_r) if abs(fwd_r) + abs(f_each) > 1e-6 else 0.0
+                left = clamp(math.hypot(fwd_l, f_each), 0.0, self.max_t)
+                right = clamp(math.hypot(fwd_r, f_each), 0.0, self.max_t)
+            else:
+                # 선수추진기만 횡추력. 선수추진기가 만드는 요 모멘트는 선회율 제어(차동 추력 t_diff)가 상쇄한다
+                f_bow = clamp(f_lat, -self.max_bow, self.max_bow)
+                self.az_l = self.az_r = 0.0
+                left, right = fwd_l, fwd_r
             self._publish(left, right, -f_bow)     # bow 는 +지령이 우현(-y) 이므로 부호 반전
             return
         self.az_l = self.az_r = 0.0

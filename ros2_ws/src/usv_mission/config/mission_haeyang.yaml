@@ -21,7 +21,7 @@ mission_haeyang_node:
     station_radius: 5.0
     station_hold_sec: 6.0
     station_speed_max: 0.1
-    station_stand_off: 2.5         # 부표(반지름 0.5 m)에 닿지 않도록 중심에서 이만큼 떨어져 정지
+    station_stand_off: 3.0         # 부표(반지름 0.5 m)에 닿지 않도록 중심에서 이만큼 떨어져 정지
 
     # ③ 도킹 — 베이 중심 동 -8.6 / 0 / +8.6, 입구 북 22.5, 뒷벽 북 29.8 (폭 8 · 깊이 7)
     dock_bay_x: [-8.6, 0.0, 8.6]
@@ -35,6 +35,7 @@ mission_haeyang_node:
     dock_sideways: true            # 순수 옆걸음 진입 (선수각 유지, 횡이동)
     dock_heading_deg: 0.0          # 옆걸음 때 유지할 선수각 (동향) — 북쪽(베이)으로 횡이동
     dock_sway_speed: 0.4
+    dock_look_via: [4.5, 11.0]     # WP1 부표를 동쪽으로 돌아 대기선으로 가는 경유점
 
     # ④ 탐색 — 부표 3 개를 반경 5 m 로 1 회전. 빨강·초록 = 우현(시계) · 노랑 = 좌현(반시계)
     search_buoys: ["red:-31.0:28.0", "green:-57.0:23.0", "yellow:-42.0:7.0"]

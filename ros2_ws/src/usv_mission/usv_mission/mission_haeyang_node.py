@@ -36,7 +36,7 @@ class MissionHaeyangNode(Node):
         d('dock_bay_x', [-8.6, 0.0, 8.6]); d('dock_placards', ['blue:square', 'green:circle', 'red:triangle'])
         d('dock_entrance_y', 22.5); d('dock_back_y', 29.8); d('dock_stage_y', 15.5); d('dock_inside_y', 26.0)
         d('dock_target_shape', 'circle'); d('dock_target_color', 'green'); d('dock_sideways', True)
-        d('dock_heading_deg', 0.0); d('dock_sway_speed', 0.4)
+        d('dock_heading_deg', 0.0); d('dock_sway_speed', 0.4); d('dock_look_via', [4.5, 11.0])
         d('search_buoys', ['red:-31.0:28.0']); d('search_order', ['red', 'green', 'yellow'])
         d('search_radius', 5.0); d('search_points', 12)
         d('obs_entry', [-30.0, -15.0]); d('obs_waypoints', [-34.5, -16.5]); d('obs_boundary', [-70.0, -30.0, -46.0, -8.0])
@@ -56,7 +56,7 @@ class MissionHaeyangNode(Node):
         self.dock_entry_y, self.dock_back_y, self.stage_y, self.inside_y = g('dock_entrance_y'), g('dock_back_y'), g('dock_stage_y'), g('dock_inside_y')
         self.target = (g('dock_target_shape'), g('dock_target_color'))
         self.dock_sideways, self.dock_heading = g('dock_sideways'), math.radians(g('dock_heading_deg'))
-        self.sway_v = g('dock_sway_speed')
+        self.sway_v = g('dock_sway_speed'); self.look_via = tuple(g('dock_look_via')); self.look_via_done = False
         self.search = {}
         for s in g('search_buoys'):
             c, x, y = s.split(':'); self.search[c] = (float(x), float(y))
@@ -209,7 +209,8 @@ class MissionHaeyangNode(Node):
         if self.dist_to(goal) > 2.5 and self.station_enter is None:
             if self.progress_guard(goal, key):
                 return -0.5, 0.0
-            return self.go_to(goal, self.v_slow, avoid=False)     # 부표 자체가 정면 장애물로 잡히므로 회피 없이 LOS
+            v, r = self.go_to(goal, self.v_slow, avoid=False)     # 부표 자체가 정면 장애물로 잡히므로 회피 없이 LOS
+            return min(v, 0.35 * self.dist_to(goal)), r           # 유지점에 가까워질수록 감속 (overshoot 방지)
         v, r, vy = self.hold_at(goal, self.pose[2] if self.station_enter else math.pi / 2)
         t = self.now()
         if d_buoy <= self.st_r and spd <= self.st_vmax and self.dist_to(goal) < 1.5:
@@ -236,10 +237,18 @@ class MissionHaeyangNode(Node):
     def st_dock_look(self):
         """베이 앞 대기선 중앙에서 북쪽(도크)을 보며 표식을 투표로 식별한다."""
         stage = (self.bay_x[1], self.stage_y)
+        # WP1 부표(0,10) 가 대기선으로 가는 직선 위에 있으므로 동쪽 경유점으로 돌아간다
+        if not self.look_via_done:
+            if self.dist_to(self.look_via) < 2.0:
+                self.look_via_done = True
+            else:
+                v, r = self.go_to(self.look_via, self.v_slow, avoid=False)
+                return v, r
         if self.dist_to(stage) > 1.5:
             if self.progress_guard(stage, 'dock_look'):
                 return -0.5, 0.0
-            return self.go_to(stage, self.v_slow)
+            v, r = self.go_to(stage, self.v_slow, avoid=False)
+            return min(v, 0.35 * self.dist_to(stage)), r
         v, r, vy = self.hold_at(stage, math.pi / 2)
         if abs(wrap_angle(math.pi / 2 - self.pose[2])) < math.radians(10):
             if self.look_t0 is None:
@@ -288,9 +297,13 @@ class MissionHaeyangNode(Node):
         ex = (bx - self.pose[0]) * math.cos(self.pose[2]) + (self.inside_y - self.pose[1]) * math.sin(self.pose[2])
         v = clamp(0.4 * ex - 0.5 * self.vel[0], -0.25, 0.25)
         vy = self.sway_v if math.cos(self.dock_heading - self.pose[2]) > 0 else -self.sway_v
-        # 북쪽으로 가는 횡 방향 부호: 선체 +y 가 북쪽과 같은 방향이면 양수
-        north_body_y = -math.sin(self.pose[2]) * 0 + math.cos(self.pose[2])   # 북(0,1) 의 선체 y 성분
-        vy = math.copysign(self.sway_v, north_body_y)
+        # 북쪽으로 가는 횡 방향 부호: 선체 +y(좌현) 가 북쪽과 같은 방향이면 양수 (북(0,1) 의 선체 y 성분 = cos(yaw))
+        vy = math.copysign(self.sway_v, math.cos(self.pose[2]))
+        herr = abs(wrap_angle(self.dock_heading - self.pose[2]))
+        if herr > math.radians(25):
+            vy, v = 0.0, 0.0        # 선수각이 크게 틀어지면 횡이동을 멈추고 자세부터 회복
+        elif herr > math.radians(10):
+            vy *= 0.5
         return v, self.heading_cmd(self.dock_heading), vy
 
     def st_docked(self):
