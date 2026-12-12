@@ -2,30 +2,30 @@
   "github": "https://github.com/PrakSuHun/cnu-usv-autonomy-capstone",
   "video": "media/demo_haeyang.mp4",
   "rep": {
-    "mission_time_s": 506.8,
+    "mission_time_s": 506.9,
     "seg": {
       "GATES": 25.1,
-      "WP1": 17.4,
-      "DOCK": 90.1,
-      "SEARCH": 178.9,
-      "WP2": 50.3,
-      "OBS": 136.5,
-      "GOAL": 8.5
+      "WP1": 16.7,
+      "DOCK": 91.5,
+      "SEARCH": 178.5,
+      "WP2": 50.0,
+      "OBS": 136.4,
+      "GOAL": 8.7
     },
     "gates": 6,
-    "wp1_mean_d": 3.91,
-    "wp2_mean_d": 3.88,
+    "wp1_mean_d": 3.95,
+    "wp2_mean_d": 3.81,
     "dock_bay": 2,
-    "dock_votes": 42,
-    "dock_herr_max": 2.3,
-    "dock_herr_mean": 0.9,
-    "dock_u_max": 0.04,
+    "dock_votes": 30,
+    "dock_herr_max": 1.7,
+    "dock_herr_mean": 1.0,
+    "dock_u_max": 0.08,
     "search_sweep": {
-      "red": -462,
-      "green": -403,
-      "yellow": 356
+      "red": -461,
+      "green": -402,
+      "yellow": 350
     },
-    "obs_min_clear": 10.5,
+    "obs_min_clear": 10.3,
     "contacts": 0,
     "escapes": 0
   },
