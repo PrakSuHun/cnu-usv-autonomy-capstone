@@ -62,11 +62,18 @@
 - **최종**: 정지점 4 m (반경 5 m 기준 안), 분석 도구가 `/vrx/contacts` 의 충돌 쌍·시각을 집계하도록 수정
 - 사유: 자체 상태 로그만 보고 성공이라 판단한 **측정 누락** — 시뮬레이터의 접촉 토픽이 진짜 판정 기준임 (요구조건 3-6 절)
 
+### 2-9. 같은 코드가 어떤 실행에서는 미션을 시작조차 못 함 (scripts/stop_sim.sh, stop.sh)
+- **증상**: rec3·rec4 녹화에서 측위 노드가 GPS 를 받지 못해 WAIT 에 머묾. 가제보 센서는 발행 중, ROS 토픽 `/wamv/sensors/gps/gps/fix` 는 **구독자 0**
+- **원인**: 며칠간 반복 실행하며 죽은 노드(옛 status_overlay·gcs_panel)가 유령 DDS 참여자로 남고 `/dev/shm` 에 Fast-DDS 공유메모리 조각 513 개가 쌓여 새 노드의 토픽 발견이 막힘 (로그에 `RTPS_TRANSPORT_SHM Error ... open_and_lock_file failed`)
+- **최종**: 종료 스크립트가 유령 노드를 `kill -9` 하고, ROS 프로세스가 없을 때 `/dev/shm/fastrtps_*` 를 지우고 `ros2 daemon` 을 재시작
+- 사유: "가끔 안 되는" 문제를 **코드 탓으로 돌리지 않고 통신 계층을 측정**(`ros2 topic info` 의 구독자 수)해 찾음. 재현성(4-E2)을 위해 종료 스크립트에 넣음
+
 ## 3. 에이전트가 자주 틀린 지점 (정책 §4 와 대조)
 - 좌표계 부호: 선수추진기 지령 부호(+가 우현), 선미 방위각 부호 — `measure`/실험으로 확인 후 고정
 - 버전 차이: gz-sim 7.0.0 vs 최신 Garden (Thruster `<topic>`)
 - 파일 형식 가정: URDF 속성 순서, `ros2 topic echo --csv` 의 128 자 잘림
 - 셸 자해: `pkill -f "ros2"` 가 자기 셸까지 죽임 → 스크립트 파일로 실행
+- 환경 오염: 죽은 노드·공유메모리 조각이 다음 실행을 망침 → 종료 스크립트가 치우게
 
 ## 4. diff 보는 법
 ```bash
