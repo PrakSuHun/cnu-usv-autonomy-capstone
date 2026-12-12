@@ -229,18 +229,18 @@ pres.addSection({ title: '결과' });
   s.addText(`결과: 7 구간 연속 완주 ${REP.mission_time_s.toFixed(0)} s · 접촉 ${REP.contacts} 건`, { placeholder: 'title' });
   const frames = [['frames/gates.png', '① 항로추종 (게이트 6/6)'], ['frames/dock_sway.png', '③ 옆걸음 도킹 (베이 2)'], ['frames/search.png', '④ 탐색 (우현·좌현 선회)'], ['frames/obs.png', '⑥ 장애물 지그재그']];
   frames.forEach(([f, cap], i) => {
-    const x = 0.6 + (i % 2) * 4.25, y = 1.35 + Math.floor(i / 2) * 2.65;   // 가제보 칸 1000x850 비율
+    const x = 0.6 + (i % 2) * 4.25, y = 1.3 + Math.floor(i / 2) * 2.55;   // 확대 프레임 520x442 비율
     const p = img(f);
-    if (p) s.addImage({ path: p, x, y, w: 2.75, h: 2.34, objectName: 'frame ' + cap });
-    else s.addShape(pres.ShapeType.rect, { x, y, w: 2.75, h: 2.34, fill: { color: THEME.colors.lt2 }, line: { color: 'CCD6E0' }, objectName: 'frame ph ' + cap });
-    s.addText(cap, { x, y: y + 2.36, w: 4.1, h: 0.28, fontSize: 11, bold: true, color: '334455', isTextBox: true, margin: 0, objectName: 'cap ' + cap });
+    if (p) s.addImage({ path: p, x, y, w: 2.6, h: 2.21, objectName: 'frame ' + cap });
+    else s.addShape(pres.ShapeType.rect, { x, y, w: 2.6, h: 2.21, fill: { color: THEME.colors.lt2 }, line: { color: 'CCD6E0' }, objectName: 'frame ph ' + cap });
+    s.addText(cap, { x, y: y + 2.23, w: 4.1, h: 0.28, fontSize: 11, bold: true, color: '334455', isTextBox: true, margin: 0, objectName: 'cap ' + cap });
   });
   stat(s, 9.3, 1.35, 3.5, `${REP.gates}/6`, '게이트 통과 (x 오차 ≤1.05 m)');
   stat(s, 9.3, 2.6, 3.5, `${REP.wp1_mean_d} / ${REP.wp2_mean_d} m`, '위치유지 평균 부표 거리 (6 s · ≤0.1 m/s)', THEME.colors.accent2);
   stat(s, 9.3, 3.85, 3.5, `${REP.dock_herr_max}°`, `옆걸음 선수각 오차 최대 · 베이 ${REP.dock_bay} 정답 (${REP.dock_votes} 표)`, THEME.colors.accent5);
   stat(s, 9.3, 5.1, 3.5, `${REP.contacts} 건`, `/vrx/contacts 접촉 · 장애물 최소 여유 ${REP.obs_min_clear} m · 경계 이탈 없음`, REP.contacts === 0 ? THEME.colors.accent3 : THEME.colors.accent4);
   const seg = REP.seg;
-  s.addText(`영상 ${R.video} · 구간 시간 [s]: 항로 ${seg.GATES} · WP1 ${seg.WP1} · 도킹 ${seg.DOCK} · 탐색 ${seg.SEARCH} · WP2 ${seg.WP2} · 장애물 ${seg.OBS} · 종료 ${seg.GOAL}`, { x: 0.6, y: 6.55, w: 8.5, h: 0.35, fontSize: 11, color: '556677', isTextBox: true, margin: 0, objectName: 'seg times' });
+  s.addText(`영상 ${R.video} · 구간 시간 [s]: 항로 ${seg.GATES} · WP1 ${seg.WP1} · 도킹 ${seg.DOCK} · 탐색 ${seg.SEARCH} · WP2 ${seg.WP2} · 장애물 ${seg.OBS} · 종료 ${seg.GOAL}`, { x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 10.5, color: '556677', isTextBox: true, margin: 0, objectName: 'seg times' });
 }
 
 // ---------- 8. 5 회 반복 ----------
