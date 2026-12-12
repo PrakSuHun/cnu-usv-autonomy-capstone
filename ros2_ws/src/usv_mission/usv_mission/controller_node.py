@@ -34,6 +34,11 @@ class ControllerNode(Node):
         self.declare_parameter('max_diff', 800.0)
         self.declare_parameter('rate_hz', 20.0)
         self.declare_parameter('cmd_timeout', 1.0)
+        # 3 추진기(선수추진기) — 횡속도 명령(Twist.linear.y) 을 선수 추력 + 선미 방위각 횡추력으로 배분
+        self.declare_parameter('use_bow', False)
+        self.declare_parameter('kp_sway', 500.0)
+        self.declare_parameter('kff_sway', 150.0)
+        self.declare_parameter('max_bow', 400.0)
 
         p = lambda n: self.get_parameter(n).value  # noqa: E731
         self.x_u, self.x_uu = p('x_u'), p('x_uu')
@@ -42,16 +47,24 @@ class ControllerNode(Node):
         self.max_t, self.max_d = p('max_thrust'), p('max_diff')
         self.timeout = p('cmd_timeout')
         self.dt = 1.0 / p('rate_hz')
+        self.use_bow = p('use_bow')
+        self.kp_sway, self.kff_sway, self.max_bow = p('kp_sway'), p('kff_sway'), p('max_bow')
 
         self.v = 0.0
+        self.vy = 0.0
         self.r = 0.0
         self.v_des = 0.0
+        self.vy_des = 0.0
         self.r_des = 0.0
         self.i_term = 0.0
         self.last_cmd_time = None
+        self.azimuth = 0.0          # 선미 추진기 방위각 [rad] (0 = 전진, ±pi/2 = 횡)
 
         self.pub_l = self.create_publisher(Float64, '/wamv/thrusters/left/thrust', 10)
         self.pub_r = self.create_publisher(Float64, '/wamv/thrusters/right/thrust', 10)
+        self.pub_b = self.create_publisher(Float64, '/wamv/thrusters/bow/thrust', 10)
+        self.pub_lpos = self.create_publisher(Float64, '/wamv/thrusters/left/pos', 10)
+        self.pub_rpos = self.create_publisher(Float64, '/wamv/thrusters/right/pos', 10)
         self.create_subscription(Odometry, '/usv/odom', self.on_odom, 10)
         self.create_subscription(Twist, '/usv/cmd', self.on_cmd, 10)
         self.create_timer(self.dt, self.step)
@@ -59,10 +72,12 @@ class ControllerNode(Node):
 
     def on_odom(self, msg: Odometry):
         self.v = msg.twist.twist.linear.x
+        self.vy = msg.twist.twist.linear.y
         self.r = msg.twist.twist.angular.z
 
     def on_cmd(self, msg: Twist):
         self.v_des = msg.linear.x
+        self.vy_des = msg.linear.y if self.use_bow else 0.0
         self.r_des = msg.angular.z
         self.last_cmd_time = self.get_clock().now()
 
@@ -71,8 +86,25 @@ class ControllerNode(Node):
         if self.last_cmd_time is None or \
                 (now - self.last_cmd_time).nanoseconds * 1e-9 > self.timeout:
             self.i_term = 0.0
-            self._publish(0.0, 0.0)
+            self._publish(0.0, 0.0, 0.0)
             return
+
+        # 횡이동(옆걸음): 선수추진기 F_b 와 선미 추진기를 90° 로 돌린 횡추력 F_s 로
+        # 모멘트를 상쇄한다 (F_b·0.75 = F_s·2.37 → F_s ≈ 0.32·F_b). 그 외에는 선미를 전진 방향으로 둔다.
+        if self.use_bow and abs(self.vy_des) > 0.02:
+            f_lat = clamp(self.kff_sway * self.vy_des + self.kp_sway * (self.vy_des - self.vy),
+                          -self.max_bow * 1.3, self.max_bow * 1.3)
+            f_bow = clamp(f_lat / 1.32, -self.max_bow, self.max_bow)
+            f_stern = 0.32 * f_bow
+            # 선미 방위각: +pi/2 면 추력이 좌현(+y) 으로 나감 → 좌현 이동 = f_stern 양수
+            self.azimuth = math.pi / 2
+            yaw_corr = clamp(self.kp_r * (self.r_des - self.r), -200.0, 200.0)
+            left = clamp(f_stern - yaw_corr, -self.max_t, self.max_t)
+            right = clamp(f_stern + yaw_corr, -self.max_t, self.max_t)
+            self._publish(left, right, -f_bow)     # bow 는 +지령이 우현(-y) 이므로 부호 반전
+            return
+        if self.azimuth != 0.0:
+            self.azimuth = 0.0
 
         # 전진: 항력 피드포워드 + PI
         v_err = self.v_des - self.v
@@ -87,13 +119,17 @@ class ControllerNode(Node):
 
         left = clamp(t_common - t_diff, -self.max_t, self.max_t)
         right = clamp(t_common + t_diff, -self.max_t, self.max_t)
-        self._publish(left, right)
+        self._publish(left, right, 0.0)
 
-    def _publish(self, left, right):
-        ml, mr = Float64(), Float64()
-        ml.data, mr.data = float(left), float(right)
+    def _publish(self, left, right, bow=0.0):
+        ml, mr, mb, mp = Float64(), Float64(), Float64(), Float64()
+        ml.data, mr.data, mb.data, mp.data = float(left), float(right), float(bow), float(self.azimuth)
         self.pub_l.publish(ml)
         self.pub_r.publish(mr)
+        if self.use_bow:
+            self.pub_b.publish(mb)
+            self.pub_lpos.publish(mp)
+            self.pub_rpos.publish(mp)
 
 
 def main():
@@ -104,7 +140,7 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
-        node._publish(0.0, 0.0)
+        node._publish(0.0, 0.0, 0.0)
         node.destroy_node()
         rclpy.try_shutdown()
 

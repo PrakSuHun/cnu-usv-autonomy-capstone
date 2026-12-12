@@ -74,6 +74,7 @@ lidar_node:
 # 가상 센서 (GPU 없는 개발 PC용). 배치 값은 mission_node / gen_world.py 와 동일해야 한다
 virtual_sensors_node:
   ros__parameters:
+    world: usv_course
     emulate_lidar: true
     emulate_camera: true
     num_bins: 72

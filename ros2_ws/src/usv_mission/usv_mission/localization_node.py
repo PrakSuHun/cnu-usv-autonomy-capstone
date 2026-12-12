@@ -23,11 +23,13 @@ class LocalizationNode(Node):
         self.declare_parameter('gps_topic', '/wamv/sensors/gps/gps/fix')
         self.declare_parameter('imu_topic', '/wamv/sensors/imu/imu/data')
         self.declare_parameter('speed_filter_alpha', 0.3)
+        self.declare_parameter('gps_antenna_x', 0.0)   # 안테나가 선체 중심 뒤에 있으면 음수 (예: -0.85)
 
         self.enu = EnuConverter(
             self.get_parameter('origin_lat').value,
             self.get_parameter('origin_lon').value)
         self.alpha = self.get_parameter('speed_filter_alpha').value
+        self.ant_x = self.get_parameter('gps_antenna_x').value
 
         self.yaw = None
         self.yaw_rate = 0.0
@@ -53,6 +55,9 @@ class LocalizationNode(Node):
         if self.yaw is None:
             return
         x, y, _ = self.enu.to_enu(msg.latitude, msg.longitude, msg.altitude)
+        # 안테나 오프셋 보정: 안테나 위치 = 선체 중심 + ant_x·(선수 방향) → 중심 = 안테나 − ant_x·(선수 방향)
+        x -= self.ant_x * math.cos(self.yaw)
+        y -= self.ant_x * math.sin(self.yaw)
         t = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
         if self.prev is not None:
             dt = t - self.prev[0]
