@@ -9,11 +9,12 @@ services:
       - "6080:6080"   # noVNC (브라우저에서 Gazebo 화면)
       - "5901:5901"   # VNC
     volumes:
+      - ..:/home/cnu/repo                   # 저장소 전체 (run_all.sh · official/ 월드·배 · tools)
       - ../ros2_ws:/home/cnu/ros2_ws        # 우리 코드 (호스트와 공유)
       - ../output:/home/cnu/output          # 영상/로그 결과물
       - ./entrypoint.sh:/home/cnu/entrypoint.sh:ro   # 수정 즉시 반영
-      - ../scripts:/home/cnu/scripts:ro     # stop_sim.sh, record_demo.sh
-      - ../tools:/home/cnu/tools:ro         # plot_run.py 등
+      - ../scripts:/home/cnu/scripts:ro     # stop_sim.sh, validate_haeyang.sh, record_haeyang.sh
+      - ../tools:/home/cnu/tools:ro         # analyze_haeyang.py, plot_haeyang.py, gcs_panel.py
     environment:
       - VNC_GEOMETRY=1600x900
     stdin_open: true

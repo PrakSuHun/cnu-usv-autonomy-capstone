@@ -1,8 +1,0 @@
-# WAM-V 스폰 설정 (vrx_gz competition.launch.py config_file 형식)
-# 출발 부두(usv_course.sdf 의 start_pier, 원점 (-548, 190), yaw=pi) 의 가운데 베이 안에
-# 선수를 부두 뒷벽(서쪽) 으로 향한 채 정박한 상태로 시작한다.
-- model_name: wamv
-  model_type: wam-v
-  position:
-    xyz: [-549.5, 181.0, 0.0]
-    rpy: [0.0, 0.0, 3.14159]

@@ -28,7 +28,6 @@ OFFICIAL = os.path.join(REPO, 'official', '60-텀프로젝트')
 WORLD_SRC = os.path.join(OFFICIAL, 'TP_haeyang', 'haeyangnuri.sdf')
 URDF = os.path.join(HOME, 'capstone_ws', 'wamv', 'wamv_term_lite.urdf')
 MISSION_SHARE = get_package_share_directory('usv_mission')
-WORLDS_SHARE = get_package_share_directory('usv_worlds')
 PARAMS = os.path.join(MISSION_SHARE, 'config', 'mission_haeyang.yaml')
 START = [0.0, -32.0, 0.0, 0.0, 0.0, math.pi / 2]
 
@@ -66,7 +65,7 @@ def prepare(context):
     actions.extend(vrx_gz.launch.spawn('full', 'haeyangnuri', [wamv]))
     actions.extend(vrx_gz.launch.competition_bridges('haeyangnuri'))     # /clock, /vrx/contacts 등
     actions.append(Node(package='ros_gz_bridge', executable='parameter_bridge', name='thrust_bridge',
-                        parameters=[{'config_file': os.path.join(WORLDS_SHARE, 'config', 'thrust_bridge3.yaml')}],
+                        parameters=[{'config_file': os.path.join(MISSION_SHARE, 'config', 'thrust_bridge3.yaml')}],
                         output='screen'))
     return actions
 

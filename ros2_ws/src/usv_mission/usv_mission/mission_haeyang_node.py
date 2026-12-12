@@ -73,7 +73,7 @@ class MissionHaeyangNode(Node):
         self.station_enter = None; self.station_errs = []
         self.bay = None; self.votes = {}; self.look_t0 = None
         self.search_i = 0; self.loiter = []; self.loiter_i = 0
-        self.obs_i = 0; self.boundary_violation = False
+        self.obs_i = 0; self.boundary_violation = False; self.obs_entered = False
         self.seg_times = {}; self.contacts = 0
         self.escape_until = 0.0; self.escape_return = None; self.move_ref = None; self.prog = {}; self.stuck_t0 = None
         self.log_n = 0; self.psi_cmd = math.pi / 2
@@ -185,9 +185,11 @@ class MissionHaeyangNode(Node):
             self.t0 = self.now(); self.state_t0 = self.t0
         x, y = self.pose[0], self.pose[1]
         # 가상경계선 이탈 감시: 진입 게이트를 지난 뒤(obs_i ≥ 1) 종료 게이트 전까지. 1 m 여유는 측위 오차 몫
-        if (self.state == 'OBS' and self.obs_i >= 1) or self.state == 'GOAL':
+        if self.state in ('OBS', 'GOAL', 'ESCAPE'):
             inside = self.bound[0] - 1 <= x <= self.bound[1] + 1 and self.bound[2] - 1 <= y <= self.bound[3] + 1
-            if not inside and not self.boundary_violation and not (self.state == 'GOAL' and x < self.bound[0]):
+            if self.state == 'OBS' and x < self.bound[1] - 1.5 and inside:
+                self.obs_entered = True                     # 진입구를 지나 구역 안에 한 번 들어온 뒤부터 감시
+            if self.obs_entered and not inside and not self.boundary_violation and not (x < self.bound[0]):
                 self.boundary_violation = True
                 self.get_logger().error(f'가상경계선 이탈! ({x:.1f}, {y:.1f})')
         out = getattr(self, 'st_' + self.state.lower())()
