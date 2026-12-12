@@ -19,7 +19,7 @@ from sensor_msgs.msg import LaserScan
 from std_msgs.msg import String
 
 from .geo import clamp, wrap_angle, yaw_from_quaternion
-from .mission_node import ObstacleAvoider
+from .avoid import ObstacleAvoider
 
 CAM_HFOV = 1.3962634
 
@@ -181,9 +181,10 @@ class MissionHaeyangNode(Node):
         if self.t0 is None:
             self.t0 = self.now(); self.state_t0 = self.t0
         x, y = self.pose[0], self.pose[1]
-        if self.state.startswith('OBS') or self.state == 'GOAL':
-            if not (self.bound[0] - 1 <= x <= self.bound[1] + 1 and self.bound[2] - 1 <= y <= self.bound[3] + 1) \
-                    and not self.boundary_violation and self.state != 'GOAL':
+        # 가상경계선 이탈 감시: 진입 게이트를 지난 뒤(obs_i ≥ 1) 종료 게이트 전까지. 1 m 여유는 측위 오차 몫
+        if (self.state == 'OBS' and self.obs_i >= 1) or self.state == 'GOAL':
+            inside = self.bound[0] - 1 <= x <= self.bound[1] + 1 and self.bound[2] - 1 <= y <= self.bound[3] + 1
+            if not inside and not self.boundary_violation and not (self.state == 'GOAL' and x < self.bound[0]):
                 self.boundary_violation = True
                 self.get_logger().error(f'가상경계선 이탈! ({x:.1f}, {y:.1f})')
         out = getattr(self, 'st_' + self.state.lower())()

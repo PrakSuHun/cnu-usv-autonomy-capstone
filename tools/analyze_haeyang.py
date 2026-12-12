@@ -115,12 +115,35 @@ def analyze(path, contacts_path=None):
     res['contact_est'] = len(near)
     res['escapes'] = sum(1 for a, b in zip(rows, rows[1:]) if b['state'] == 'ESCAPE' and a['state'] != 'ESCAPE')
     if contacts_path:
-        try:
-            txt = open(contacts_path, encoding='utf-8', errors='ignore').read()
-            res['contacts_msgs'] = txt.count('collision1')
-        except OSError:
-            pass
+        res.update(contact_episodes(contacts_path))
     return res
+
+
+def contact_episodes(path):
+    """/vrx/contacts 기록(ros2 topic echo)에서 선체-장애물 접촉을 센다. 같은 물체와 2 s 안에 이어지는 메시지는 한 번으로 본다."""
+    import re
+    try:
+        txt = open(path, encoding='utf-8', errors='ignore').read()
+    except OSError:
+        return {}
+    hits = {}
+    for m in txt.split('---'):
+        sec = re.search(r'sec: (\d+)', m)
+        if not sec:
+            continue
+        t = int(sec.group(1))
+        for name in set(re.findall(r'name: (\w+)::', m)):
+            if name == 'wamv':
+                continue
+            hits.setdefault(name, []).append(t)
+    episodes = []
+    for name, ts in hits.items():
+        ts.sort(); n = 1
+        for a, b in zip(ts, ts[1:]):
+            if b - a > 2:
+                n += 1
+        episodes.append((name, n, ts[0], ts[-1]))
+    return {'contacts': sum(e[1] for e in episodes), 'contact_detail': episodes}
 
 
 def report(res):
@@ -141,11 +164,11 @@ def report(res):
     o = res['obs']
     print(f"[⑥] 장애물 {'성공' if o['ok'] else '실패'}  " + (f"최소 여유 {o['min_clear']} m · x {o['x_range']} · y {o['y_range']} · 경계 이탈 {'있음' if res['boundary_violation'] else '없음'}" if 'min_clear' in o else ''))
     print(f"[안전] 접촉 추정(1.83 m 기준, 부표) {res['contact_est']} · 탈출(ESCAPE) {res['escapes']} 회" +
-          (f" · /vrx/contacts 메시지 {res['contacts_msgs']}" if 'contacts_msgs' in res else ''))
+          (f" · /vrx/contacts 접촉 {res['contacts']} 회 {[(n, k) for n, k, _, _ in res['contact_detail']]}" if 'contacts' in res else ''))
 
 
 def table(paths):
-    rs = [analyze(p) for p in paths]
+    rs = [analyze(p, p.replace('_status.csv', '_contacts.txt')) for p in paths]
     rs = [r for r in rs if r]
     print('| 회 | 완주 | 시간(s) | 게이트 | WP1 | 도킹(선수각 최대°) | 탐색 | WP2 | 장애물 | 경계이탈 | 접촉 | ESCAPE |')
     print('|---|---|---|---|---|---|---|---|---|---|---|---|')
@@ -153,7 +176,7 @@ def table(paths):
         d = r['dock']
         print(f"| {i} | {'O' if r['done'] else 'X'} | {r.get('mission_time', r['total'])} | {r['gates']}/6 | {'O' if r['wp1']['ok'] else 'X'} | "
               f"{'O' if d['ok'] else 'X'}{(' (' + str(d['herr_max']) + ')') if 'herr_max' in d else ''} | {r['search_done']}/3 | "
-              f"{'O' if r['wp2']['ok'] else 'X'} | {'O' if r['obs']['ok'] else 'X'} | {'O' if r['boundary_violation'] else 'X'} | {r['contact_est']} | {r['escapes']} |")
+              f"{'O' if r['wp2']['ok'] else 'X'} | {'O' if r['obs']['ok'] else 'X'} | {'O' if r['boundary_violation'] else 'X'} | {r.get('contacts', r['contact_est'])} | {r['escapes']} |")
     times = [r['mission_time'] for r in rs if 'mission_time' in r]
     if times:
         print(f"\n완주 {len(times)}/{len(rs)} · 시간 평균 {statistics.mean(times):.1f} s" +
