@@ -24,9 +24,9 @@ _CANDS = [os.path.join(ROOT, 'official', '60-텀프로젝트', 'TP_haeyang', 'ha
           os.path.join(os.environ.get('USV_REPO', os.path.expanduser('~/repo')), 'official', '60-텀프로젝트', 'TP_haeyang', 'haeyangnuri.sdf'),
           os.path.expanduser('~/capstone_ws/worlds/haeyangnuri.sdf')]
 WORLD = next((c for c in _CANDS if os.path.exists(c)), _CANDS[0])
-STATE_COLOR = {'GATES': '#1f77b4', 'WP1': '#ff7f0e', 'DOCK_LOOK': '#9467bd', 'DOCK_ALIGN': '#9467bd', 'DOCK_SWAY': '#e377c2',
-               'DOCKED': '#e377c2', 'DOCK_EXIT': '#9467bd', 'SEARCH': '#2ca02c', 'WP2': '#ff7f0e', 'OBS': '#d62728',
-               'GOAL': '#8c564b', 'ESCAPE': 'black', 'WAIT': 'gray', 'DONE': 'gray'}
+STATE_COLOR = {'GATES': '#4fc3f7', 'WP1': '#ffd740', 'DOCK_LOOK': '#ce93d8', 'DOCK_ALIGN': '#ce93d8', 'DOCK_SWAY': '#e377c2',
+               'DOCKED': '#e377c2', 'DOCK_EXIT': '#ce93d8', 'SEARCH': '#69f0ae', 'WP2': '#ffd740', 'OBS': '#ff5252',
+               'GOAL': '#ffab91', 'ESCAPE': 'white', 'WAIT': 'gray', 'DONE': 'gray'}
 
 
 def world_objects(path=WORLD):
@@ -53,7 +53,19 @@ def world_objects(path=WORLD):
     return out
 
 
+def draw_basemap(ax):
+    """tools/basemap_haeyang.png(위성 타일, make_basemap.py) 이 있으면 ENU 범위에 맞춰 지도 밑에 깐다."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    png, meta = os.path.join(here, 'basemap_haeyang.png'), os.path.join(here, 'basemap_haeyang.json')
+    if os.path.exists(png) and os.path.exists(meta):
+        import json
+        ax.imshow(plt.imread(png), extent=json.load(open(meta))['extent'], zorder=0, alpha=0.9)
+        return True
+    return False
+
+
 def draw_course(ax):
+    draw_basemap(ax)
     for name, x, y, extra in world_objects():
         if name == 'barrier':
             ax.add_patch(Rectangle((x - 11.0 * math.cos(extra) + 0.45 * math.sin(extra), y - 11.0 * math.sin(extra) - 0.45 * math.cos(extra)),
@@ -64,8 +76,8 @@ def draw_course(ax):
             ax.add_patch(Circle((x, y), 0.6, color=name.split('_')[-1]))
             ax.add_patch(Circle((x, y), 5.0, fill=False, ls=':', color=name.split('_')[-1]))
         elif name.startswith('wp') and name.endswith('buoy'):
-            ax.add_patch(Circle((x, y), 0.5, color='black'))
-            ax.add_patch(Circle((x, y), 5.0, fill=False, ls=':', color='black'))
+            ax.add_patch(Circle((x, y), 0.5, color='white', ec='black'))
+            ax.add_patch(Circle((x, y), 5.0, fill=False, ls=':', color='white'))
         elif name.startswith('dome'):
             ax.add_patch(Circle((x, y), 0.9, color='#cccccc', ec='black'))
         elif name.startswith('pillar'):
@@ -77,7 +89,7 @@ def draw_course(ax):
     for bx, c in zip((-8.6, 0.0, 8.6), ('blue', 'green', 'red')):
         ax.plot(bx, 29.3, marker='s' if c == 'blue' else 'o' if c == 'green' else '^', color=c, ms=8)
     # 가상경계 (장애물 구간)
-    ax.add_patch(Rectangle((BOUND[0], BOUND[2]), BOUND[1] - BOUND[0], BOUND[3] - BOUND[2], fill=False, ls='--', color='red', lw=1))
+    ax.add_patch(Rectangle((BOUND[0], BOUND[2]), BOUND[1] - BOUND[0], BOUND[3] - BOUND[2], fill=False, ls='--', color='yellow', lw=1))
     ax.set_aspect('equal'); ax.grid(alpha=0.3)
     ax.set_xlabel('동 x [m]'); ax.set_ylabel('북 y [m]')
 
@@ -86,14 +98,14 @@ def plot_traj(rows, out):
     fig, ax = plt.subplots(figsize=(12, 10))
     draw_course(ax)
     for a, b in zip(rows, rows[1:]):
-        ax.plot([a['x'], b['x']], [a['y'], b['y']], color=STATE_COLOR.get(a['state'], 'gray'), lw=1.6)
+        ax.plot([a['x'], b['x']], [a['y'], b['y']], color=STATE_COLOR.get(a['state'], 'gray'), lw=2.0)
     seen = set()
     for r in rows:
         if r['state'] not in seen and r['state'] in STATE_COLOR:
             seen.add(r['state'])
             ax.plot([], [], color=STATE_COLOR[r['state']], label=r['state'])
-    ax.plot(rows[0]['x'], rows[0]['y'], 'k^', ms=10, label='출발')
-    ax.plot(rows[-1]['x'], rows[-1]['y'], 'kx', ms=10, label=f"끝 ({rows[-1]['state']}, {rows[-1]['elapsed']:.0f} s)")
+    ax.plot(rows[0]['x'], rows[0]['y'], '^', color='white', mec='black', ms=10, label='출발')
+    ax.plot(rows[-1]['x'], rows[-1]['y'], 'x', color='white', ms=10, mew=2, label=f"끝 ({rows[-1]['state']}, {rows[-1]['elapsed']:.0f} s)")
     ax.legend(loc='lower left', fontsize=8, ncol=2)
     ax.set_title('haeyangnuri 7 구간 미션 궤적 (/usv/odom, 상태별 색)')
     ax.set_xlim(-75, 20); ax.set_ylim(-50, 35)

@@ -76,7 +76,7 @@ class MissionHaeyangNode(Node):
         self.obs_i = 0; self.boundary_violation = False
         self.seg_times = {}; self.contacts = 0
         self.escape_until = 0.0; self.escape_return = None; self.move_ref = None; self.prog = {}; self.stuck_t0 = None
-        self.log_n = 0
+        self.log_n = 0; self.psi_cmd = math.pi / 2
 
         self.pub_cmd = self.create_publisher(Twist, '/usv/cmd', 10)
         self.pub_status = self.create_publisher(String, '/usv/status', 10)
@@ -116,6 +116,7 @@ class MissionHaeyangNode(Node):
         return wrap_angle(math.atan2(p[1] - self.pose[1], p[0] - self.pose[0]) - self.pose[2])
 
     def heading_cmd(self, h):
+        self.psi_cmd = h                                   # GCS 플롯용: 선수각 명령 ψ_cmd
         return clamp(self.kp_h * wrap_angle(h - self.pose[2]), -self.r_max, self.r_max)
 
     def send(self, v, r, vy=0.0):
@@ -124,10 +125,12 @@ class MissionHaeyangNode(Node):
 
     def go_to(self, p, speed, avoid=True, pivot_deg=100.0):
         gb = self.bearing_to(p)
+        self.psi_cmd = self.pose[2] + gb
         if abs(gb) > math.radians(pivot_deg):          # 목표가 크게 벗어나면 제자리 선회부터
             return 0.0, math.copysign(self.r_max, gb)
         if avoid and self.scan is not None:
             th, clear = self.avoider.choose(self.scan, gb)
+            self.psi_cmd = self.pose[2] + th
             front = self.avoider.front_min(self.scan)
             near = self.avoider.front_min(self.scan, 60.0)
             v = speed * clamp(min(clear, near) / self.avoider.slow_dist, 0.25, 1.0)
@@ -413,7 +416,8 @@ class MissionHaeyangNode(Node):
              'speed': round(spd, 2), 'v_cmd': round(v, 2), 'vy_cmd': round(vy, 2), 'r_cmd': round(r, 2),
              'gates': self.gates_passed, 'bay': self.bay, 'votes': self.votes, 'search_i': self.search_i,
              'boundary_violation': self.boundary_violation, 'seg_times': self.seg_times,
-             'clear': round(min(self.avoider.last_clear, 99.0), 1)}
+             'clear': round(min(self.avoider.last_clear, 99.0), 1),
+             'psi_cmd_deg': round(math.degrees(wrap_angle(self.psi_cmd)), 1)}
         if self.state in ('WP1', 'WP2'):
             s['station_err'] = round(self.dist_to(self.wp1 if self.state == 'WP1' else self.wp2), 2)
         m = String(); m.data = json.dumps(s, ensure_ascii=False); self.pub_status.publish(m)
