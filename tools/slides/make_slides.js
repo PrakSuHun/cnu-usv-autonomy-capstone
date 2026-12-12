@@ -69,7 +69,7 @@ pres.addSection({ title: '소개' });
     { text: '2026. 12. 16.  텀프로젝트 발표', options: { fontSize: 14, color: 'CADCFC' } },
   ], { x: 0.7, y: 4.2, w: 7.2, h: 1.6, color: C.background1, isTextBox: true, margin: 0, objectName: 'author' });
   const f = img('frames/dock_sway.png') || img('trajectory_haeyang.png');
-  if (f) s.addImage({ path: f, x: 8.3, y: 2.4, w: 4.6, h: 3.6, objectName: 'cover image' });
+  if (f) s.addImage({ path: f, x: 8.3, y: 2.3, w: 4.4, h: 3.74, objectName: 'cover image' });
   s.addText(`레포에 포함: 소스코드 · 시연 영상(${R.video}) · 발표자료 · README(ROS 2/Simulink 실행법, 파일별 기능) · docs/agent_log.md · 5 회 반복 집계`, { x: 0.7, y: 6.4, w: 12, h: 0.4, fontSize: 12, color: '8FA8C8', isTextBox: true, margin: 0, objectName: 'repo note' });
 }
 
@@ -158,8 +158,8 @@ pres.addSection({ title: '알고리즘' });
       `베이 식별: 베이 3 개의 예측 화소 x = W/2 − f·tan(상대방위) 와 지정 표식 cx 를 비교 → 가장 가까운 베이에 투표, ≥10 표면 확정 (대표 주행: 베이 ${REP.dock_bay} 에 ${REP.dock_votes} 표)`,
     ], 12),
   ], { x: 0.6, y: 1.4, w: 7.3, h: 5.5, isTextBox: true, margin: 0, color: C.text1, valign: 'top', objectName: 'perception text' });
-  const f = img('frames/gcs_panel.png') || img('frames/dock_look.png');
-  if (f) s.addImage({ path: f, x: 8.2, y: 1.4, w: 4.6, h: 4.3, objectName: 'perception image' });
+  const f = img('frames/dock_look.png');
+  if (f) s.addImage({ path: f, x: 8.6, y: 1.4, w: 3.9, h: 3.3, objectName: 'perception image' });
   caption(s, 8.2, 5.75, 4.6, '대기선에서 북쪽 도크를 보며 표식 투표 (가상 카메라 검출 → 베이 2)');
   s.addText('측위: WGS84 → ECEF → ENU, 안테나가 선체 중심 뒤 0.85 m 라 선수각으로 보정 (요구조건 7-1)', { x: 8.2, y: 6.15, w: 4.6, h: 0.7, fontSize: 11, color: C.text1, isTextBox: true, margin: 0.05, fill: { color: THEME.colors.lt2 }, objectName: 'loc note' });
 }
@@ -226,21 +226,21 @@ pres.addSection({ title: '알고리즘' });
 pres.addSection({ title: '결과' });
 {
   const s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: '결과' });
-  s.addText(`결과: 7 구간 연속 완주 ${REP.mission_time_s.toFixed(0)} s · 접촉 ${REP.contacts} 건  (영상 ${R.video})`, { placeholder: 'title' });
+  s.addText(`결과: 7 구간 연속 완주 ${REP.mission_time_s.toFixed(0)} s · 접촉 ${REP.contacts} 건`, { placeholder: 'title' });
   const frames = [['frames/gates.png', '① 항로추종 (게이트 6/6)'], ['frames/dock_sway.png', '③ 옆걸음 도킹 (베이 2)'], ['frames/search.png', '④ 탐색 (우현·좌현 선회)'], ['frames/obs.png', '⑥ 장애물 지그재그']];
   frames.forEach(([f, cap], i) => {
-    const x = 0.6 + (i % 2) * 4.25, y = 1.35 + Math.floor(i / 2) * 2.8;
+    const x = 0.6 + (i % 2) * 4.25, y = 1.35 + Math.floor(i / 2) * 2.65;   // 가제보 칸 1000x850 비율
     const p = img(f);
-    if (p) s.addImage({ path: p, x, y, w: 4.1, h: 2.3, objectName: 'frame ' + cap });
-    else s.addShape(pres.ShapeType.rect, { x, y, w: 4.1, h: 2.3, fill: { color: THEME.colors.lt2 }, line: { color: 'CCD6E0' }, objectName: 'frame ph ' + cap });
-    s.addText(cap, { x, y: y + 2.32, w: 4.1, h: 0.3, fontSize: 11, bold: true, color: '334455', isTextBox: true, margin: 0, objectName: 'cap ' + cap });
+    if (p) s.addImage({ path: p, x, y, w: 2.75, h: 2.34, objectName: 'frame ' + cap });
+    else s.addShape(pres.ShapeType.rect, { x, y, w: 2.75, h: 2.34, fill: { color: THEME.colors.lt2 }, line: { color: 'CCD6E0' }, objectName: 'frame ph ' + cap });
+    s.addText(cap, { x, y: y + 2.36, w: 4.1, h: 0.28, fontSize: 11, bold: true, color: '334455', isTextBox: true, margin: 0, objectName: 'cap ' + cap });
   });
   stat(s, 9.3, 1.35, 3.5, `${REP.gates}/6`, '게이트 통과 (x 오차 ≤1.05 m)');
   stat(s, 9.3, 2.6, 3.5, `${REP.wp1_mean_d} / ${REP.wp2_mean_d} m`, '위치유지 평균 부표 거리 (6 s · ≤0.1 m/s)', THEME.colors.accent2);
   stat(s, 9.3, 3.85, 3.5, `${REP.dock_herr_max}°`, `옆걸음 선수각 오차 최대 · 베이 ${REP.dock_bay} 정답 (${REP.dock_votes} 표)`, THEME.colors.accent5);
   stat(s, 9.3, 5.1, 3.5, `${REP.contacts} 건`, `/vrx/contacts 접촉 · 장애물 최소 여유 ${REP.obs_min_clear} m · 경계 이탈 없음`, REP.contacts === 0 ? THEME.colors.accent3 : THEME.colors.accent4);
   const seg = REP.seg;
-  s.addText(`구간 시간 [s]: 항로 ${seg.GATES} · WP1 ${seg.WP1} · 도킹 ${seg.DOCK} · 탐색 ${seg.SEARCH} · WP2 ${seg.WP2} · 장애물 ${seg.OBS} · 종료 ${seg.GOAL}`, { x: 0.6, y: 6.55, w: 8.5, h: 0.35, fontSize: 11, color: '556677', isTextBox: true, margin: 0, objectName: 'seg times' });
+  s.addText(`영상 ${R.video} · 구간 시간 [s]: 항로 ${seg.GATES} · WP1 ${seg.WP1} · 도킹 ${seg.DOCK} · 탐색 ${seg.SEARCH} · WP2 ${seg.WP2} · 장애물 ${seg.OBS} · 종료 ${seg.GOAL}`, { x: 0.6, y: 6.55, w: 8.5, h: 0.35, fontSize: 11, color: '556677', isTextBox: true, margin: 0, objectName: 'seg times' });
 }
 
 // ---------- 8. 5 회 반복 ----------
@@ -273,7 +273,7 @@ pres.addSection({ title: '결과' });
   const s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: '결과' });
   s.addText('GCS · Simulink/Stateflow 현황 · AI 에이전트 활용 · 한계', { placeholder: 'title' });
   const f = img('frames/gcs_panel.png');
-  if (f) s.addImage({ path: f, x: 0.6, y: 1.4, w: 3.6, h: 5.2, objectName: 'gcs image' });
+  if (f) s.addImage({ path: f, x: 0.6, y: 1.4, w: 3.6, h: 5.1, objectName: 'gcs image' });
   caption(s, 0.6, 6.6, 3.6, 'GCS: 위성지도 항적 · 선수방향 · 모드 · ψ/u/v/추력 플롯');
   s.addText([
     { text: 'GCS (영상 오른쪽 칸)', options: { bold: true, fontSize: 13, color: THEME.colors.dk2, breakLine: true } },
