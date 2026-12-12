@@ -38,7 +38,11 @@ def prepare(context):
     os.makedirs(wdir, exist_ok=True)
     world = os.path.join(wdir, 'haeyangnuri.sdf')
     if not os.path.exists(world) or os.path.getmtime(WORLD_SRC) > os.path.getmtime(world):
-        subprocess.run(['cp', '-f', WORLD_SRC, world], check=True)
+        import re
+        src = open(WORLD_SRC, encoding='utf-8').read()
+        # GUI 오른쪽 패널(Component inspector · Entity tree · View angle)은 3D 화면을 좁혀 녹화에 방해되므로 뗀다
+        src = re.sub(r'\s*<plugin filename="(ComponentInspector|EntityTree|ViewAngle)".*?</plugin>', '', src, flags=re.S)
+        open(world, 'w', encoding='utf-8').write(src)
     if not os.path.exists(URDF):
         subprocess.run(['bash', os.path.join(OFFICIAL, 'TP_vrx_lite', 'make_wamv_term.sh'), 'lite'], check=True)
 
@@ -89,8 +93,11 @@ def generate_launch_description():
     })
     release = ExecuteProcess(cmd=['gz', 'topic', '-t', '/vrx/release', '-m', 'gz.msgs.Empty', '-p', ''],
                              output='screen')
+    # 측위·인지·배 풀기는 항상, 판단·제어 노드는 autonomy:=true 일 때만 (false 면 Simulink 가 그 자리를 맡는다)
+    perception = TimerAction(period=LaunchConfiguration('node_delay'),
+                             actions=[node('localization_node'), vnode, *real, release])
     autonomy = TimerAction(period=LaunchConfiguration('node_delay'),
-                           actions=[node('localization_node'), vnode, *real, node('controller_node'), mission, release],
+                           actions=[node('controller_node'), mission],
                            condition=IfCondition(LaunchConfiguration('autonomy')))
     return LaunchDescription([
         DeclareLaunchArgument('headless', default_value='false'),
@@ -101,5 +108,6 @@ def generate_launch_description():
         DeclareLaunchArgument('dock_color', default_value='green'),
         DeclareLaunchArgument('extra_gz_args', default_value='--render-engine-server ogre --render-engine-gui ogre'),
         OpaqueFunction(function=prepare),
+        perception,
         autonomy,
     ])
