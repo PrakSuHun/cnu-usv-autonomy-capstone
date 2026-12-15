@@ -33,11 +33,11 @@ async function main(){
  const rows=[['01','항로추종','적·녹 게이트 6쌍 통과'],['02','위치유지 WP1','5 m 안 · 0.1 m/s 이하 · 5초'],['03','옆걸음 도킹','지정 표식 베이 · 선수각 오차 ≤5°'],['04','탐색','빨강·초록 시계 / 노랑 반시계'],['05','위치유지 WP2','WP1과 같은 정지 조건'],['06','장애물회피','차단벽 4열 · 무접촉 · 경계 준수'],['07','종료','종료 게이트 통과']];
  rows.forEach(([n,t,d],i)=>{const y=166+i*65;tx(s,n,58,y,43,27,17,C.teal,true);tx(s,t,112,y-1,430,29,20,C.navy,true);tx(s,d,112,y+29,440,25,15,C.muted);});im(s,'trajectory_haeyang.png',575,156,634,514);
  note(s,2,'항로추종, 첫 번째 위치유지, 옆걸음 도킹, 탐색, 두 번째 위치유지, 장애물회피, 종료 순서입니다. 도킹은 선수각을 유지한 횡이동이고, 탐색은 부표 색마다 회전 방향이 다릅니다. 오른쪽은 실제 대표 주행 기록입니다.','official/텀프로젝트_요구조건.md §3; README.md §5; media/trajectory_haeyang.png. 범례의 DONE 519 s는 시뮬레이터 시각이며 임무 소요시간 506.9 s와 기준이 다릅니다.');}
- // 3. Full continuous recording at 8x. embed_video.py converts the poster to native video.
+ // 3. Full continuous recording at 20x. embed_video.py converts the poster to native video.
  {
- const s=slide(3,'7개 임무 연속 완주','원본 전체를 8배속으로 재생 · 약 68초 · 구간 편집 없음',true);im(s,'poster',56,157,968,514.25,'contain','VIDEO_POSTER');
+ const s=slide(3,'7개 임무 연속 완주','원본 전체를 20배속으로 재생 · 약 27초 · 구간 편집 없음',true);im(s,'poster',56,157,968,514.25,'contain','VIDEO_POSTER');
  tx(s,'506.9',1053,182,170,67,37,C.cyan,true);tx(s,'임무 시간 [s]',1054,251,166,32,16,'#CFDEE6');tx(s,'0건',1053,323,170,67,38,C.white,true);tx(s,'선체–물체 접촉',1054,393,168,32,16,'#CFDEE6');tx(s,'6 / 6',1053,466,170,67,36,C.white,true);tx(s,'게이트 통과',1054,535,168,31,16,'#CFDEE6');tx(s,'화면 클릭 → 재생',1054,611,171,30,14,C.cyan,true);
- note(s,3,'[슬라이드 쇼에서 영상 화면을 클릭합니다. 68.375초 전체를 재생한 후 다음 장으로 넘깁니다.] 왼쪽은 Gazebo, 오른쪽은 GCS 항적과 실시간 플롯입니다. 옆걸음 도킹 뒤 세 부표를 돌아 장애물 구간과 종료 게이트까지 이동합니다. 원본 녹화는 546.867초이며 임무 자체의 시뮬레이션 소요시간은 506.9초입니다.','media/demo_haeyang.mp4; media/demo_presentation_8x.mp4; tools/slides/results.json');}
+ note(s,3,'[슬라이드 쇼에서 영상 화면을 클릭합니다. 27.4초 전체를 재생한 후 다음 장으로 넘깁니다.] 왼쪽은 Gazebo, 오른쪽은 GCS 항적과 실시간 플롯입니다. 옆걸음 도킹 뒤 세 부표를 돌아 장애물 구간과 종료 게이트까지 이동합니다. 원본 녹화는 546.867초이며 임무 자체의 시뮬레이션 소요시간은 506.9초입니다.','media/demo_haeyang.mp4; media/demo_presentation_8x.mp4; tools/slides/results.json');}
  // 4. Architecture and scope of virtual sensors.
  {
  const s=slide(4,'인지 → 판단 → 제어를 ROS 2 토픽으로 연결','검증 경로: Gazebo / VRX + ROS 2 Humble');

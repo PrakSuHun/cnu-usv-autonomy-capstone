@@ -1,4 +1,4 @@
-"""Embed the continuous 8x recording into slide 3, preserving editable slide objects.
+"""Embed the continuous 20x recording into slide 3, preserving editable slide objects.
 
 Usage: python3 tools/slides/embed_video.py draft.pptx final.pptx
 Requires lxml. The original recording remains media/demo_haeyang.mp4.
@@ -35,8 +35,8 @@ def build(source, dest):
     pic = candidates[0]
     nv = pic.find('p:nvPicPr', NS)
     cnv = nv.find('p:cNvPr', NS)
-    cnv.set('name', 'Continuous mission recording - 8x - click to play')
-    cnv.set('descr', 'Full original recording at 8x speed; 68.375 seconds; no cuts.')
+    cnv.set('name', 'Continuous mission recording - 20x - click to play')
+    cnv.set('descr', 'Full original recording at 20x speed; 27.4 seconds; no cuts.')
     click = E.Element(tag('a', 'hlinkClick'), {tag('r', 'id'): '', 'action': 'ppaction://media'})
     cnv.insert(0, click)
     props = nv.find('p:nvPr', NS)
@@ -72,13 +72,13 @@ def build(source, dest):
     rels = E.fromstring(files[relpath])
     for rid, kind in [('rIdMissionVideo', NS['r'] + '/video'),
                       ('rIdMissionMedia', 'http://schemas.microsoft.com/office/2007/relationships/media')]:
-        E.SubElement(rels, '{' + REL + '}Relationship', Id=rid, Type=kind, Target='../media/mission_8x.mp4')
+        E.SubElement(rels, '{' + REL + '}Relationship', Id=rid, Type=kind, Target='../media/mission_20x.mp4')
     files[relpath] = E.tostring(rels, xml_declaration=True, encoding='UTF-8', standalone=True)
     content = E.fromstring(files['[Content_Types].xml'])
     if not any(n.get('Extension') == 'mp4' for n in content):
         E.SubElement(content, '{' + CT + '}Default', Extension='mp4', ContentType='video/mp4')
     files['[Content_Types].xml'] = E.tostring(content, xml_declaration=True, encoding='UTF-8', standalone=True)
-    files['ppt/media/mission_8x.mp4'] = (ROOT / 'media/demo_presentation_8x.mp4').read_bytes()
+    files['ppt/media/mission_20x.mp4'] = (ROOT / 'media/demo_presentation_20x.mp4').read_bytes()
     # Define an East Asian face explicitly, retaining native text on every slide.
     for n, data in list(files.items()):
         if n.startswith('ppt/') and n.endswith('.xml'):
@@ -94,7 +94,7 @@ def build(source, dest):
     with zipfile.ZipFile(dest, 'w', zipfile.ZIP_DEFLATED) as out:
         for n, data in files.items():
             out.writestr(n, data)
-    print(f'Embedded 68.375-second video: {dest}')
+    print(f'Embedded 27.4-second video: {dest}')
 
 
 if __name__ == '__main__':
