@@ -44,7 +44,7 @@ open_system('TP_auto_vrx'); % Run — InitFcn 이 Domain ID(7)·토픽을 확인
 ## 상태 (2026-12-15)
 
 MATLAB R2026b(Simulink·Stateflow·ROS Toolbox·Mapping Toolbox)에서 `build_tp_auto` 가 `TP_auto_vrx.slx` 를 만들고 **Update Diagram(컴파일)을 통과**했다. 캡처: `img/TP_auto_vrx*.png`(최상위·Perception·Mission 차트·Guidance·Control·Allocation).
-**가제보 실시간 연동은 미검증** — Mac 의 MATLAB 과 Docker 컨테이너 사이 DDS 통신이 안 됐다(디스커버리 서버 `fastdds_superclient.xml`·`ROS_STATIC_PEERS` 시도). 같은 호스트(Windows MATLAB + WSL)에서는 교수님 `TP_manual` 과 같은 방식으로 연결된다.
+**가제보 실시간 연동은 미검증** — Mac 의 MATLAB 과 Docker(OrbStack) 컨테이너 사이 DDS 통신이 안 됐다. 시도한 것: Fast-DDS 디스커버리 서버(`fastdds_superclient.xml`, UDP 전용 프로필 — 컨테이너 안에서는 동작, Mac→컨테이너는 등록 안 됨), `ROS_STATIC_PEERS`, Cyclone DDS 유니캐스트 피어(`cyclonedds_mac.xml` — 컨테이너 쪽 Cyclone 이 외부 주소로 UDP 쓰기 실패, OrbStack 가상 네트워크 특성으로 보임). 원인은 가상화 네트워크(멀티캐스트 불가·브리지 별칭 미전달)이지 모델 자체는 아니다. 같은 호스트(Windows MATLAB + WSL)에서는 교수님 `TP_manual` 과 같은 방식으로 연결된다.
 유도 함수 `guide_fcn.m` 은 MATLAB 과 GNU Octave 11.3 에서
 `test_guide_offline.m` 으로 **12 상태 전이를 모두 통과하고 425 s 에 종료 게이트에 도달**하는 것을 확인했다(운동학 모델, 장애물 없음). 교수님 빌더(`build_tp_manual.m`)의 헬퍼와 블록 구성을
 그대로 따랐으므로 MATLAB 에서 `build_tp_auto` 를 돌려 나오는 오류를 보고 고치는 단계가 남아 있다. 기준 구현(검증 완료)은 ROS 2 파이썬 노드다.
