@@ -1,6 +1,6 @@
 # 텀프로젝트 보고서 — haeyangnuri 7 구간 자율운항
 
-박수훈 · 충남대학교 자율운항시스템공학과 캡스톤디자인 (2026-2) · 저장소 https://github.com/PrakSuHun/cnu-usv-autonomy-capstone
+박수훈 (선박해양공학과 202001711) · 충남대학교 캡스톤디자인 (2026-2) · 저장소 https://github.com/PrakSuHun/cnu-usv-autonomy-capstone
 
 ## 1. 목표와 범위
 

@@ -1,6 +1,6 @@
 # USV 자율운항 텀프로젝트 — 해양누리공원(haeyangnuri) KABOAT 종합임무 7 구간
 
-충남대학교 자율운항시스템공학과 캡스톤디자인 (2026-2) 기말 Term Project
+충남대학교 선박해양공학과 202001711 박수훈 · 캡스톤디자인 (2026-2) 기말 Term Project
 박수훈 · GitHub: https://github.com/PrakSuHun/cnu-usv-autonomy-capstone
 
 교수님 공식 월드 `haeyangnuri`(3·15 해양누리공원 앞 수역, 원점 35.1862095 N 128.5665903 E)에서 WAM-V(선미 2 + 선수 1, **3 추진기**)가
