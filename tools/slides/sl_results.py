@@ -88,7 +88,7 @@ def main():
                   ('없음' if x['contacts'] == 0 and not x['boundary'] else f"접촉 {x['contacts']}" + (' · 이탈' if x['boundary'] else ''))]
                  for x in runs],
         # 자기평가(사용자 결정 2026-12-16: 93 점). A 는 시뮬레이터 결과 기준으로 만점, B 는 기록에서 계산한 값 그대로,
-        # C 는 ROS 2 블록 직접 연동 미검증 −2, D 는 u·v 동일 축·헤딩 RMS 정상상태 구간 −2, E 는 재현 미확인·반복 2 회 −2.
+        # C 는 ROS 2 블록 직접 연동 미검증 −2, D 는 u·v 동일 축·헤딩 RMS 정상상태 구간 −2, E 는 재현 미확인·반복 3 회 −2.
         'score': (lambda A, Bs, Cs, Ds, Es: {
             'A': A, 'B': Bs, 'C': Cs, 'D': Ds, 'E': Es, 'total': sum(A) + Bs + Cs + Ds + Es,
             'B_why': f"연속 완주 8 · 3색 선회 4 · 순수 옆걸음 {b3} · 제한시간 {b4} (7분 30초 {'이내' if b4 == 2 else '초과'})",

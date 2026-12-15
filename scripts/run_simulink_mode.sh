@@ -9,8 +9,16 @@ source /opt/ros/humble/setup.bash
 source ~/vrx_ws/install/setup.bash
 source ~/ros2_ws/install/setup.bash
 export USV_REPO="${USV_REPO:-$HOME/repo}" DISPLAY=:1
+# 녹화할 때는 가제보 창을 VNC 화면(:1)이 아니라 녹화 전용 가상 화면(Xvfb :7)에 띄운다 (REC_DISPLAY=:1 이면 VNC 화면 — 눈으로 보면서 돌릴 때).
+# 주의(2026-12-16): 가제보 화면은 수 초~수십 초씩 멈춘다 (녹화 7 개 모두, 화면을 바꿔도 같음). 시뮬레이션·제어는 그동안에도 정상이다.
+#   소프트웨어 렌더러(llvmpipe)의 그리기 스레드 하나가 한 장을 붙잡고 있는 것까지 확인했고, 원인은 못 고쳤다 (docs/HANDOFF.md 함정).
+#   시뮬레이터 안 카메라로 찍는 방법(sl_v4·v5)은 같은 멈춤이 시뮬레이션까지 세워 주행이 깨졌다 — 쓰지 말 것.
+if [ "$GUI" = gui ] && [ "${REC_DISPLAY:-:7}" != ":1" ]; then
+  export DISPLAY="${REC_DISPLAY:-:7}"
+  if ! xdpyinfo >/dev/null 2>&1; then Xvfb $DISPLAY -screen 0 1600x1000x24 +extension GLX -nolisten tcp >/tmp/xvfb_rec.log 2>&1 & XVFB=$!; sleep 2; fi
+fi
 O=~/output/sl_${TAG}
-rm -f ${O}.ready
+rm -f ${O}.ready ${O}_freeze.txt
 HL=true; [ "$GUI" = gui ] && HL=false
 DOCK="${DOCK:-green:circle}"
 export SL_LOG=${O}_status.csv
@@ -47,9 +55,16 @@ if [ "$GUI" = gui ]; then
     sleep 2; python3 ~/tools/cam_director.py ${O}_status.csv > ${O}_cam.txt 2>&1 &
     CAMPID=$!; sleep 4
   fi
-  ffmpeg -hide_banner -loglevel error -y -video_size ${GW}x${GH} -framerate 15 -f x11grab -i :1 \
+  ffmpeg -hide_banner -loglevel error -y -video_size ${GW}x${GH} -framerate 15 -f x11grab -i $DISPLAY \
     -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p ${O}_gz.mp4 > /tmp/ffmpeg_sl.log 2>&1 &
   FF=$!; date +%s.%N > ${O}_gz_start.txt
+  # 화면 멈춤 감시: 3 초마다 화면을 작게 떠서 직전과 같으면 ${O}_freeze.txt 에 적는다 (배가 서 있을 때도 적히니 상태 기록과 같이 볼 것)
+  ( PREV=""; N=0
+    while kill -0 $FF 2>/dev/null; do
+      H=$(ffmpeg -hide_banner -loglevel error -f x11grab -video_size ${GW}x${GH} -i $DISPLAY -frames:v 1 -vf scale=220:180 -f rawvideo - 2>/dev/null | md5sum | cut -c1-12)
+      if [ "$H" = "$PREV" ]; then N=$((N+1)); echo "$(date +%s) same x$N" >> ${O}_freeze.txt; else N=0; fi
+      PREV="$H"; sleep 3
+    done ) &
 fi
 sleep 2; touch ${O}.ready
 echo "[simulink] 준비 완료 — MATLAB 에서 run_tp_tcp"
@@ -61,6 +76,7 @@ done
 sleep 6
 [ -n "${FF:-}" ] && { kill -INT $FF; wait $FF 2>/dev/null; }
 [ -n "${CAMPID:-}" ] && kill $CAMPID 2>/dev/null
+[ -n "${XVFB:-}" ] && { sleep 1; kill $XVFB 2>/dev/null; }
 pkill -f "topic echo"
 bash ~/scripts/stop_sim.sh >/dev/null 2>&1
 rm -f ${O}.ready

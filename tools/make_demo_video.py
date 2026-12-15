@@ -4,6 +4,7 @@
   왼쪽  가제보 창 녹화 (컨테이너 x11grab, 구간마다 시점 전환 — tools/cam_director.py)
   오른쪽 MATLAB GCS 창 캡처 (matlab/TP_mode_label.m 의 TP_shot) + 7 구간 체크리스트
   아래  현재 구간(= Stateflow 상태), 끝나면 "임무 완료" 와 판정 수치
+  가제보 화면이 멈춘 구간(소프트웨어 렌더링 한계)은 자동으로 찾아 화면에 적는다 — output/sl_<태그>_gz_stalls.txt
 
   python3 tools/make_demo_video.py <태그> [배속=1] [출력 mp4]        (컨테이너 안: ffmpeg · PIL · 나눔 글꼴)
 입력: output/sl_<태그>_gz.mp4, _gz_start.txt, sl_<태그>_gcs/gcs_<벽시계 ms>_<모델 시각>.jpg, sl_<태그>_status.csv
@@ -205,10 +206,82 @@ with open(lst, 'w') as f:
 pr = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', gz],
                     capture_output=True, text=True).stdout.strip().split(',')
 gw, gh = int(pr[0]), int(pr[1])
-top = 104                                   # xfce 패널 + 창 제목 + 가제보 주황 머리띠
+# 가제보 주황 머리띠가 끝나는 줄을 찾아 그 아래부터 쓴다 (VNC 화면은 xfce 패널·창 제목이 위에 더 있고, 녹화 전용 화면 Xvfb 에는 없다)
+probe = os.path.join(work, 'probe.png')
+subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{max(a - t_gz, 0) + 5:.1f}', '-i', gz, '-frames:v', '1', probe], check=True)
+pim = Image.open(probe).convert('RGB')
+orange = [y for y in range(0, 160) if (lambda c: c[0] > 200 and 50 < c[1] < 130 and c[2] < 90)(pim.getpixel((gw // 2, y)))]
+top = (orange[-1] + 1) if orange else 104
 chh = min(gh - top - 36, GZ[3])             # 아래 36 px(가제보 재생 단추 줄)는 버린다
 cww = min(gw, int(chh * GZ[2] / GZ[3]) // 2 * 2)
 d2 = dur * k
+
+# ---------- 가제보 화면이 멈춘 구간 표시 ----------
+# 소프트웨어 렌더링(llvmpipe) 가제보 화면은 수 초~수십 초씩 갱신이 멈춘다 (시뮬레이션·제어는 그동안에도 진행 — 오른쪽 GCS 와 상태 기록이 계속 바뀐다).
+# 숨기지 않고 화면에 적는다. 멈춤 = 연속한 프레임의 차이가 거의 없는 구간. 배가 실제로 서 있던 구간(위치유지)은 상태 기록의 이동 거리로 걸러 낸다.
+ymf = os.path.join(work, 'ymax.txt')
+subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', gz, '-vf',
+                f'crop={cww}:{chh}:{(gw - cww) // 2}:{top},tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YMAX:file={ymf}',
+                '-f', 'null', '-'], check=True)
+still, s0, e0, tcur = [], None, None, 0.0
+for line in open(ymf):
+    if line.startswith('frame:'):
+        tcur = float(line.split('pts_time:')[1])
+    elif 'YMAX' in line:
+        if float(line.split('=')[1]) < 16:
+            s0 = tcur if s0 is None else s0
+            e0 = tcur
+        else:
+            if s0 is not None:
+                still.append((s0, e0))
+            s0 = None
+if s0 is not None:
+    still.append((s0, e0))
+merged = []                                  # 1 초 안쪽으로 끊긴 것은 한 구간으로 본다 (마우스 포인터가 잠깐 움직인 것 등)
+for s1, e1 in still:
+    if merged and s1 - merged[-1][1] <= 1.0:
+        merged[-1] = (merged[-1][0], e1)
+    else:
+        merged.append((s1, e1))
+still = merged
+
+def model_t(w):                              # 벽시계 → 모델 시각 (GCS 프레임 쌍으로 보간, wall() 의 역)
+    if w <= ts[0]:
+        return tm[0] + (w - ts[0])
+    for i in range(1, len(ts)):
+        if w <= ts[i]:
+            return tm[i - 1] + (w - ts[i - 1]) * (tm[i] - tm[i - 1]) / max(ts[i] - ts[i - 1], 1e-6)
+    return tm[-1] + (w - ts[-1])
+
+rows = []
+for line in open(os.path.join(root, f'sl_{tag}_status.csv')):
+    try:
+        d = json.loads(line)
+        rows.append((d['elapsed'], d['x'], d['y']))
+    except Exception:
+        pass
+stalls = []                                  # (영상 시각 시작, 끝) — 배가 1 m 넘게 움직였는데 화면은 그대로였던 구간
+for s1, e1 in still:
+    m0, m1 = model_t(t_gz + s1), model_t(t_gz + e1)
+    seg_rows = [r for r in rows if m0 <= r[0] <= m1]
+    if e1 - s1 < 2.0 or len(seg_rows) < 2:
+        continue
+    path = sum(((b[1] - a_[1]) ** 2 + (b[2] - a_[2]) ** 2) ** 0.5 for a_, b in zip(seg_rows, seg_rows[1:]))
+    if path >= 1.0:
+        stalls.append((s1, e1))
+shown = [((s1 - (a - t_gz)) * k, (e1 - (a - t_gz)) * k) for s1, e1 in stalls if (e1 - s1) * k >= 0.5 and e1 > a - t_gz]
+print(f"가제보 화면 멈춤 {len(stalls)} 구간 · 합 {sum(e - s_ for s_, e in stalls):.0f} s · 최장 {max([e - s_ for s_, e in stalls] or [0]):.0f} s"
+      f" (녹화 {dur:.0f} s 중) — 영상에 표시 {len(shown)} 구간")
+with open(os.path.join(root, f'sl_{tag}_gz_stalls.txt'), 'w') as f:
+    for s1, e1 in stalls:
+        f.write(f"{s1:.1f} {e1:.1f} {model_t(t_gz + s1):.1f} {model_t(t_gz + e1):.1f}\n")
+sv = Image.new('RGBA', (GZ[2], 54), (0, 0, 0, 0))
+sd = ImageDraw.Draw(sv)
+sd.rectangle([0, 0, GZ[2], 54], fill=(6, 24, 38, 215))
+sd.rectangle([0, 0, 8, 54], fill=AMBER + (255,))
+sd.text((24, 14), '가제보 화면 갱신 지연 (소프트웨어 렌더링)  ·  시뮬레이션과 제어는 계속 진행 — 오른쪽 GCS 참고', font=font(22), fill=AMBER + (255,))
+sv.save(os.path.join(work, 'ov_stall.png'))
+en = '+'.join(f'between(t,{x:.3f},{y:.3f})' for x, y in shown) or '0'
 td = f"{t_done * k:.3f}" if done_ok else '1e9'
 flt = (f"[0:v]trim=start={a - t_gz:.3f}:duration={dur:.3f},setpts=(PTS-STARTPTS)*{k:.6f},fps={fps},crop={cww}:{chh}:{(gw - cww) // 2}:{top},"
        f"scale={GZ[2]}:{GZ[3]}:flags=lanczos,eq=brightness=0.05:contrast=1.08:saturation=1.15[g];"
@@ -216,11 +289,13 @@ flt = (f"[0:v]trim=start={a - t_gz:.3f}:duration={dur:.3f},setpts=(PTS-STARTPTS)
        f"scale={GC[2]}:{GC[3]}:flags=lanczos[c];"
        f"[2:v]fps={fps},trim=duration={d2:.3f},setpts=PTS-STARTPTS,format=yuv420p[b];"
        f"[b][g]overlay={GZ[0]}:{GZ[1]}[x1];[x1][c]overlay={GC[0]}:{GC[1]}[x2];"
-       f"[x2][3:v]overlay={GZ[0]}:{GZ[1]}[x3];[x3][4:v]overlay={GZ[0]}:{GZ[1] + GZ[3] - 150}:enable='gte(t,{td})'[x4];"
+       f"[x2][3:v]overlay={GZ[0]}:{GZ[1]}[x3];[x3][4:v]overlay={GZ[0]}:{GZ[1] + GZ[3] - 150}:enable='gte(t,{td})'[x4a];"
+       f"[x4a][5:v]overlay={GZ[0]}:{GZ[1] + GZ[3] - 54}:enable='{en}'[x4];"
        f"[x4]trim=duration={d2:.3f},tpad=stop_mode=clone:stop_duration={hold}[v]")
 subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', gz, '-f', 'concat', '-safe', '0', '-i', lst,
                 '-f', 'concat', '-safe', '0', '-i', bgl, '-framerate', str(fps), '-loop', '1', '-i', os.path.join(work, 'ov_static.png'),
                 '-framerate', str(fps), '-loop', '1', '-i', os.path.join(work, 'ov_done.png'),
+                '-framerate', str(fps), '-loop', '1', '-i', os.path.join(work, 'ov_stall.png'),
                 '-filter_complex', flt, '-map', '[v]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23' if speed > 1 else '25',
                 '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-t', f'{d2 + hold:.3f}', out], check=True)
 print(out, f'{d2 + hold:.1f} s', '완주' if done_ok else '미완주(DONE 없음)')

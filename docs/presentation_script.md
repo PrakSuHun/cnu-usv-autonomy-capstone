@@ -24,9 +24,9 @@
 
 ## 2. 연속 완주 영상  (38 s)
 
-[영상을 클릭해 재생합니다. 20배속, 약 33초.] 왼쪽은 Docker 안의 가제보, 오른쪽은 Mac의 MATLAB GCS입니다. 게이트 여섯 쌍을 지나 WP1에서 멈추고, 표식을 확인한 뒤 옆걸음으로 도킹합니다. 부표 세 개를 규정 방향으로 돌고, WP2에서 멈춘 다음 장애물 구간을 지나 종료 게이트를 통과합니다. 임무 시간 514초, 접촉은 0건이고 시뮬레이터 기록으로 판정했습니다.
+[영상을 클릭해 재생합니다. 20배속, 약 33초.] 왼쪽은 Docker 안의 가제보, 오른쪽은 Mac의 MATLAB GCS입니다. 게이트 여섯 쌍을 지나 WP1에서 멈추고, 표식을 확인한 뒤 옆걸음으로 도킹합니다. 부표 세 개를 규정 방향으로 돌고, WP2에서 멈춘 다음 장애물 구간을 지나 종료 게이트를 통과합니다. 임무 시간 514초, 접촉은 0건이고 시뮬레이터 기록으로 판정했습니다. 가제보 화면은 소프트웨어 렌더링이라 몇 구간에서 갱신이 늦습니다. 그때도 시뮬레이션과 제어는 계속 진행되고, 해당 구간은 영상에 표시했습니다.
 
-<sub>근거: media/demo_simulink.mp4 (원본), media/demo_simulink_20x.mp4; output/sl_v2_status.csv</sub>
+<sub>근거: media/demo_simulink.mp4 (원본), media/demo_simulink_20x.mp4; output/sl_v3_status.csv</sub>
 
 ## 3. Simulink 구조 ① 최상위 모델  (30 s)
 
@@ -36,13 +36,13 @@
 
 ## 4. Simulink 구조 ② 유도 · 제어 · 추력배분  (30 s)
 
-Guidance는 mode에 따라 LOS, 정지유지, 옆걸음, 궤도 선회, 회피 방향 중 하나로 u_d, v_d, psi_d를 냅니다. Control에서 전진은 항력 피드포워드와 PI로 X를, 선회는 선수각 P와 선회율 제어로 N을, 횡이동은 Y를 만듭니다. Allocation은 Y를 선수 추진기에 주고 나머지를 좌우 추진기에 나눕니다. 옆걸음 도킹의 선수각 오차는 최대 3.6도였습니다.
+Guidance는 mode에 따라 LOS, 정지유지, 옆걸음, 궤도 선회, 회피 방향 중 하나로 u_d, v_d, psi_d를 냅니다. Control에서 전진은 항력 피드포워드와 PI로 X를, 선회는 선수각 P와 선회율 제어로 N을, 횡이동은 Y를 만듭니다. Allocation은 Y를 선수 추진기에 주고 나머지를 좌우 추진기에 나눕니다. 옆걸음 도킹의 선수각 오차는 최대 4.2도였습니다.
 
 <sub>근거: matlab/img/TP_auto_vrx__{Guidance,Control,Allocation}.png; matlab/build_tp_auto.m (Guide, Ctrl, Alloc); matlab/setup.m ctrl_prm; official/60-텀프로젝트/TP_manual/TP_manual_setup.m alloc_prm; output/sl_v2_status.csv</sub>
 
 ## 5. Stateflow 미션 차트  (30 s)
 
-판단은 Stateflow 차트 하나, 열두 상태입니다. 전이 조건은 모두 done이 현재 mode와 같을 때입니다. 표의 시각은 영상의 기록으로, 43초에 표식 식별, 78초에 옆걸음, 133초에 탐색, 368초에 장애물 구간에 들어갔습니다. 영상의 체크리스트와 GCS의 모드 글자가 이 상태입니다.
+판단은 Stateflow 차트 하나, 열두 상태입니다. 전이 조건은 모두 done이 현재 mode와 같을 때입니다. 표의 시각은 영상의 기록으로, 44초에 표식 식별, 79초에 옆걸음, 133초에 탐색, 369초에 장애물 구간에 들어갔습니다. 영상의 체크리스트와 GCS의 모드 글자가 이 상태입니다.
 
 <sub>근거: matlab/img/TP_auto_vrx__Mission_chart.png; output/sl_v2_status.csv seg_times; ros2_ws/src/usv_mission/usv_mission/{localization,virtual_sensors,percep_bridge}_node.py; launch/haeyang_bringup.launch.py (autonomy:=false)</sub>
 
@@ -54,7 +54,7 @@ Guidance는 mode에 따라 LOS, 정지유지, 옆걸음, 궤도 선회, 회피 �
 
 ## 7. 실시간 플롯 · 반복 결과  (32 s)
 
-GCS 그래프에 명령을 점선으로 겹쳐 주행 중에 그렸습니다. RMS는 헤딩 정상상태 1.6도, 전진속도 0.14, 옆걸음 횡속도 0.05 미터 매 초, 위치유지 0.6미터로 네 기준을 모두 채웠습니다. 고친 뒤 2번 돌려 2번 전 항목을 통과했고 접촉은 없었습니다. 제한시간 7분 30초는 넘겼습니다.
+GCS 그래프에 명령을 점선으로 겹쳐 주행 중에 그렸습니다. RMS는 헤딩 정상상태 1.7도, 전진속도 0.14, 옆걸음 횡속도 0.05 미터 매 초, 위치유지 0.6미터로 네 기준을 모두 채웠습니다. 고친 뒤 3번 돌려 3번 전 항목을 통과했고 접촉은 없었습니다. 제한시간 7분 30초는 넘겼습니다.
 
 <sub>근거: matlab/TP_mode_label.m; tools/rms_check.py; output/sl_v2_cmd.csv; docs/repeat_table.md; tools/slides/sl_results.py</sub>
 
@@ -72,7 +72,7 @@ GCS 그래프에 명령을 점선으로 겹쳐 주행 중에 그렸습니다. RM
 
 ## 10. 채점표 · 자기평가  (15 s)
 
-자기평가는 93점입니다. 제한시간 7분 30초 초과, ROS 2 블록 직접 연동 미검증, 플롯 구성, 채점 PC 재현 미확인과 반복 2회만큼 뺐습니다. 인지 입력이 가상 센서라는 한계가 있습니다. 감사합니다.
+자기평가는 93점입니다. 제한시간 7분 30초 초과, ROS 2 블록 직접 연동 미검증, 플롯 구성, 채점 PC 재현 미확인과 반복 3회만큼 뺐습니다. 인지 입력이 가상 센서라는 한계가 있습니다. 감사합니다.
 
 <sub>근거: official/텀프로젝트_요구조건.md §4; tools/slides/results.json</sub>
 

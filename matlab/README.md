@@ -70,7 +70,7 @@ cd matlab; run_tp_tcp('a1')            % GCS 창(위성지도·항적·선수방
 
 ## 상태 (2026-12-16)
 
-Mac 의 Simulink(`TP_auto_tcp.slx`: Stateflow 12 상태 차트 · 유도 · 제어 · 추력배분)가 컨테이너 속 가제보 배를 몰아 **7 구간을 2/2 전 항목 통과**했다 (임무 시간 513.8 ± 0.6 s, 접촉 0, 경계 이탈 0, 위치유지는 참값 속력 기준 연속 5.8 s 이상, 탐색 부표 최근접 4.50~4.56 m; 가제보 화면 녹화 1 회 + 헤드리스 1 회, `docs/repeat_table.md`). 판정은 시뮬레이터 기록(`/usv/status` 형식 기록 · `/vrx/contacts`)으로 했다. MATLAB GCS 그래프에 명령값을 점선으로 겹쳐 주행 중에 그리고(4-D4~D7), 명령 대비 실제 RMS 는 헤딩 정상상태 1.59° (기준 ≤ 5°, 전 구간 15.6°) · 전진속도 0.143 m/s (≤ 0.2) · 옆걸음 횡속도 0.048 m/s (≤ 0.15) · 위치유지 WP1 0.60 m / WP2 0.60 m (≤ 1.0) 이다(`tools/rms_check.py`, 녹화 회차). 영상 `media/demo_simulink.mp4`(끊김 없는 원본 — 왼쪽 가제보 · 오른쪽 MATLAB GCS · 구간 체크리스트), 20 배속 `media/demo_simulink_20x.mp4`, GCS 화면 `matlab/img/TP_gcs_run.png`.
+Mac 의 Simulink(`TP_auto_tcp.slx`: Stateflow 12 상태 차트 · 유도 · 제어 · 추력배분)가 컨테이너 속 가제보 배를 몰아 **7 구간을 3/3 전 항목 통과**했다 (임무 시간 514.0 ± 0.5 s, 접촉 0, 경계 이탈 0, 위치유지는 참값 속력 기준 연속 5.8 s 이상, 탐색 부표 최근접 4.50~4.56 m; 가제보 화면 녹화 2 회 + 헤드리스 1 회, `docs/repeat_table.md`). 판정은 시뮬레이터 기록(`/usv/status` 형식 기록 · `/vrx/contacts`)으로 했다. MATLAB GCS 그래프에 명령값을 점선으로 겹쳐 주행 중에 그리고(4-D4~D7), 명령 대비 실제 RMS 는 헤딩 정상상태 1.75° (기준 ≤ 5°, 전 구간 15.5°) · 전진속도 0.140 m/s (≤ 0.2) · 옆걸음 횡속도 0.045 m/s (≤ 0.15) · 위치유지 WP1 0.58 m / WP2 0.59 m (≤ 1.0) 이다(`tools/rms_check.py`, 녹화 회차). 영상 `media/demo_simulink.mp4`(끊김 없는 원본 — 왼쪽 가제보 · 오른쪽 MATLAB GCS · 구간 체크리스트), 20 배속 `media/demo_simulink_20x.mp4`, GCS 화면 `matlab/img/TP_gcs_run.png`.
 
 **아직 검증하지 못한 것**: 제출 모델 `TP_auto_vrx.slx` 의 ROS 2 Subscribe/Publish 블록으로 가제보에 직접 붙는 실행. 컴파일(Update Diagram)까지만 통과했다. 같은 호스트(Windows MATLAB + WSL)에서는 교수님 `TP_manual` 과 같은 방식으로 연결된다.
 
@@ -80,7 +80,7 @@ Mac 의 Simulink(`TP_auto_tcp.slx`: Stateflow 12 상태 차트 · 유도 · 제�
 3. 위치유지 시간 6 → 8 s — 유도가 보는 속력(GPS 미분)이 참값보다 늦어, 참값 기준 연속 유지가 4.8 s 인 실행이 있었다.
 4. 탐색 부표를 떠날 때 — 다음 지점으로 가는 직선이 부표를 3.5 m 안으로 스치면 궤도를 더 돈 뒤 떠난다(노랑 부표 접촉 1 회).
 5. 탐색 부표 궤도 진입 — 부표를 정면으로 보고 들어가 궤도 위에서 꺾으면 안쪽으로 쓸려 부표 중심 3.0~3.1 m 까지 붙는다(통과로 집계한 다섯 번 전부, 여섯 번째에 접촉). 궤도에 **접선으로 진입**하게 바꿔 최근접 4.50~4.56 m.
-6. GCS 그래프에 명령값이 없었다 — `TP_mode_label.m` 이 Guidance 명령을 점선으로 덧그리고 `output/sl_<태그>_cmd.csv` 로 남긴다. RMS: 헤딩 정상상태 1.59° (기준 ≤ 5°, 전 구간 15.6°) · 전진속도 0.143 m/s (≤ 0.2) · 옆걸음 횡속도 0.048 m/s (≤ 0.15) · 위치유지 WP1 0.60 m / WP2 0.60 m (≤ 1.0).
+6. GCS 그래프에 명령값이 없었다 — `TP_mode_label.m` 이 Guidance 명령을 점선으로 덧그리고 `output/sl_<태그>_cmd.csv` 로 남긴다. RMS: 헤딩 정상상태 1.75° (기준 ≤ 5°, 전 구간 15.5°) · 전진속도 0.140 m/s (≤ 0.2) · 옆걸음 횡속도 0.045 m/s (≤ 0.15) · 위치유지 WP1 0.58 m / WP2 0.59 m (≤ 1.0).
 
 ### DDS 시도 내역 (Mac ↔ Docker, 실패)
 

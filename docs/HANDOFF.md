@@ -9,7 +9,7 @@
 ## 0. 한 줄 요약
 
 충남대 캡스톤 텀프로젝트(USV 7 구간 자율운항)는 **제출 가능한 상태로 완성·푸시됨** (https://github.com/PrakSuHun/cnu-usv-autonomy-capstone).
-2026-12-15 밤에 §4(TCP 중계 하네스)를 끝냈고, 12-16 새벽에 부표 궤도 접선 진입 · MATLAB GCS 명령값 겹침 · 영상 재녹화 · 발표자료 10 장 재구성을 했다: **Simulink 폐루프 2/2 전 항목 통과(513.8 ± 0.6 s, 접촉 0, 부표 최근접 4.50 m 이상)**, 영상 `media/demo_simulink.mp4`.
+2026-12-15 밤에 §4(TCP 중계 하네스)를 끝냈고, 12-16 새벽에 부표 궤도 접선 진입 · MATLAB GCS 명령값 겹침 · 영상 재녹화 · 발표자료 10 장 재구성을 했다: **Simulink 폐루프 3/3 전 항목 통과(514.0 ± 0.5 s, 접촉 0, 부표 최근접 4.50 m 이상)**, 영상 `media/demo_simulink.mp4`.
 남은 미검증은 제출 모델 `TP_auto_vrx.slx` 의 **ROS 2 블록 직접 연동**(Windows MATLAB + WSL 에서만 확인 가능)뿐이다. "바로 시작해" 로 할 일은 §4-5 를 볼 것.
 
 ## 1. 지금 상태 (무엇이 되어 있나)
@@ -18,11 +18,11 @@
 |---|---|---|
 | ROS 2 자율운항 (7 구간 완주, 5 회 반복 5/5, 506.0 ± 0.6 s, 접촉 0, 표식 3 색 모두 정답) | ✅ | `ros2_ws/src/usv_mission`, `run_all.sh`, `stop.sh` |
 | 연속 완주 영상 (2 칸: 가제보 + 파이썬 GCS, 경과 시간 표시, rec6) | ✅ | `media/demo_haeyang.mp4` (원본 553 s — ROS 2 기준 구현) |
-| 발표자료 10 장 (발표 5 분 이내 · 10 장 이내 — 사용자 지시. 순서는 요구조건 8-2 절: 영상(2 장, 20 배속 내장) → Simulink 구조 2 장 → Stateflow → 파이썬 인지 → 실시간 플롯·RMS → 실패·대책 → 수업자료 대비 구현 범위 → 채점표. 글꼴은 맑은 고딕(발표 PC 가 Windows — 다른 글꼴로 바꾸지 말 것), 본문은 개조식 문어체·글자 수 최소, 넘침 확인은 실제 PowerPoint 로 PDF 를 뽑아서 한다(생성기 미리보기 PNG 는 글꼴 폭이 달라 믿을 수 없음). 발표자 노트 4 분 30 초, 마지막 장 채점표 자기평가 93/100 (사용자 결정): A 40 · B 19(제한시간 초과 −1) · C 12 · D 14 · E 8(재현 미확인 · 반복 2 회). 값은 `tools/slides/sl_results.py` 의 score) | ✅ | `media/presentation.pptx` (`tools/slides/`: `sl_results.py` → `prep_assets.py` → `make_slides.js` → `embed_video.py` → `write_script.py`) |
+| 발표자료 10 장 (발표 5 분 이내 · 10 장 이내 — 사용자 지시. 순서는 요구조건 8-2 절: 영상(2 장, 20 배속 내장) → Simulink 구조 2 장 → Stateflow → 파이썬 인지 → 실시간 플롯·RMS → 실패·대책 → 수업자료 대비 구현 범위 → 채점표. 글꼴은 맑은 고딕(발표 PC 가 Windows — 다른 글꼴로 바꾸지 말 것), 본문은 개조식 문어체·글자 수 최소, 넘침 확인은 실제 PowerPoint 로 PDF 를 뽑아서 한다(생성기 미리보기 PNG 는 글꼴 폭이 달라 믿을 수 없음). 발표자 노트 4 분 30 초, 마지막 장 채점표 자기평가 93/100 (사용자 결정): A 40 · B 19(제한시간 초과 −1) · C 12 · D 14 · E 8(재현 미확인 · 반복 3 회). 값은 `tools/slides/sl_results.py` 의 score) | ✅ | `media/presentation.pptx` (`tools/slides/`: `sl_results.py` → `prep_assets.py` → `make_slides.js` → `embed_video.py` → `write_script.py`) |
 | 발표 스크립트 | ✅ | `docs/presentation_script.md` |
 | README (ROS 2/Simulink 실행법, 파일별 기능), 보고서, 반복 집계표, AI 활용 기록 | ✅ | `README.md`, `docs/report.md`, `docs/repeat_table.md`, `docs/agent_log.md` |
 | Simulink/Stateflow 모델 `.slx` + 생성 `.m` + `setup.m` + 캡처 | ✅ 생성·컴파일 검증 | `matlab/` (`build_tp_auto.m`, `TP_auto_vrx.slx`, `img/`) |
-| **Simulink 가 가제보를 실제로 모는 실행·녹화, MATLAB GCS 화면** | ✅ 2/2 (TCP 중계 하네스, 12-16 재검증) | `matlab/TP_auto_tcp.slx`, `scripts/sl_cycle.sh`, `media/demo_simulink.mp4`, `matlab/img/TP_gcs_run.png`, `docs/repeat_table.md` |
+| **Simulink 가 가제보를 실제로 모는 실행·녹화, MATLAB GCS 화면** | ✅ 3/3 (TCP 중계 하네스, 12-16 재검증) | `matlab/TP_auto_tcp.slx`, `scripts/sl_cycle.sh`, `media/demo_simulink.mp4`, `matlab/img/TP_gcs_run.png`, `docs/repeat_table.md` |
 | 제출 모델 `TP_auto_vrx.slx` 의 ROS 2 블록 직접 연동 | ❌ 미검증 (컴파일만) | Windows MATLAB + WSL 필요 |
 | 교수님(`wkyouncnu`) collaborator 초대 | ⏳ 수락 대기 | 사용자가 확인 |
 
@@ -42,7 +42,7 @@
 ### 2-1. 함정 (이미 겪은 것 — 반복하지 말 것)
 1. `docker exec usv bash -c '…'` 의 명령줄에 `ros2`, `_node`, `topic echo`, `timeout 25 python3` 같은 문자열이 있으면 `stop_sim.sh`/`pkill -f` 가 **자기 셸을 죽인다**(exit 137/143). 정지는 `docker exec usv bash /home/cnu/scripts/stop_sim.sh` 를 **단독**으로, 패턴은 `[t]opic echo` 식으로.
 2. 컨테이너에 유령 노드(gcs_panel 등)와 `/dev/shm/fastrtps_*` 조각이 쌓이면 새 노드가 토픽을 못 찾는다(GPS 구독자 0, 미션이 WAIT 에서 멈춤). `stop_sim.sh` 가 정리하지만 의심되면 `rm -rf /dev/shm/fastrtps_*` 후 `ros2 daemon stop/start`. **2026-12-15 추가**: VRX 보조 노드(`pose_tf_broadcaster`·`robot_state_publisher`·`optical_frame_publisher`)는 이름에 `_node` 가 없어 예전 `stop_sim.sh` 가 못 죽였고 120 개 넘게 쌓여 발견이 깨졌다(sl_f2·f3 시작 실패). 지금은 `stop_sim.sh` 가 이름으로 죽인다. 발견이 이상하면 `docker exec usv ps -eo cmd | sort | uniq -c | sort -rn | head` 부터 본다. 실행 중에 `/dev/shm/fastrtps_*` 를 지우지 말 것.
-3. 가제보 GUI(소프트웨어 렌더링)는 가끔 멈춘다(시뮬은 계속). 녹화 중 45 s 간격으로 화면 변화를 확인하는 감시를 붙일 것(이전 세션의 방법: `ffmpeg x11grab` 1 프레임 md5 비교).
+3. 가제보 GUI(소프트웨어 렌더링)는 가끔 멈춘다(시뮬은 계속). 녹화 중 45 s 간격으로 화면 변화를 확인하는 감시를 붙일 것(이전 세션의 방법: `ffmpeg x11grab` 1 프레임 md5 비교). **2026-12-16 추가 확인**: 멈춤은 화면 캡처 탓이 아니다 — 녹화 7 개 모두에서 나왔고(v2 173 s, v3 135 s), VNC 화면(:1) 대신 전용 가상 화면(Xvfb :7)에 띄워도 같다. 멈춘 동안 llvmpipe 그리기 스레드 하나만 100 % 로 돌고 서버는 상태를 초당 약 50 개씩 정상으로 낸다. 마우스 이동·창 크기 변경으로는 안 풀린다. 시뮬레이터 안 카메라 센서로 찍는 방법(CameraVideoRecorder 플러그인, 영상 토픽 + 바깥 ffmpeg)은 **쓰지 말 것** — 같은 멈춤이 시뮬레이션 자체를 세워 Simulink 주행이 깨진다(sl_v4·v5). 배 메시·재질·그림자·파도, `LP_NUM_THREADS` 를 바꿔 봐도 없어지지 않았다(원인 미해결). 대신 `tools/make_demo_video.py` 가 멈춘 구간을 찾아 영상에 표시한다(`output/sl_<태그>_gz_stalls.txt`).
 4. macOS 에 `timeout` 없음(컨테이너 안에는 있음). `nc` 는 컨테이너에 없음(python 소켓 사용).
 5. Mac 파이썬은 3.9 (`match` 문 불가), matplotlib 없음 → 그림은 컨테이너에서 `python3 ~/tools/plot_haeyang.py …`.
 6. `ros2 topic echo --csv` 가 세그폴트·128 자 잘림을 낼 수 있음 → `--full-length`, 타입 명시.
@@ -74,7 +74,7 @@ python3 tools/sl_table.py output/sl_f?_status.csv                            # �
 사용자가 화면으로 직접 보려면: 컨테이너에서 `bash ~/scripts/run_simulink_mode.sh a3 1200 gui` → noVNC(http://localhost:6080/vnc.html) 로 가제보, 열려 있는 MATLAB 창에서 `cd matlab; run_tp_tcp('a3')` → GCS 창이 Mac 화면에 뜬다. (`-batch` 로 돌리면 GCS 창은 화면에 안 보이고 캡처만 남는다.)
 
 ### 4-3. 결과
-12-16 최종: 2/2 전 항목 통과, 임무 시간 513.8 ± 0.6 s, 접촉 0, 부표 최근접 4.50~4.56 m. RMS: 헤딩 정상상태 1.59° (기준 ≤ 5°, 전 구간 15.6°) · 전진속도 0.143 m/s (≤ 0.2) · 옆걸음 횡속도 0.048 m/s (≤ 0.15) · 위치유지 WP1 0.60 m / WP2 0.60 m (≤ 1.0). 표는 `docs/repeat_table.md` 끝. 영상은 v2(1 회차). (12-15 의 5/5 는 부표 여유 3.0 m 대라 참고용으로만 남김. 고친 뒤 반복은 사용자 지시로 2 회에서 멈춤 — 시간이 나면 `bash scripts/sl_cycle.sh r2` 로 더 채울 것.)
+12-16 최종: 3/3 전 항목 통과, 임무 시간 514.0 ± 0.5 s, 접촉 0, 부표 최근접 4.50~4.56 m. RMS: 헤딩 정상상태 1.75° (기준 ≤ 5°, 전 구간 15.5°) · 전진속도 0.140 m/s (≤ 0.2) · 옆걸음 횡속도 0.045 m/s (≤ 0.15) · 위치유지 WP1 0.58 m / WP2 0.59 m (≤ 1.0). 표는 `docs/repeat_table.md` 끝. 영상은 v3(3 회차). (12-15 의 5/5 는 부표 여유 3.0 m 대라 참고용으로만 남김. 고친 뒤 반복은 3 회에서 멈춤 — 시간이 나면 `bash scripts/sl_cycle.sh r2` 로 더 채울 것.)
 
 ### 4-4. 돌려 보고 고친 것 (다시 틀리지 말 것 — `docs/agent_log.md` 2-10~2-14)
 1. Control 전진 PI 게인: 파이썬 숫자는 추진기 한 쪽 기준 → Simulink 합력에는 2 배.
@@ -89,7 +89,7 @@ python3 tools/sl_table.py output/sl_f?_status.csv                            # �
 ### 4-5. 남은 일 (우선순위 순)
 1. (완료 12-16) MATLAB GCS 명령값 겹침 + RMS (`TP_mode_label.m`, `tools/rms_check.py`).
 2. Windows MATLAB + WSL 이 생기면 `AUTONOMY=0 bash run_all.sh` + `TP_auto_vrx.slx` Run 으로 ROS 2 블록 직접 연동 확인.
-3. 발표자료를 다시 만들 때: `python3 tools/slides/sl_results.py 20 33 v2 r1` → `python3 tools/slides/prep_assets.py matlab/img/TP_gcs_run.png <영상 한 장면.jpg>` → `node tools/slides/make_slides.js` → `python3 tools/slides/embed_video.py output/ppt-redesign/draft.pptx media/presentation.pptx` → `python3 tools/slides/write_script.py`.
+3. 발표자료를 다시 만들 때: `python3 tools/slides/sl_results.py 20 33 v3 v2 r1` → `python3 tools/slides/prep_assets.py matlab/img/TP_gcs_run.png <영상 한 장면.jpg>` → `node tools/slides/make_slides.js` → `python3 tools/slides/embed_video.py output/ppt-redesign/draft.pptx media/presentation.pptx` → `python3 tools/slides/write_script.py`.
 4. (선택) ROS 2 기준 구현(`mission_haeyang_node.py`)의 탐색 진입도 접선으로 — 지금은 부표 여유 3.13~3.18 m.
 
 ## 5. 좌표·판정 요약 (코드와 같은 숫자)
