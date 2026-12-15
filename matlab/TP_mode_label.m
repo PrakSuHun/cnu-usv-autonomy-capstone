@@ -14,5 +14,19 @@ if isempty(h) || ~isvalid(h)
 end
 k = round(mode);
 if k >= 1 && k <= numel(names), nm = names{k}; else, nm = '대기'; end
-set(h, 'String', sprintf('  모드: %s     t = %.0f s', nm, t));
+str = sprintf('  모드: %s     t = %.0f s', nm, t);
+if ~strcmp(get(h, 'String'), str), set(h, 'String', str); end
+
+%  캡처 — appdata 'TP_shot' 에 폴더·간격(모델 시간)을 주면 창을 한 장씩 남긴다 (run_tp_tcp 의 녹화)
+%   파일 이름 gcs_<벽시계 ms>_<모델 시각>.jpg — 가제보 녹화와 벽시계로 맞춘다
+c = getappdata(0, 'TP_shot');
+if isstruct(c)
+    if ~isfield(c, 'last') || t < c.last, c.last = -inf; end
+    if t - c.last >= c.every
+        if ~isfolder(c.dir), mkdir(c.dir); end
+        c.last = t; setappdata(0, 'TP_shot', c);
+        fr = getframe(f);
+        imwrite(fr.cdata, fullfile(c.dir, sprintf('gcs_%013.0f_%07.1f.jpg', posixtime(datetime('now', 'TimeZone', 'UTC'))*1000, t)), 'Quality', 90);
+    end
+end
 end

@@ -1,0 +1,56 @@
+#!/bin/bash
+# 컨테이너 안에서 실행: 판단·제어 노드 없이 시뮬레이터·측위·인지·TCP 중계만 띄우고, Simulink(TP_auto_tcp) 주행을 기록한다.
+#   bash /home/cnu/scripts/run_simulink_mode.sh <태그> [최대 초=1200] [gui]
+# 뜬 뒤 Mac 의 MATLAB 에서  cd matlab; run_tp_tcp   를 돌리면 배가 움직인다.
+# 결과: ~/output/sl_<태그>.log, sl_<태그>_status.csv, sl_<태그>_contacts.txt, (gui 일 때) sl_<태그>_gz.mp4
+TAG="${1:-$(date +%H%M%S)}"; LIMIT="${2:-1200}"; GUI="${3:-}"
+source /opt/ros/humble/setup.bash
+source ~/vrx_ws/install/setup.bash
+source ~/ros2_ws/install/setup.bash
+export USV_REPO="${USV_REPO:-$HOME/repo}" DISPLAY=:1
+O=~/output/sl_${TAG}
+rm -f ${O}.ready
+HL=true; [ "$GUI" = gui ] && HL=false
+DOCK="${DOCK:-green:circle}"
+export SL_LOG=${O}_status.csv
+# 컨테이너 안 ROS 2 토픽 발견이 가끔 실패한다 (가상 센서 → 인지 요약이 안 이어짐, 2026-12-15 sl_f2: 인지 값이 한 번도 안 옴).
+# 인지 값이 실제로 흐르는 것(percep_ok)을 확인한 뒤에만 준비 완료를 알리고, 60 s 안에 안 되면 다시 띄운다 (최대 4 번).
+for TRY in 1 2 3 4; do
+  bash ~/scripts/stop_sim.sh >/dev/null 2>&1
+  # 공유메모리 조각은 ROS 데몬까지 멈춘 뒤에 지운다 (살아 있는 참여자의 조각을 지우면 토픽 발견이 통째로 깨진다)
+  ros2 daemon stop >/dev/null 2>&1; sleep 1
+  rm -rf /dev/shm/fastrtps_* /dev/shm/sem.fastrtps_* 2>/dev/null
+  ros2 daemon start >/dev/null 2>&1
+  rm -f ${O}_status.csv
+  ros2 launch usv_mission haeyang_bringup.launch.py headless:=$HL autonomy:=false dock_color:="${DOCK%%:*}" dock_shape:="${DOCK##*:}" > ${O}.log 2>&1 &
+  OKN=0
+  for i in $(seq 1 60); do
+    sleep 1
+    [ -s ${O}_status.csv ] && tail -n 1 ${O}_status.csv | grep -q '"percep_ok": true' && OKN=1 && break
+  done
+  [ "$OKN" = 1 ] && break
+  echo "[simulink] 시도 $TRY: 인지 값이 오지 않음 — 다시 띄운다"
+done
+[ "$OKN" = 1 ] || { echo "[simulink] 인지 값이 끝내 오지 않음 — 중단"; bash ~/scripts/stop_sim.sh >/dev/null 2>&1; touch ${O}.failed; exit 1; }
+(ros2 topic echo /vrx/contacts ros_gz_interfaces/msg/Contacts > ${O}_contacts.txt 2>/dev/null || true) &
+if [ "$GUI" = gui ]; then
+  for i in $(seq 1 30); do WID=$(xdotool search --onlyvisible --name "Gazebo" | head -1); [ -n "$WID" ] && break; sleep 1; done
+  [ -n "$WID" ] && xdotool windowmove "$WID" 0 0 windowsize "$WID" 1000 850
+  sleep 2; bash "$USV_REPO/official/60-텀프로젝트/TP_haeyang/view.sh" ${VIEW:--- -30 -10 56 -30 -10 0} >/dev/null 2>&1
+  ffmpeg -hide_banner -loglevel error -y -video_size 1000x850 -framerate 15 -f x11grab -i :1 \
+    -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p ${O}_gz.mp4 > /tmp/ffmpeg_sl.log 2>&1 &
+  FF=$!; date +%s.%N > ${O}_gz_start.txt
+fi
+sleep 2; touch ${O}.ready
+echo "[simulink] 준비 완료 — MATLAB 에서 run_tp_tcp"
+T0=$(date +%s)
+until tail -n 1 ${O}_status.csv | grep -q '"state": "DONE"'; do
+  sleep 2
+  if [ $(( $(date +%s) - T0 )) -gt "$LIMIT" ]; then echo "[simulink] 시간 초과 (${LIMIT}s)"; break; fi
+done
+sleep 6
+[ -n "${FF:-}" ] && { kill -INT $FF; wait $FF 2>/dev/null; }
+pkill -f "topic echo"
+bash ~/scripts/stop_sim.sh >/dev/null 2>&1
+rm -f ${O}.ready
+echo "[simulink] 끝. 기록 ${O}_status.csv"

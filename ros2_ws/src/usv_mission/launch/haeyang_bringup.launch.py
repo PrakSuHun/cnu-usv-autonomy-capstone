@@ -103,7 +103,8 @@ def generate_launch_description():
     simulink = TimerAction(period=LaunchConfiguration('node_delay'),
                            actions=[node('percep_bridge_node', {
                                'dock_target_shape': LaunchConfiguration('dock_shape'),
-                               'dock_target_color': LaunchConfiguration('dock_color')})],
+                               'dock_target_color': LaunchConfiguration('dock_color')}),
+                                    node('tcp_bridge_node')],      # Mac MATLAB 용 TCP 중계 (접속이 없으면 아무 명령도 내지 않는다)
                            condition=UnlessCondition(LaunchConfiguration('autonomy')))
     return LaunchDescription([
         DeclareLaunchArgument('headless', default_value='false'),

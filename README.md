@@ -89,7 +89,12 @@ open_system('TP_auto_vrx')        %    Run — InitFcn 이 토픽·RTF 를 확�
 
 - 모델 구성·파일 설명은 `matlab/README.md`. 뼈대는 교수님 `TP_manual_vrx`(Navigation · Allocation · Thrusters · GCS · Logging)이고 ManualPad 자리에
   **Mission(Stateflow 12 상태) → Guidance → Control** 이 들어간다. 인지는 파이썬 `percep_bridge_node` 가 `/usv/percep/*` 숫자 토픽으로 요약해 준다.
-- **현재 상태(정직하게, 2026-12-15)**: MATLAB R2026b 에서 `build_tp_auto` 로 `TP_auto_vrx.slx` 를 **생성하고 컴파일(Update Diagram)까지 통과**했다 (Stateflow 12 상태 차트, 유도·제어·추력배분 MATLAB Function, ROS 2 Subscribe/Publish). 캡처는 `matlab/img/`. 유도 함수는 `matlab/test_guide_offline.m`(MATLAB·Octave) 로 12 상태 전이·425 s 완주를 확인했다. **가제보와의 실시간 연동은 미검증** — 개발 PC 가 Mac + Docker 라 MATLAB 과 컨테이너 사이 DDS 통신(디스커버리 서버·정적 피어 시도)이 되지 않았다. 교수님 표준 환경(Windows MATLAB + WSL, 같은 호스트)에서는 `TP_manual` 과 같은 방식으로 연결된다. 검증된 기준 구현은 ROS 2 노드(`controller_node.py`, `mission_haeyang_node.py`)이며 아래 블록도와 1:1 로 대응한다.
+- **Mac + Docker 에서는** MATLAB 과 컨테이너 사이 DDS 가 통하지 않아 TCP 중계 하네스로 돌린다 (`matlab/README.md` "Mac + Docker 에서 돌리기"):
+  ```bash
+  bash scripts/sl_cycle.sh a1            # 컨테이너 시뮬레이터(autonomy:=false) → MATLAB run_tp_tcp → 시뮬레이터 기록 분석
+  ```
+  `TP_auto_tcp.slx` 는 `TP_auto_vrx.slx` 를 복사해 ROS 블록이 든 상자 셋(Perception · Navigation · Thrusters)의 속만 TCP 로 바꾼 것이고, Stateflow 차트 · 유도 · 제어 · 추력배분 · GCS 는 같은 블록이다. 컨테이너의 `tcp_bridge_node` 는 값을 나르기만 한다(제어 없음).
+- **현재 상태(정직하게, 2026-12-15)**: Mac 의 Simulink(`TP_auto_tcp.slx`: Stateflow 12 상태 차트 · 유도 · 제어 · 추력배분)가 컨테이너 속 가제보 배를 몰아 **7 구간을 5/5 완주**했다 (임무 시간 515.3 ± 1.0 s, 접촉 0, 경계 이탈 0, 위치유지는 참값 속력 기준 연속 5 s 이상; 가제보 화면 녹화 1 회 + 헤드리스 4 회, `docs/repeat_table.md`). 판정은 시뮬레이터 기록(`/usv/status` 형식 기록 · `/vrx/contacts`)으로 했다. 영상 `media/demo_simulink.mp4`(왼쪽 가제보 · 오른쪽 MATLAB GCS, 20 배속 `demo_simulink_20x.mp4`), GCS 화면 `matlab/img/TP_gcs_run.png`. **아직 미검증**: 제출 모델 `TP_auto_vrx.slx` 의 ROS 2 블록으로 가제보에 직접 붙는 실행(컴파일까지만 통과 — 교수님 표준 환경인 Windows MATLAB + WSL 에서 `TP_manual` 과 같은 방식으로 연결된다). 파이썬 ROS 2 노드(`controller_node.py`, `mission_haeyang_node.py`)는 같은 블록도의 기준 구현으로 남겨 두었다.
 
 ```
  측위  /usv/odom (x, y, ψ, u, v, r)  ─┐
@@ -142,12 +147,19 @@ open_system('TP_auto_vrx')        %    Run — InitFcn 이 토픽·RTF 를 확�
 | `usv_mission/avoid.py` | VFH 축약판 회피기: 방위별 여유 거리 → 비용 최소 진행 방향 (9 주차 결과물) |
 | `usv_mission/mission_haeyang_node.py` | 7 구간 상태기계. GATES → WP1 → DOCK_LOOK/ALIGN/SWAY/DOCKED/EXIT → SEARCH → WP2 → OBS → GOAL → DONE (+ ESCAPE) |
 | `usv_mission/controller_node.py` | 전진 PI+피드포워드 · 선회 P+피드포워드 · 횡 PI(선수추진기) → 3 추진기 추력 |
+| `usv_mission/percep_bridge_node.py` | Simulink 모드 인지 요약: `/usv/scan`·`/usv/placards` → `/usv/percep/{front_min,avoid_rel,avoid_clear,bay}` 숫자 넷 |
+| `usv_mission/tcp_bridge_node.py` | Mac MATLAB 용 TCP 중계(7777): 측위·인지 요약을 한 줄 JSON 으로 보내고 받은 추력 셋을 추진기 토픽으로 낸다. 제어 없음(1 s 끊기면 0). 판정용 기록·접촉 수를 시뮬레이터 값으로 따로 센다 |
 | `usv_mission/geo.py` | WGS84→ECEF→ENU, 각도 wrap, 쿼터니언→yaw |
 | `scripts/validate_haeyang.sh` | 헤드리스 1 회 실행·기록 (상태 CSV·접촉 로그) |
 | `scripts/repeat_haeyang.sh` | N 회 반복 + 집계표 |
 | `scripts/record_haeyang.sh` | GUI 2 칸 녹화 (가제보 1000x850 + GCS 패널 600x820, ffmpeg x11grab) |
+| `scripts/run_simulink_mode.sh` | 컨테이너: 판단·제어 노드 없이 시뮬레이터·측위·인지·TCP 중계만 띄우고 Simulink 주행을 기록 (gui 면 가제보 녹화) |
+| `scripts/sl_cycle.sh` | Mac: Simulink 폐루프 1 회 (컨테이너 띄우기 → MATLAB `run_tp_tcp` → 분석) |
 | `scripts/run.sh`, `scripts/stop_sim.sh` | Docker 호스트용 원커맨드, 컨테이너 안 종료 |
 | `tools/analyze_haeyang.py` | 기록 → 채점 수치(구간 시각·게이트·위치유지·옆걸음 선수각·탐색 방향·경계·접촉), `--table` 반복 표 |
+| `tools/sl_table.py` | Simulink 폐루프 기록 여러 개를 표로 집계 (완주·게이트·유지·도킹·탐색·접촉·접촉 토픽 연결) |
+| `tools/hold_check.py` | 위치유지를 엄격하게 다시 센다 (반경 5 m · 0.1 m/s 이하 **연속** 5 s, 참값 속력 기준) + 접촉 토픽 연결 확인 |
+| `tools/make_simulink_video.py` | 가제보 녹화와 MATLAB GCS 캡처를 벽시계로 맞춰 두 칸 영상으로 |
 | `tools/plot_haeyang.py` | 위성지도 위 상태별 궤적, 속력·선수각·여유 시계열 |
 | `tools/gcs_panel.py` | GCS(파이썬판): 위성지도 항적·선수방향·모드 + ψ/u/v/추력 실시간 플롯 (영상 오른쪽 칸) |
 | `tools/make_basemap.py` | Esri World Imagery 타일 → ENU 바탕지도 `basemap_haeyang.png` |
@@ -200,4 +212,4 @@ open_system('TP_auto_vrx')        %    Run — InitFcn 이 토픽·RTF 를 확�
 
 ## 7. AI 에이전트 활용
 
-`docs/agent_log.md` — 프롬프트 기록, 초안→최종 diff 와 수정 사유(8 건), 에이전트가 자주 틀린 지점. 커밋 이력(`git log`)이 원본 기록이다.
+`docs/agent_log.md` — 프롬프트 기록, 초안→최종 diff 와 수정 사유(15 건), 에이전트가 자주 틀린 지점. 커밋 이력(`git log`)이 원본 기록이다.

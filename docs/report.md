@@ -17,7 +17,7 @@
 | 월드·배 | 교수님 `haeyangnuri.sdf`, `make_wamv_term.sh lite` 로 만든 `wamv_term_lite.urdf` (저장소에 `official/` 로 동봉) |
 | 인지 입력 | **가상 센서** — 소프트웨어 렌더링(llvmpipe)에서 Gazebo GPU LiDAR·카메라가 돌지 않아(ogre2: 출력 없음, ogre: ~1 Hz + 시뮬 정지) 월드 기하와 GPS/IMU 자선 위치로 LiDAR 스캔·표식 검출을 합성 (`virtual_sensors_node`). 실제 센서 노드(`lidar_node`, `camera_node`)는 같은 토픽으로 구현했으나 공식 월드에서는 GPU PC 가 없어 검증하지 못함 |
 | 시뮬레이션 그대로인 것 | GNSS·IMU·3 추진기·선체 유체역학·파랑·접촉 센서(`/vrx/contacts`) |
-| Simulink/Stateflow | `matlab/build_tp_auto.m` 이 Stateflow 12 상태 차트 + 유도·제어·추력배분 블록의 `TP_auto_vrx.slx` 를 생성, MATLAB R2026b 에서 컴파일 통과(캡처 `matlab/img/`). 유도 함수는 오프라인 운동학 모델로 전 구간 완주 확인. **가제보 실시간 연동은 미검증**(Mac–Docker DDS 통신 불가). 기준 구현은 ROS 2 노드 |
+| Simulink/Stateflow | `matlab/build_tp_auto.m` 이 Stateflow 12 상태 차트 + 유도·제어·추력배분 블록의 `TP_auto_vrx.slx` 를 생성(MATLAB R2026b, 컴파일 통과, 캡처 `matlab/img/`). **Mac 의 Simulink 가 컨테이너 속 가제보 배를 실제로 몰아 7 구간을 완주**했다 — DDS 가 통하지 않아 통신 상자 셋만 TCP 로 바꾼 복사본 `TP_auto_tcp.slx` + 중계 노드 `tcp_bridge_node`(제어 없음)를 썼다(5-3 절). 제출 모델의 ROS 2 블록 직접 연동은 미검증 |
 
 ## 3. 설계 요약
 
@@ -63,6 +63,30 @@ Docker 로 돌릴 때는 `./scripts/run.sh up → build → sim|headless|validat
 지정 표식을 파랑 네모·빨강 삼각형으로 바꿔도 각각 베이 1·3 을 식별해 옆걸음 도킹·완주했다(525.8 s · 538.9 s, 접촉 0; `docs/repeat_table.md`).
 시간 편차가 작은 것은 바람·파랑 0 의 결정적 시뮬레이션에 같은 코드·파라미터를 돌렸기 때문이며, 비결정성은 가상 LiDAR 잡음(0.05 m)과 노드 타이밍뿐이다.
 
+### 5-3. Simulink 폐루프 — Stateflow · 유도 · 제어가 가제보 배를 몬 결과
+
+Mac 의 MATLAB R2026b 에서 `TP_auto_tcp.slx`(= `TP_auto_vrx.slx` 복사, 통신 상자 셋만 TCP)를 돌려 컨테이너 속 가제보 배를 몰았다. 컨테이너에는 측위·가상 센서·인지 요약·TCP 중계 노드만 있고 **파이썬 판단·제어 노드는 띄우지 않았다**(`autonomy:=false`). `bash scripts/sl_cycle.sh f1 gui rec`, `f3`~`f6`(헤드리스).
+
+**전 항목 통과 5/5 · 임무 시간 515.3 ± 1.0 s · 접촉 0 · 경계 이탈 0.** 상태 전이는 Stateflow 가 보낸 mode 를 중계 노드가 시각과 함께 기록한 것이고(GATES → WP1 → DOCK_LOOK → DOCK_ALIGN → DOCK_SWAY → DOCKED → DOCK_EXIT → SEARCH → WP2 → OBS → GOAL → DONE), 게이트 통과·부표 선회 각·경계 이탈·접촉은 시뮬레이터 위치와 `/vrx/contacts` 로 따로 셌다.
+
+| 회 | 완주 | 시간(s) | 게이트 | WP1 연속 유지(s) | 도킹(선수각 최대°) | 탐색 | WP2 연속 유지(s) | 장애물 | 경계이탈 | 접촉 (기록 파일 / 중계 노드) | 접촉·인지 토픽 연결 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | O | 514.8 | 6/6 | 8.1 O | O (4.0) | 3/3 | 8.8 O | O | X | 0 / 0 | O |
+| 2 | O | 513.8 | 6/6 | 8.1 O | O (3.9) | 3/3 | 6.3 O | O | X | 0 / 0 | O |
+| 3 | O | 515.8 | 6/6 | 8.7 O | O (3.8) | 3/3 | 8.6 O | O | X | 0 / 0 | O |
+| 4 | O | 516.2 | 6/6 | 8.8 O | O (3.8) | 3/3 | 8.6 O | O | X | 0 / 0 | O |
+| 5 | O | 516.0 | 6/6 | 8.9 O | O (4.0) | 3/3 | 8.6 O | O | X | 0 / 0 | O |
+
+전 항목 통과 5/5 · 완주 5/5 · 시간 평균 515.3 s ± 1.0
+
+회차 1 = f1(가제보 화면 + GCS 녹화), 2~5 = f3~f6(헤드리스).
+
+- 파이썬 기준 구현(506.0 s)보다 약 9 s 긴 것은 위치유지 시간을 6 → 8 s 로 늘린 것(2 곳, +4 s)과 노랑 부표를 떠나기 전 궤도를 더 도는 것(+5 s 안팎) 때문이다.
+- 영상: `media/demo_simulink.mp4` (1 회차, 끊김 없는 547 s — 왼쪽 가제보, 오른쪽 MATLAB GCS: 위성지도 항적·선수방향·모드 글자(= Stateflow 상태)·그래프 넷), 20 배속 `media/demo_simulink_20x.mp4`.
+- 수정 전 실행(t1 접촉 1, g1 참값 유지 4.8 s, s1 접촉 1)은 6 절 표에 원인과 함께 남겼고 이 집계에는 넣지 않았다. t2·g1 은 접촉 토픽 연결 확인이 없던 기록이라 역시 뺐다.
+- f2 는 집계에서 뺐다: 컨테이너 안에서 가상 센서 ↔ 인지 요약 노드의 DDS 발견이 안 돼 인지 값이 한 번도 오지 않았고(`clear` 99 고정, `percep_ok` false), Simulink 가 기본값으로 달리다 도킹장에 닿았다. 원인은 `stop_sim.sh` 가 못 죽인 VRX 보조 노드(`pose_tf_broadcaster` 등)가 120 개 넘게 쌓인 것 — 정리 스크립트를 고치고, 인지 값이 들어오는지 확인한 뒤에만 MATLAB 을 붙이게 했다(`percep_ok`, 미수신 시 `valid=0`). 모델·파라미터는 f1 과 같다.
+- 한계: 통신은 TCP 중계 하네스다. 제출 모델의 ROS 2 블록으로 직접 붙는 실행은 미검증.
+
 ## 6. 실패 분석 — 반복 실행에서 드러난 문제와 수정
 
 | 회 | 증상 | 원인 | 수정 | 근거 |
@@ -77,6 +101,10 @@ Docker 로 돌릴 때는 `./scripts/run.sh up → build → sim|headless|validat
 | hy10·11 | 경계 이탈 오탐 | 진입점(−30,−15)이 경계선 위라 진입 직후 플래그 | 구역 안에 들어온 뒤부터 감시 | 커밋 92204c3 |
 | rec3·4 | 미션이 WAIT 에서 시작하지 않음 | 죽은 노드의 유령 DDS 참여자와 `/dev/shm` Fast-DDS 조각 513 개가 토픽 발견을 막음 (GPS 구독자 0) | 종료 스크립트가 유령 노드·공유메모리 정리 | 커밋 e8d6b49 |
 | rec5 | 가제보 GUI 가 탐색 구간에서 멈춤 (시뮬은 계속) | 소프트웨어 렌더링 GUI 의 간헐 정지 | 녹화 중 화면 변화 감시로 조기 발견, 재녹화(rec6 정상) | output/rec_rec5 |
+| sl_t1 | (Simulink) 완주했으나 WP2 부표 접촉 1 회, 참값 속력 기준 위치유지 3~4 s | Control 전진 PI 게인이 파이썬의 절반(추진기 한 쪽 ↔ 합력), 정지점 0.7 m 앞에 멈춤 | `X = FF + 2(kp·e + ∫)`, 감속 기준 `avoid_clear` 를 파이썬과 같게 | agent_log 2-10·2-11 |
+| sl_g1 | (Simulink) WP2 참값 속력 기준 연속 유지 4.8 s | 유도가 보는 측위 속력이 참값보다 늦음 | 유지 시간 6 → 8 s, `tools/hold_check.py` 로 참값 판정 | agent_log 2-12 |
+| sl_s1 | (Simulink) 노랑 부표 접촉 1 회 + 상태 기록 0 바이트 | 궤도를 떠나는 직선이 부표 1.6 m 옆(회피 여유에만 의존), `ros2 topic echo` 발견 실패 | 직선이 3.5 m 안이면 궤도를 더 돈다, 기록은 중계 노드가 직접(접촉 토픽 연결 수 포함) | agent_log 2-13·2-14 |
+| sl_f2 | (Simulink) 인지 값 미수신 → 도킹장 접촉, 미완주 | `stop_sim.sh` 가 VRX 보조 노드(`pose_tf_broadcaster` 등)를 못 죽여 120 개 넘게 쌓임 → 컨테이너 안 DDS 발견 실패 | 정리 스크립트에 보조 노드 추가, 인지 값 수신(`percep_ok`) 확인 뒤에만 출발, 미수신이면 `valid=0` | agent_log 2-15 |
 
 교훈: (1) 안전장치는 상태별이 아니라 **공통 계층**에, (2) 성공 판정은 자체 로그가 아니라 **시뮬레이터 기록(접촉 토픽)** 으로, (3) 좌표·여유는 **계산으로 검증**(선체 치수 포함).
 
@@ -85,8 +113,9 @@ Docker 로 돌릴 때는 `./scripts/run.sh up → build → sim|headless|validat
 - 인지 입력이 가상 센서: 실제 센서 잡음·오검출·가림은 검증하지 못함 → GPU PC 에서 `virtual_sensors:=false` 로 `lidar_node`·`camera_node` 검증.
 - 바람·조류 0 조건: 외란 하 위치유지·옆걸음 미검증.
 - 탐색 구간(≈180 s)이 전체의 1/3 — 선회 속도 상향과 경유점 수 조정으로 단축 여지.
-- Simulink 모델은 생성·컴파일까지 검증했으나 가제보 실시간 연동(Mac–Docker DDS)은 미검증. Windows MATLAB + WSL 환경에서 `AUTONOMY=0 bash run_all.sh` + `TP_auto_vrx.slx` Run 으로 확인하는 것이 다음 단계.
+- Simulink 폐루프는 TCP 중계 하네스(`TP_auto_tcp.slx`)로 검증했다. 제출 모델 `TP_auto_vrx.slx` 의 ROS 2 블록이 가제보에 직접 붙는 실행(Windows MATLAB + WSL: `AUTONOMY=0 bash run_all.sh` + Run)은 미검증 — 다음 단계.
+- MATLAB GCS 그래프(선수각·속도·위치·추력)는 실제값만 그린다. 명령값을 겹쳐 그리는 플롯(D4~D7)은 파이썬 GCS(`tools/gcs_panel.py`) 쪽에만 있다.
 
 ## 8. AI 에이전트 활용
 
-`docs/agent_log.md` — 프롬프트 기록, 초안 → 최종 수정 사유 8 건, 자주 틀린 지점. 커밋 이력이 원본 기록.
+`docs/agent_log.md` — 프롬프트 기록, 초안 → 최종 수정 사유 15 건, 자주 틀린 지점. 커밋 이력이 원본 기록.

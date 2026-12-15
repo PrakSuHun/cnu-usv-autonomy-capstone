@@ -2,7 +2,7 @@
 
   /usv/scan (LaserScan) ──▶ /usv/percep/front_min   [m]   정면 ±15° 최소 거리
                         ──▶ /usv/percep/avoid_rel   [rad] 목표 방위(/usv/percep/goal_rel 입력)에 대해 VFH 가 고른 진행 방위 (선체 기준)
-                        ──▶ /usv/percep/avoid_clear [m]   그 방향 여유 거리
+                        ──▶ /usv/percep/avoid_clear [m]   그 방향 여유 거리와 전방 ±60° 최소 거리 중 작은 값 (감속 기준)
   /usv/placards (JSON) ──▶ /usv/percep/bay          [1..3] 지정 표식이 보이는 베이 (투표 최다), 0 = 미식별
 
 Simulink 는 /usv/percep/goal_rel (std_msgs/Float64, 선체 기준 목표 방위 rad) 을 발행해 회피 후보 계산의 기준을 준다.
@@ -48,7 +48,9 @@ class PercepBridge(Node):
 
     def on_scan(self, scan):
         th, clear = self.avoider.choose(scan, self.goal_rel)
-        out = {'front_min': self.avoider.front_min(scan), 'avoid_rel': th, 'avoid_clear': min(clear, 99.0)}
+        # avoid_clear 는 미션 노드의 감속 기준과 같게 "고른 방향 여유" 와 "전방 ±60° 최소 거리" 중 작은 값으로 낸다
+        out = {'front_min': self.avoider.front_min(scan), 'avoid_rel': th,
+               'avoid_clear': min(clear, self.avoider.front_min(scan, 60.0), 99.0)}
         for k, v in out.items():
             msg = Float64(); msg.data = float(v); self.pub[k].publish(msg)
 

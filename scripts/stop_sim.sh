@@ -7,9 +7,16 @@ pkill -f "parameter_bridge" 2>/dev/null
 pkill -f "_node" 2>/dev/null
 pkill -f "status_overlay" 2>/dev/null
 pkill -f "topic echo" 2>/dev/null
+# VRX 런치가 띄우는 보조 노드 — 이름에 _node 가 없어 위에서 안 죽는다. 남으면 DDS 참가자가 쌓여
+# (2026-12-15 실측: 120 개 이상) 새 노드끼리 발견이 안 된다 (인지 토픽 미수신, 상태 기록 0 줄)
+pkill -9 -f "pose_tf_broadcaster" 2>/dev/null
+pkill -9 -f "optical_frame_publisher" 2>/dev/null
+pkill -9 -f "robot_state_publisher" 2>/dev/null
+pkill -9 -f "monitor_sim.py" 2>/dev/null
 pkill -INT -f "x11grab" 2>/dev/null
 sleep 2
 pkill -9 -f "gz sim" 2>/dev/null
+pkill -9 -f "tcp_bridge_node" 2>/dev/null
 pkill -9 -f "ruby" 2>/dev/null
 pkill -9 -f "gcs_panel.py" 2>/dev/null
 pkill -9 -f "status_overlay.py" 2>/dev/null

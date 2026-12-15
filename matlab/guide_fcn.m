@@ -158,8 +158,13 @@ switch mode
             if hypot(tgt(1)-x, tgt(2)-y) < 2.0
                 loiter_i = loiter_i + 1;
                 if loiter_i > s_n + 2
-                    search_i = search_i + 1; loiter_i = 0;
-                    if search_i > 3, done = 8; end
+                    % 한 바퀴를 다 돌았다. 다음 지점으로 가는 직선이 이 부표를 3.5 m 안으로 스치면 궤도를 더 돈 뒤 떠난다
+                    % (노랑 → WP2 경유점 직선은 부표 1.6 m 옆을 지난다 — 회피 여유에만 기대면 접촉이 난다, 2026-12-15 sl_s1)
+                    if search_i < 3, nxt = search_e(search_i+1, 1:2); else, nxt = wp2via_e; end
+                    if loiter_i > 2*s_n + 2 || seg_dist(b, [x y], nxt) >= 3.5
+                        search_i = search_i + 1; loiter_i = 0;
+                        if search_i > 3, done = 8; end
+                    end
                 end
             else
                 av = loiter_i == 1;
@@ -205,6 +210,14 @@ end
 % ---------------------------------------------------------------------
 function [u_d, v_d, psi_d] = out_ned(ud, vd, yaw_d)
 u_d = ud; v_d = -vd; p = pi/2 - yaw_d; psi_d = atan2(sin(p), cos(p));
+end
+
+function d = seg_dist(c, p, q)
+% 점 c 에서 선분 p→q 까지의 거리
+v = q - p; L2 = v(1)^2 + v(2)^2;
+if L2 < 1e-9, d = hypot(c(1)-p(1), c(2)-p(2)); return; end
+k = min(max(((c(1)-p(1))*v(1) + (c(2)-p(2))*v(2))/L2, 0), 1);
+d = hypot(c(1) - (p(1) + k*v(1)), c(2) - (p(2) + k*v(2)));
 end
 
 function a = wrap(a)

@@ -31,6 +31,7 @@ setup(
             'virtual_sensors_node = usv_mission.virtual_sensors_node:main',
             'mission_haeyang_node = usv_mission.mission_haeyang_node:main',
             'percep_bridge_node = usv_mission.percep_bridge_node:main',
+            'tcp_bridge_node = usv_mission.tcp_bridge_node:main',
         ],
     },
 )
