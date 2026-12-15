@@ -1,4 +1,4 @@
-"""Embed the sped-up continuous Simulink recording into slide 3, preserving editable slide objects.
+"""Embed the sped-up continuous Simulink recording into the video slide, preserving editable slide objects.
 
 Usage: python3 tools/slides/embed_video.py draft.pptx final.pptx
 Requires lxml. Speed and length come from tools/slides/results.json (sl.video_speed, sl.video_s);
@@ -30,13 +30,19 @@ def tag(prefix, name):
 def build(source, dest):
     with zipfile.ZipFile(source) as z:
         files = {n: z.read(n) for n in z.namelist()}
-    slide_path = 'ppt/slides/slide3.xml'
-    slide = E.fromstring(files[slide_path])
-    # The poster is the only picture on this slide whose left position is nonzero.
-    candidates = [x for x in slide.findall('.//p:pic', NS)
-                  if x.find('p:spPr/a:xfrm/a:off', NS).get('x') != '0']
-    assert len(candidates) == 1, 'Expected exactly one video poster on slide 3'
-    pic = candidates[0]
+    # The poster is found by its geometry (left 56 px, width 914 px in make_slides.js), not by slide
+    # number, so reordering slides cannot attach the video to another picture.
+    found = []
+    for name in sorted(files):
+        if not (name.startswith('ppt/slides/slide') and name.endswith('.xml')):
+            continue
+        root_ = E.fromstring(files[name])
+        for x in root_.findall('.//p:pic', NS):
+            off, ext_ = x.find('p:spPr/a:xfrm/a:off', NS), x.find('p:spPr/a:xfrm/a:ext', NS)
+            if abs(int(off.get('x')) - 56 * 9525) < 3000 and abs(int(ext_.get('cx')) - 914 * 9525) < 3000:
+                found.append((name, root_, x))
+    assert len(found) == 1, f'Expected exactly one video poster in the deck, found {len(found)}'
+    slide_path, slide, pic = found[0]
     nv = pic.find('p:nvPicPr', NS)
     cnv = nv.find('p:cNvPr', NS)
     cnv.set('name', f'Continuous mission recording - {SPEED}x - click to play')
@@ -72,7 +78,7 @@ def build(source, dest):
     else:
         slide.insert(slide.index(ext), timing)
     files[slide_path] = E.tostring(slide, xml_declaration=True, encoding='UTF-8', standalone=True)
-    relpath = 'ppt/slides/_rels/slide3.xml.rels'
+    relpath = slide_path.replace('ppt/slides/', 'ppt/slides/_rels/') + '.rels'
     rels = E.fromstring(files[relpath])
     for rid, kind in [('rIdMissionVideo', NS['r'] + '/video'),
                       ('rIdMissionMedia', 'http://schemas.microsoft.com/office/2007/relationships/media')]:

@@ -3,7 +3,7 @@
 
   output/ppt-redesign/sl_top.png      — Simulink 최상위 캡처(matlab/img/TP_auto_vrx.png)에서 블록이 있는 부분만
   output/ppt-redesign/gcs_plots.png   — MATLAB GCS 주행 중 캡처에서 오른쪽 그래프 네 개만
-  output/ppt-redesign/video-poster.jpg — 3 장 영상의 정지 화면
+  output/ppt-redesign/video-poster.jpg — 영상 장(2 장)의 정지 화면
 """
 import sys
 from pathlib import Path
