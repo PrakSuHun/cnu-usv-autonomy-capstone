@@ -18,7 +18,7 @@
 |---|---|---|
 | ROS 2 자율운항 (7 구간 완주, 5 회 반복 5/5, 506.0 ± 0.6 s, 접촉 0, 표식 3 색 모두 정답) | ✅ | `ros2_ws/src/usv_mission`, `run_all.sh`, `stop.sh` |
 | 연속 완주 영상 (2 칸: 가제보 + 파이썬 GCS, 경과 시간 표시, rec6) | ✅ | `media/demo_haeyang.mp4` (원본 553 s — ROS 2 기준 구현) |
-| 발표자료 10 장 (발표 5 분 이내 · 10 장 이내 — 사용자 지시. 순서는 요구조건 8-2 절: 영상(2 장, 20 배속 내장) → Simulink 구조 2 장 → Stateflow → 파이썬 인지 → 실시간 플롯·RMS → 실패·대책 → 수업자료 대비 구현 범위 → 채점표. 글꼴은 맑은 고딕(발표 PC 가 Windows — 다른 글꼴로 바꾸지 말 것), 본문은 개조식 문어체·글자 수 최소, 넘침 확인은 실제 PowerPoint 로 PDF 를 뽑아서 한다(생성기 미리보기 PNG 는 글꼴 폭이 달라 믿을 수 없음). 발표자 노트 4 분 30 초, 마지막 장 채점표 자기평가 89/100 (사용자 결정): A 37(A4~A6 가상 센서 −1 씩) · B 18(제한시간 초과 −1, 반복 2 회 −1) · C 12 · D 14 · E 8. 값은 `tools/slides/sl_results.py` 의 score) | ✅ | `media/presentation.pptx` (`tools/slides/`: `sl_results.py` → `prep_assets.py` → `make_slides.js` → `embed_video.py` → `write_script.py`) |
+| 발표자료 10 장 (발표 5 분 이내 · 10 장 이내 — 사용자 지시. 순서는 요구조건 8-2 절: 영상(2 장, 20 배속 내장) → Simulink 구조 2 장 → Stateflow → 파이썬 인지 → 실시간 플롯·RMS → 실패·대책 → 수업자료 대비 구현 범위 → 채점표. 글꼴은 맑은 고딕(발표 PC 가 Windows — 다른 글꼴로 바꾸지 말 것), 본문은 개조식 문어체·글자 수 최소, 넘침 확인은 실제 PowerPoint 로 PDF 를 뽑아서 한다(생성기 미리보기 PNG 는 글꼴 폭이 달라 믿을 수 없음). 발표자 노트 4 분 30 초, 마지막 장 채점표 자기평가 93/100 (사용자 결정): A 40 · B 19(제한시간 초과 −1) · C 12 · D 14 · E 8(재현 미확인 · 반복 2 회). 값은 `tools/slides/sl_results.py` 의 score) | ✅ | `media/presentation.pptx` (`tools/slides/`: `sl_results.py` → `prep_assets.py` → `make_slides.js` → `embed_video.py` → `write_script.py`) |
 | 발표 스크립트 | ✅ | `docs/presentation_script.md` |
 | README (ROS 2/Simulink 실행법, 파일별 기능), 보고서, 반복 집계표, AI 활용 기록 | ✅ | `README.md`, `docs/report.md`, `docs/repeat_table.md`, `docs/agent_log.md` |
 | Simulink/Stateflow 모델 `.slx` + 생성 `.m` + `setup.m` + 캡처 | ✅ 생성·컴파일 검증 | `matlab/` (`build_tp_auto.m`, `TP_auto_vrx.slx`, `img/`) |
