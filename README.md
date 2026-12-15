@@ -89,7 +89,7 @@ open_system('TP_auto_vrx')        %    Run — InitFcn 이 토픽·RTF 를 확�
 
 - 모델 구성·파일 설명은 `matlab/README.md`. 뼈대는 교수님 `TP_manual_vrx`(Navigation · Allocation · Thrusters · GCS · Logging)이고 ManualPad 자리에
   **Mission(Stateflow 12 상태) → Guidance → Control** 이 들어간다. 인지는 파이썬 `percep_bridge_node` 가 `/usv/percep/*` 숫자 토픽으로 요약해 준다.
-- **현재 상태(정직하게)**: 개발 PC(Mac)에 MATLAB 이 없어 `matlab/` 은 **빌드·실행을 검증하지 못한 초안**이다. 검증된 기준 구현은 ROS 2 노드(`controller_node.py`, `mission_haeyang_node.py`)이며 아래 블록도와 1:1 로 대응한다.
+- **현재 상태(정직하게)**: 개발 PC(Mac)에 MATLAB 이 없어 `matlab/` 의 Simulink 모델은 **빌드·실행을 검증하지 못했다**. 유도 함수(`guide_fcn.m`)만 GNU Octave 로 오프라인 검증(`matlab/test_guide_offline.m`: 12 상태 전이 통과, 425 s 완주)했다. 검증된 기준 구현은 ROS 2 노드(`controller_node.py`, `mission_haeyang_node.py`)이며 아래 블록도와 1:1 로 대응한다.
 
 ```
  측위  /usv/odom (x, y, ψ, u, v, r)  ─┐

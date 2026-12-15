@@ -7,6 +7,7 @@
 | `guide_fcn.m` | Guidance 블록의 MATLAB 함수 본문 — 파이썬 `mission_haeyang_node.py` 의 상태별 거동을 NED 로 옮긴 것 |
 | `TP_auto_init.m` | 모델 InitFcn — `setup` → 교수님 `TP_manual_init`(Domain ID·토픽 확인·RTF 페이싱·GCS 창) |
 | `TP_mode_label.m` | GCS 창 위에 현재 모드(Stateflow 상태)와 경과 시간을 띄운다 (4-D3) |
+| `test_guide_offline.m` | Simulink 없이 유도 함수를 운동학 모델로 끝까지 돌리는 오프라인 검증 (MATLAB·Octave 공용) → `img/offline_track.png` |
 | `TP_auto_vrx.slx` | 생성된 모델 (`build_tp_auto` 가 만든다; 저장소에는 생성 결과도 넣는다) |
 
 ## 실행
@@ -40,5 +41,6 @@ open_system('TP_auto_vrx'); % Run — InitFcn 이 Domain ID(7)·토픽을 확인
 
 ## 상태 (2026-12-13)
 
-개발 PC(Mac)에 MATLAB 이 없어 **아직 빌드·실행 검증을 못 했다.** 교수님 빌더(`build_tp_manual.m`)의 헬퍼와 블록 구성을 그대로 따랐으므로
-MATLAB 에서 `build_tp_auto` 를 돌려 나오는 오류를 보고 고치는 단계가 남아 있다. 기준 구현(검증 완료)은 ROS 2 파이썬 노드다.
+개발 PC(Mac)에 MATLAB 이 없어 **Simulink 모델 빌드·실행은 검증하지 못했다.** 대신 유도 함수 `guide_fcn.m` 은 GNU Octave 11.3 에서
+`test_guide_offline.m` 으로 **12 상태 전이를 모두 통과하고 425 s 에 종료 게이트에 도달**하는 것을 확인했다(운동학 모델, 장애물 없음). 교수님 빌더(`build_tp_manual.m`)의 헬퍼와 블록 구성을
+그대로 따랐으므로 MATLAB 에서 `build_tp_auto` 를 돌려 나오는 오류를 보고 고치는 단계가 남아 있다. 기준 구현(검증 완료)은 ROS 2 파이썬 노드다.
