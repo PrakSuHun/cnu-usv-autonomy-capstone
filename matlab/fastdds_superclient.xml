@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- MATLAB(Mac) 이 Docker 컨테이너의 ROS 2 와 통신하기 위한 Fast-DDS 프로필.
+     컨테이너에서  fastdds discovery -i 0 -l <컨테이너IP> -p 11811  을 띄우고, 컨테이너 쪽 런치에는 ROS_DISCOVERY_SERVER=<컨테이너IP>:11811 을 준다.
+     MATLAB 쪽:  setenv('FASTRTPS_DEFAULT_PROFILES_FILE', fullfile(pwd,'fastdds_superclient.xml'))  (setup.m 이 한다) -->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <participant profile_name="super_client_profile" is_default_profile="true">
+    <rtps>
+      <builtin>
+        <discovery_config>
+          <discoveryProtocol>SUPER_CLIENT</discoveryProtocol>
+          <discoveryServersList>
+            <RemoteServer prefix="44.53.00.5f.45.50.52.4f.53.49.4d.41">
+              <metatrafficUnicastLocatorList>
+                <locator><udpv4><address>192.168.97.2</address><port>11811</port></udpv4></locator>
+              </metatrafficUnicastLocatorList>
+            </RemoteServer>
+          </discoveryServersList>
+        </discovery_config>
+      </builtin>
+    </rtps>
+  </participant>
+</profiles>

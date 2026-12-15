@@ -17,7 +17,7 @@
 | 월드·배 | 교수님 `haeyangnuri.sdf`, `make_wamv_term.sh lite` 로 만든 `wamv_term_lite.urdf` (저장소에 `official/` 로 동봉) |
 | 인지 입력 | **가상 센서** — 소프트웨어 렌더링(llvmpipe)에서 Gazebo GPU LiDAR·카메라가 돌지 않아(ogre2: 출력 없음, ogre: ~1 Hz + 시뮬 정지) 월드 기하와 GPS/IMU 자선 위치로 LiDAR 스캔·표식 검출을 합성 (`virtual_sensors_node`). 실제 센서 노드(`lidar_node`, `camera_node`)는 같은 토픽으로 구현했으나 공식 월드에서는 GPU PC 가 없어 검증하지 못함 |
 | 시뮬레이션 그대로인 것 | GNSS·IMU·3 추진기·선체 유체역학·파랑·접촉 센서(`/vrx/contacts`) |
-| Simulink/Stateflow | 개발 PC 에 MATLAB 이 없어 판단·제어의 기준 구현은 ROS 2 파이썬 노드. 교수님 `TP_manual` 모델 위에 얹는 작업은 MATLAB 설치 뒤 진행 (README 2 절) |
+| Simulink/Stateflow | `matlab/build_tp_auto.m` 이 Stateflow 12 상태 차트 + 유도·제어·추력배분 블록의 `TP_auto_vrx.slx` 를 생성, MATLAB R2026b 에서 컴파일 통과(캡처 `matlab/img/`). 유도 함수는 오프라인 운동학 모델로 전 구간 완주 확인. **가제보 실시간 연동은 미검증**(Mac–Docker DDS 통신 불가). 기준 구현은 ROS 2 노드 |
 
 ## 3. 설계 요약
 
@@ -85,7 +85,7 @@ Docker 로 돌릴 때는 `./scripts/run.sh up → build → sim|headless|validat
 - 인지 입력이 가상 센서: 실제 센서 잡음·오검출·가림은 검증하지 못함 → GPU PC 에서 `virtual_sensors:=false` 로 `lidar_node`·`camera_node` 검증.
 - 바람·조류 0 조건: 외란 하 위치유지·옆걸음 미검증.
 - 탐색 구간(≈180 s)이 전체의 1/3 — 선회 속도 상향과 경유점 수 조정으로 단축 여지.
-- Simulink/Stateflow·MATLAB GCS 미완(개발 PC 에 MATLAB 없음). 교수님 `TP_manual` 빌더(ROS 2 Subscribe/Publish·Allocation·GCS) 위에 Stateflow 미션 차트와 유도·제어 블록을 얹고, `run_all.sh` 의 `AUTONOMY=0` 모드(측위·인지만)와 짝지을 계획.
+- Simulink 모델은 생성·컴파일까지 검증했으나 가제보 실시간 연동(Mac–Docker DDS)은 미검증. Windows MATLAB + WSL 환경에서 `AUTONOMY=0 bash run_all.sh` + `TP_auto_vrx.slx` Run 으로 확인하는 것이 다음 단계.
 
 ## 8. AI 에이전트 활용
 
