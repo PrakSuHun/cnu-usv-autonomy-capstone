@@ -1,0 +1,101 @@
+"""Embed the continuous 8x recording into slide 3, preserving editable slide objects.
+
+Usage: python3 tools/slides/embed_video.py draft.pptx final.pptx
+Requires lxml. The original recording remains media/demo_haeyang.mp4.
+"""
+import sys
+import zipfile
+from pathlib import Path
+from lxml import etree as E
+
+ROOT = Path(__file__).resolve().parents[2]
+NS = {
+    'p': 'http://schemas.openxmlformats.org/presentationml/2006/main',
+    'a': 'http://schemas.openxmlformats.org/drawingml/2006/main',
+    'r': 'http://schemas.openxmlformats.org/officeDocument/2006/relationships',
+    'p14': 'http://schemas.microsoft.com/office/powerpoint/2010/main',
+}
+REL = 'http://schemas.openxmlformats.org/package/2006/relationships'
+CT = 'http://schemas.openxmlformats.org/package/2006/content-types'
+
+
+def tag(prefix, name):
+    return '{' + NS[prefix] + '}' + name
+
+
+def build(source, dest):
+    with zipfile.ZipFile(source) as z:
+        files = {n: z.read(n) for n in z.namelist()}
+    slide_path = 'ppt/slides/slide3.xml'
+    slide = E.fromstring(files[slide_path])
+    # The poster is the only picture on this slide whose left position is nonzero.
+    candidates = [x for x in slide.findall('.//p:pic', NS)
+                  if x.find('p:spPr/a:xfrm/a:off', NS).get('x') != '0']
+    assert len(candidates) == 1, 'Expected exactly one video poster on slide 3'
+    pic = candidates[0]
+    nv = pic.find('p:nvPicPr', NS)
+    cnv = nv.find('p:cNvPr', NS)
+    cnv.set('name', 'Continuous mission recording - 8x - click to play')
+    cnv.set('descr', 'Full original recording at 8x speed; 68.375 seconds; no cuts.')
+    click = E.Element(tag('a', 'hlinkClick'), {tag('r', 'id'): '', 'action': 'ppaction://media'})
+    cnv.insert(0, click)
+    props = nv.find('p:nvPr', NS)
+    if props is None:
+        props = E.SubElement(nv, tag('p', 'nvPr'))
+    E.SubElement(props, tag('a', 'videoFile'), {tag('r', 'link'): 'rIdMissionVideo'})
+    extlist = E.SubElement(props, tag('p', 'extLst'))
+    ext = E.SubElement(extlist, tag('p', 'ext'), uri='{DAA4B4D4-6D71-4841-9C94-3DE7FCFB9230}')
+    E.SubElement(ext, tag('p14', 'media'), {tag('r', 'embed'): 'rIdMissionMedia'}, nsmap={'p14': NS['p14']})
+    # Native media node: an indefinite start waits for a click on the video.
+    timing = E.Element(tag('p', 'timing'))
+    tl = E.SubElement(timing, tag('p', 'tnLst'))
+    par = E.SubElement(tl, tag('p', 'par'))
+    root = E.SubElement(par, tag('p', 'cTn'), id='1', dur='indefinite', restart='never', nodeType='tmRoot')
+    children = E.SubElement(root, tag('p', 'childTnLst'))
+    video = E.SubElement(children, tag('p', 'video'))
+    media = E.SubElement(video, tag('p', 'cMediaNode'), vol='100000')
+    ct = E.SubElement(media, tag('p', 'cTn'), id='2', fill='hold', display='0')
+    condlist = E.SubElement(ct, tag('p', 'stCondLst'))
+    E.SubElement(condlist, tag('p', 'cond'), delay='indefinite')
+    target = E.SubElement(media, tag('p', 'tgtEl'))
+    E.SubElement(target, tag('p', 'spTgt'), spid=cnv.get('id'))
+    old = slide.find('p:timing', NS)
+    if old is not None:
+        slide.remove(old)
+    ext = slide.find('p:extLst', NS)
+    if ext is None:
+        slide.append(timing)
+    else:
+        slide.insert(slide.index(ext), timing)
+    files[slide_path] = E.tostring(slide, xml_declaration=True, encoding='UTF-8', standalone=True)
+    relpath = 'ppt/slides/_rels/slide3.xml.rels'
+    rels = E.fromstring(files[relpath])
+    for rid, kind in [('rIdMissionVideo', NS['r'] + '/video'),
+                      ('rIdMissionMedia', 'http://schemas.microsoft.com/office/2007/relationships/media')]:
+        E.SubElement(rels, '{' + REL + '}Relationship', Id=rid, Type=kind, Target='../media/mission_8x.mp4')
+    files[relpath] = E.tostring(rels, xml_declaration=True, encoding='UTF-8', standalone=True)
+    content = E.fromstring(files['[Content_Types].xml'])
+    if not any(n.get('Extension') == 'mp4' for n in content):
+        E.SubElement(content, '{' + CT + '}Default', Extension='mp4', ContentType='video/mp4')
+    files['[Content_Types].xml'] = E.tostring(content, xml_declaration=True, encoding='UTF-8', standalone=True)
+    files['ppt/media/mission_8x.mp4'] = (ROOT / 'media/demo_presentation_8x.mp4').read_bytes()
+    # Define an East Asian face explicitly, retaining native text on every slide.
+    for n, data in list(files.items()):
+        if n.startswith('ppt/') and n.endswith('.xml'):
+            doc = E.fromstring(data)
+            for rp in doc.findall('.//a:rPr', NS) + doc.findall('.//a:defRPr', NS) + doc.findall('.//a:endParaRPr', NS):
+                latin = rp.find('a:latin', NS)
+                if latin is not None and rp.find('a:ea', NS) is None:
+                    ea = E.Element(tag('a', 'ea'), typeface=latin.get('typeface'))
+                    rp.insert(rp.index(latin) + 1, ea)
+            files[n] = E.tostring(doc, xml_declaration=True, encoding='UTF-8', standalone=True)
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(dest, 'w', zipfile.ZIP_DEFLATED) as out:
+        for n, data in files.items():
+            out.writestr(n, data)
+    print(f'Embedded 68.375-second video: {dest}')
+
+
+if __name__ == '__main__':
+    build(sys.argv[1], sys.argv[2])

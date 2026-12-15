@@ -26,9 +26,9 @@ if [ -n "$WID" ]; then
 else
   echo "[record] 가제보 창을 못 찾음 — 전체 화면 그대로 녹화"
 fi
-# 보기 카메라: 코스 전체(동 -79~19, 북 -48~37)가 1000x850 창에 들어오는 높이 52 m 수직 내려다보기 (교수님 view.sh 사용)
+# 보기 카메라: 코스 전체(동 -85~25, 북 -57~37)가 1000x850 창에 들어오는 높이 56 m 수직 내려다보기 (교수님 view.sh 사용)
 #   다른 자리: VIEW="all" / VIEW="bird" 처럼 view.sh 의 자리 이름, 또는 VIEW="-- 동 북 높이 동 북 높이"
-sleep 2; bash "$USV_REPO/official/60-텀프로젝트/TP_haeyang/view.sh" ${VIEW:--- -30 -6 52 -30 -6 0} >/dev/null 2>&1 || echo "[record] view.sh 실패 (카메라 기본값)"
+sleep 2; bash "$USV_REPO/official/60-텀프로젝트/TP_haeyang/view.sh" ${VIEW:--- -30 -10 56 -30 -10 0} >/dev/null 2>&1 || echo "[record] view.sh 실패 (카메라 기본값)"
 python3 ~/tools/gcs_panel.py --geometry 600x820+1000+0 > /tmp/gcs_panel.log 2>&1 &
 (ros2 topic echo /vrx/contacts ros_gz_interfaces/msg/Contacts > ~/output/rec_${TAG}_contacts.txt 2>/dev/null || true) &
 ros2 topic echo --csv --full-length /usv/status > ~/output/rec_${TAG}_status.csv 2>/dev/null &
