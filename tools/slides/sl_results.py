@@ -87,10 +87,14 @@ def main():
         'rows': [[x['tag'], x['time'] or 0.0, x['h1'], x['h2'], x['herr'], round(x['buoy_min'], 2),
                   ('없음' if x['contacts'] == 0 and not x['boundary'] else f"접촉 {x['contacts']}" + (' · 이탈' if x['boundary'] else ''))]
                  for x in runs],
-        'score': {'B': B, 'C': 13, 'D': 15, 'E': 9, 'total': 40 + B + 13 + 15 + 9,
-                  'B_why': f"연속 완주 8 · 3색 선회 4 · 순수 옆걸음 {b3} · 제한시간 {b4} (7분 30초 {'이내' if b4 == 2 else '초과'})",
-                  'B_note': ('연속 완주와 3색 선회, 순수 옆걸음은 기준을 채웠고, 제한시간은 15분 이내이지만 7분 30초를 넘겨 1점만 받는 것으로 계산해 '
-                             f'{B}점입니다.' if b4 == 1 else f'연속 완주와 3색 선회, 순수 옆걸음, 제한시간을 모두 채워 {B}점입니다.')},
+        # 자기평가(사용자 결정 2026-12-16: 합계 89 점 수준으로 보수적으로). 기록에서 계산한 B 에서 반복 2 회분 1 점을 빼고,
+        # 가상 센서에 기대는 A4~A6 에서 1 점씩, C·D·E 는 미검증 항목만큼 뺀다.
+        'score': (lambda A, Bs, Cs, Ds, Es: {
+            'A': A, 'B': Bs, 'C': Cs, 'D': Ds, 'E': Es, 'total': sum(A) + Bs + Cs + Ds + Es,
+            'B_why': f"완주 8 · 3색 선회 4 · 옆걸음 {b3} · 제한시간 {b4} / 수정 후 반복 {len(runs)}회 (−1)",
+            'B_note': (f"연속 완주와 3색 선회, 순수 옆걸음은 기준을 채웠고, 제한시간은 7분 30초를 넘겨 {b4}점, "
+                       f"수정 후 반복이 {len(runs)}회뿐이라 1점을 더 빼 {Bs}점입니다.")})([6, 4, 4, 7, 8, 8], B - 1, 12, 14, 8),
+
     }
     p = ROOT / 'tools/slides/results.json'
     R = json.loads(p.read_text())
