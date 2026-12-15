@@ -149,10 +149,13 @@ switch mode
             done = 8;
         else
             b = search_e(search_i, 1:2); cw = search_e(search_i, 3) < 0;
-            if loiter_i == 0
-                a0 = atan2(y - b(2), x - b(1)); loiter_i = 1;
-            end
             if cw, stp = -2*pi/s_n; else, stp = 2*pi/s_n; end
+            if loiter_i == 0
+                % 궤도에는 접선으로 들어간다. 부표를 정면으로 보고 들어가 궤도 위에서 90° 를 꺾으면 안쪽으로 밀려
+                % 부표 중심 3.0~3.15 m 까지 붙는다 (접촉 한계 2.95 m — 2026-12-16 sl_v1 에서 2.97 m 로 접촉)
+                d0 = hypot(x - b(1), y - b(2));
+                a0 = atan2(y - b(2), x - b(1)) + sign(stp)*acos(min(s_r/max(d0, 1e-3), 1.0)); loiter_i = 1;
+            end
             k = loiter_i - 1;
             tgt = [b(1) + s_r*cos(a0 + k*stp), b(2) + s_r*sin(a0 + k*stp)];
             if hypot(tgt(1)-x, tgt(2)-y) < 2.0

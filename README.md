@@ -16,8 +16,8 @@
 | ⑥ | 장애물회피 | 차단벽 4 열(남·북 교대) 사이를 **무접촉** 통과, 가상경계(동 −70~−30 · 북 −46~−8) 이탈 금지 | 2D LiDAR 히스토그램(VFH) |
 | ⑦ | 종료 | 종료 게이트(동 −70, 북 −34/−44) 통과 | GPS |
 
-> 📹 시연 영상 `media/demo_haeyang.mp4` (왼쪽 가제보 · 오른쪽 GCS) · 📑 발표자료 `media/presentation.pptx` · 🗺 궤적 `media/trajectory_haeyang.png`
-> 📝 AI 에이전트 활용 기록 `docs/agent_log.md` · 📊 5 회 반복 집계 `docs/repeat_table.md`
+> 📑 발표자료 `media/presentation.pptx` · 📹 녹화영상 `media/demo_simulink.mp4` (Simulink 가 모는 연속 완주, 끊김 없는 원본 — 왼쪽 가제보 · 오른쪽 MATLAB GCS), `media/demo_simulink_20x.mp4` (20 배속), `media/demo_haeyang.mp4` (ROS 2 단독 기준 구현) · 🗺 궤적 `media/trajectory_simulink.png` (Simulink 주행) · `media/trajectory_haeyang.png` (ROS 2 기준 구현)
+> 📊 반복 집계 `docs/repeat_table.md` · 📄 보고서 `docs/report.md` · 🎤 발표 스크립트 `docs/presentation_script.md` · 📝 AI 에이전트 활용 기록 `docs/agent_log.md`
 
 > ⚠️ **정직한 고지 — 인지 입력에 가상 센서를 사용했습니다.**
 > 개발 PC(Mac, GPU 없음)의 Docker 소프트웨어 렌더링(llvmpipe)에서는 Gazebo GPU LiDAR/카메라가 동작하지 않아(ogre2: 출력 없음, ogre: ~1 Hz 에 시뮬레이션 정지),
@@ -78,8 +78,13 @@ python3 tools/plot_haeyang.py --speed output/hy_r1_status.csv media/speed_haeyan
 
 ## 2. 실행 방법 (Simulink / MATLAB)
 
+판단(Stateflow) · 유도 · 제어 · 추력배분은 Simulink 가 하고, ROS 2 쪽은 월드·배·측위·인지만 띄운다(`autonomy:=false` — 파이썬 판단·제어 노드 없음).
+MATLAB 과 가제보가 어디에 있느냐에 따라 실행이 두 갈래다.
+
+### 2-1. MATLAB 과 가제보가 같은 PC (수업 표준: Windows MATLAB + WSL)
+
 ```bash
-AUTONOMY=0 bash run_all.sh        # ① 컨테이너/WSL: 월드·배·측위·인지(+인지 요약 브리지)만 — 판단·제어는 Simulink
+AUTONOMY=0 bash run_all.sh        # ① WSL: 월드·배·측위·인지(+인지 요약 브리지)만
 ```
 ```matlab
 cd matlab; setup                  % ② 경로·파라미터 (교수님 TP_manual_setup 포함, ROS_DOMAIN_ID 7)
@@ -87,14 +92,40 @@ build_tp_auto                     %    처음 한 번: TP_auto_vrx.slx 생성 + 
 open_system('TP_auto_vrx')        %    Run — InitFcn 이 토픽·RTF 를 확인하고 GCS 창을 띄운다
 ```
 
+### 2-2. Mac + Docker (이 프로젝트의 개발 환경 — 실제로 돌려 검증한 경로)
+
+Mac 에서는 가제보·ROS 2 가 Docker 컨테이너(Ubuntu 22.04) 안에, MATLAB 은 Mac 에 있다. 둘 사이에 ROS 2(DDS)가 통하지 않아
+(디스커버리 서버 · 유니캐스트 피어 모두 실패, `matlab/README.md`) **TCP 중계 하네스**로 붙였다.
+
+```
+ Mac: MATLAB R2026b                                   Docker 컨테이너 usv (Ubuntu 22.04 · ROS 2 Humble)
+ TP_auto_tcp.slx                                      Gazebo Garden + VRX (선체 · 유체력 · 센서 · 접촉 판정)
+   Mission(Stateflow) · Guidance · Control · Alloc    localization · virtual_sensors · percep_bridge
+   GCS(TP_gcs.m + 모드 글자 · 명령값 점선)      ◀── TCP 7777 ──▶   tcp_bridge_node (값 전달만, 제어 없음)
+                                 측위 · 인지 요약 →  /  ← 추력 3 개 · mode   (한 줄 JSON, 20 Hz)
+```
+
+```bash
+./scripts/run.sh up                    # 컨테이너 시작 (최초 1 회 이미지 빌드)
+bash scripts/sl_cycle.sh a1            # 한 번에: 컨테이너 시뮬레이터(autonomy:=false) → MATLAB run_tp_tcp → 시뮬레이터 기록 판정 (약 10 분)
+bash scripts/sl_cycle.sh a2 gui rec    # 가제보 화면 녹화(구간마다 시점 전환) + MATLAB GCS 캡처까지
+docker exec usv bash -c 'cd ~ && python3 tools/make_demo_video.py a2 20'   # 녹화 합성 → output/sl_a2_demo.mp4 (20 배속; 숫자를 빼면 원본 길이)
+python3 tools/sl_table.py output/sl_a1_status.csv output/sl_a2_status.csv  # 반복 집계표
+python3 tools/rms_check.py output/sl_a2_cmd.csv                            # 명령 대비 실제 RMS (4-D4~D7)
+```
+```matlab
+% GCS 창을 Mac 화면에서 직접 보려면: 컨테이너에서  bash ~/scripts/run_simulink_mode.sh a3 1200 gui  → 가제보는 http://localhost:6080/vnc.html
+cd matlab; run_tp_tcp('a3')       % MATLAB 창에서 실행 — GCS 창(위성지도 · 항적 · 선수방향 · 모드 · 그래프 넷)이 뜨고 배가 움직인다
+```
+
+- `TP_auto_tcp.slx` 는 제출 모델 `TP_auto_vrx.slx` 를 복사해 ROS 블록이 든 상자 셋(Perception · Navigation · Thrusters)의 **속만** TCP 로 바꾼 것이다.
+  Stateflow 차트 · 유도 · 제어 · 추력배분 · GCS · Logging 은 같은 블록이다. 컨테이너의 `tcp_bridge_node` 는 값을 나르기만 한다(명령이 1 s 끊기면 추력 0).
+- Simulink 가 매 스텝 가제보 시뮬레이션 시각을 기다리므로, 실시간보다 느리게 돌아도 제어 주기(20 Hz)는 유지된다.
 - 모델 구성·파일 설명은 `matlab/README.md`. 뼈대는 교수님 `TP_manual_vrx`(Navigation · Allocation · Thrusters · GCS · Logging)이고 ManualPad 자리에
-  **Mission(Stateflow 12 상태) → Guidance → Control** 이 들어간다. 인지는 파이썬 `percep_bridge_node` 가 `/usv/percep/*` 숫자 토픽으로 요약해 준다.
-- **Mac + Docker 에서는** MATLAB 과 컨테이너 사이 DDS 가 통하지 않아 TCP 중계 하네스로 돌린다 (`matlab/README.md` "Mac + Docker 에서 돌리기"):
-  ```bash
-  bash scripts/sl_cycle.sh a1            # 컨테이너 시뮬레이터(autonomy:=false) → MATLAB run_tp_tcp → 시뮬레이터 기록 분석
-  ```
-  `TP_auto_tcp.slx` 는 `TP_auto_vrx.slx` 를 복사해 ROS 블록이 든 상자 셋(Perception · Navigation · Thrusters)의 속만 TCP 로 바꾼 것이고, Stateflow 차트 · 유도 · 제어 · 추력배분 · GCS 는 같은 블록이다. 컨테이너의 `tcp_bridge_node` 는 값을 나르기만 한다(제어 없음).
-- **현재 상태(정직하게, 2026-12-15)**: Mac 의 Simulink(`TP_auto_tcp.slx`: Stateflow 12 상태 차트 · 유도 · 제어 · 추력배분)가 컨테이너 속 가제보 배를 몰아 **7 구간을 5/5 완주**했다 (임무 시간 515.3 ± 1.0 s, 접촉 0, 경계 이탈 0, 위치유지는 참값 속력 기준 연속 5 s 이상; 가제보 화면 녹화 1 회 + 헤드리스 4 회, `docs/repeat_table.md`). 판정은 시뮬레이터 기록(`/usv/status` 형식 기록 · `/vrx/contacts`)으로 했다. 영상 `media/demo_simulink.mp4`(왼쪽 가제보 · 오른쪽 MATLAB GCS, 20 배속 `demo_simulink_20x.mp4`), GCS 화면 `matlab/img/TP_gcs_run.png`. **아직 미검증**: 제출 모델 `TP_auto_vrx.slx` 의 ROS 2 블록으로 가제보에 직접 붙는 실행(컴파일까지만 통과 — 교수님 표준 환경인 Windows MATLAB + WSL 에서 `TP_manual` 과 같은 방식으로 연결된다). 파이썬 ROS 2 노드(`controller_node.py`, `mission_haeyang_node.py`)는 같은 블록도의 기준 구현으로 남겨 두었다.
+  **Perception → Mission(Stateflow 12 상태) → Guidance → Control** 이 들어간다. 인지는 파이썬 `percep_bridge_node` 가 `/usv/percep/*` 숫자 토픽으로 요약해 준다.
+- **현재 상태(정직하게, 2026-12-16)**: Mac 의 Simulink(`TP_auto_tcp.slx`: Stateflow 12 상태 차트 · 유도 · 제어 · 추력배분)가 컨테이너 속 가제보 배를 몰아 **7 구간을 2/2 전 항목 통과**했다 (임무 시간 513.8 ± 0.6 s, 접촉 0, 경계 이탈 0, 위치유지는 참값 속력 기준 연속 5.8 s 이상, 탐색 부표 최근접 4.50~4.56 m; 가제보 화면 녹화 1 회 + 헤드리스 1 회, `docs/repeat_table.md`). 판정은 시뮬레이터 기록(`/usv/status` 형식 기록 · `/vrx/contacts`)으로 했다. MATLAB GCS 그래프에 명령값을 점선으로 겹쳐 주행 중에 그리고(4-D4~D7), 명령 대비 실제 RMS 는 헤딩 정상상태 1.59° (기준 ≤ 5°, 전 구간 15.6°) · 전진속도 0.143 m/s (≤ 0.2) · 옆걸음 횡속도 0.048 m/s (≤ 0.15) · 위치유지 WP1 0.60 m / WP2 0.60 m (≤ 1.0) 이다(`tools/rms_check.py`, 녹화 회차). 영상 `media/demo_simulink.mp4`(끊김 없는 원본 — 왼쪽 가제보 · 오른쪽 MATLAB GCS · 구간 체크리스트), 20 배속 `media/demo_simulink_20x.mp4`, GCS 화면 `matlab/img/TP_gcs_run.png`. **아직 미검증**: 제출 모델 `TP_auto_vrx.slx` 의 ROS 2 블록으로 가제보에 직접 붙는 실행(컴파일까지만 통과 — 교수님 표준 환경인 Windows MATLAB + WSL 에서 `TP_manual` 과 같은 방식으로 연결된다). 파이썬 ROS 2 노드(`controller_node.py`, `mission_haeyang_node.py`)는 같은 블록도의 기준 구현으로 남겨 두었다(Simulink 주행에는 띄우지 않는다).
+
+제어 블록도(파이썬 기준 구현과 Simulink 가 같은 식):
 
 ```
  측위  /usv/odom (x, y, ψ, u, v, r)  ─┐
@@ -104,9 +135,10 @@ open_system('TP_auto_vrx')        %    Run — InitFcn 이 토픽·RTF 를 확�
  /wamv/thrusters/{left,right,bow}/thrust  ◀─ [Allocation: F_L F_R F_B] ◀─ X, Y, N ◀─ [Control: 전진 PI+FF · 선수각 P · 횡 PI]
 ```
 
-- 전진: 항력 피드포워드 `X_u·u_d + X_uu·u_d|u_d|` (X_u 51.3, X_uu 72.4 — VRX WAM-V 값) + PI(250, 40), 포화 ±1200 N
+- 전진: 항력 피드포워드 `X_u·u_d + X_uu·u_d|u_d|` (X_u 51.3, X_uu 72.4 — VRX WAM-V 값) + PI(250, 40)
 - 선회: 차동추력 `T_diff = 300·r_d + 900·(r_d − r)`, 선수각 → 선회율은 P(1.2), 포화 0.6 rad/s
-- 횡(옆걸음·위치유지): 선수추진기 `F_B = 150·v_d + 500·(v_d − v)` (±400 N), 선수추진기가 만드는 요 모멘트는 선회 제어가 상쇄
+- 횡(옆걸음·위치유지): 선수추진기 `F_B = 150·v_d + 500·(v_d − v)`, 선수추진기가 만드는 요 모멘트는 추력배분에서 빼 준다
+- 추력 한계: Simulink 는 교수님 `alloc_prm`(선미 ±500 N · 선수 ±250 N), 파이썬 기준 구현은 ±1200 N · ±400 N
 - 게인은 `ros2_ws/src/usv_mission/config/mission_haeyang.yaml` 의 `controller_node` 항목과 같다.
 
 ---
@@ -153,21 +185,25 @@ open_system('TP_auto_vrx')        %    Run — InitFcn 이 토픽·RTF 를 확�
 | `scripts/validate_haeyang.sh` | 헤드리스 1 회 실행·기록 (상태 CSV·접촉 로그) |
 | `scripts/repeat_haeyang.sh` | N 회 반복 + 집계표 |
 | `scripts/record_haeyang.sh` | GUI 2 칸 녹화 (가제보 1000x850 + GCS 패널 600x820, ffmpeg x11grab) |
-| `scripts/run_simulink_mode.sh` | 컨테이너: 판단·제어 노드 없이 시뮬레이터·측위·인지·TCP 중계만 띄우고 Simulink 주행을 기록 (gui 면 가제보 녹화) |
+| `scripts/run_simulink_mode.sh` | 컨테이너: 판단·제어 노드 없이 시뮬레이터·측위·인지·TCP 중계만 띄우고 Simulink 주행을 기록 (gui 면 가제보 화면 녹화 + 구간별 시점 전환) |
 | `scripts/sl_cycle.sh` | Mac: Simulink 폐루프 1 회 (컨테이너 띄우기 → MATLAB `run_tp_tcp` → 분석) |
 | `scripts/run.sh`, `scripts/stop_sim.sh` | Docker 호스트용 원커맨드, 컨테이너 안 종료 |
 | `tools/analyze_haeyang.py` | 기록 → 채점 수치(구간 시각·게이트·위치유지·옆걸음 선수각·탐색 방향·경계·접촉), `--table` 반복 표 |
 | `tools/sl_table.py` | Simulink 폐루프 기록 여러 개를 표로 집계 (완주·게이트·유지·도킹·탐색·접촉·접촉 토픽 연결) |
 | `tools/hold_check.py` | 위치유지를 엄격하게 다시 센다 (반경 5 m · 0.1 m/s 이하 **연속** 5 s, 참값 속력 기준) + 접촉 토픽 연결 확인 |
-| `tools/make_simulink_video.py` | 가제보 녹화와 MATLAB GCS 캡처를 벽시계로 맞춰 두 칸 영상으로 |
+| `tools/rms_check.py` | 실시간 플롯 넷의 성능 숫자(D4~D7): Simulink 가 주행 중 남긴 명령·실제 기록 → 헤딩·전진·횡속도·위치유지 RMS |
+| `tools/cam_director.py` | 녹화용: 구간(Stateflow 상태)마다 가제보 GUI 시점을 옮긴다 (교수님 `view.sh` 호출) |
+| `tools/make_demo_video.py` | 가제보 녹화 + MATLAB GCS 캡처를 벽시계로 맞춰 한 화면 영상으로 (구간 체크리스트·완주 결과는 시뮬레이터 기록에서 읽어 그린다) |
 | `tools/plot_haeyang.py` | 위성지도 위 상태별 궤적, 속력·선수각·여유 시계열 |
 | `tools/gcs_panel.py` | GCS(파이썬판): 위성지도 항적·선수방향·모드 + ψ/u/v/추력 실시간 플롯 (영상 오른쪽 칸) |
 | `tools/make_basemap.py` | Esri World Imagery 타일 → ENU 바탕지도 `basemap_haeyang.png` |
-| `tools/slides/` | 발표자료(pptx) 생성 스크립트와 수치 |
+| `tools/slides/` | 발표자료 생성: `sl_results.py`(주행 기록 → 수치 `results.json`) · `prep_assets.py`(캡처 자르기) · `make_slides.js`(pptx) · `embed_video.py`(영상 삽입) · `write_script.py`(발표 스크립트) |
 | `docker/` | Ubuntu 22.04 + ROS 2 Humble + Gazebo Garden + VRX 이미지, noVNC 데스크톱 |
 | `official/` | 교수님 레포 동봉분: 요구조건·녹화 지침·월드(`TP_haeyang`)·배(`TP_vrx_lite`)·MATLAB 수동조종/GCS(`TP_manual`) |
 | `docs/agent_log.md` | AI 에이전트 프롬프트 기록, 초안→최종 수정 사유, 자주 틀린 지점 |
-| `media/` | 시연 영상·궤적 그림·발표자료 |
+| `matlab/` | Simulink · Stateflow 모델과 생성 스크립트, GCS 덧그림, TCP 하네스 — 파일별 설명은 `matlab/README.md` |
+| `media/` | 발표자료(`presentation.pptx`) · 시연 영상 · 궤적 그림 |
+| `docs/` | 보고서(`report.md`) · 반복 집계표(`repeat_table.md`) · 발표 스크립트 · AI 활용 기록 · 인수인계서(`HANDOFF.md`) |
 
 ---
 
@@ -184,6 +220,31 @@ open_system('TP_auto_vrx')        %    Run — InitFcn 이 토픽·RTF 를 확�
 
 ## 6. 결과
 
+### Simulink 폐루프 2 회 (2026-12-16) — Stateflow · 유도 · 제어가 가제보 배를 몬 결과
+
+`bash scripts/sl_cycle.sh v2 gui rec`, `r1`(헤드리스). **전 항목 통과 2/2 · 임무 시간 513.8 ± 0.6 s · 접촉 0 · 경계 이탈 0.** 자세한 표는 `docs/repeat_table.md`.
+
+| 회 | 완주 | 시간(s) | 게이트 | WP1 연속 유지(s) | 도킹(선수각 최대°) | 탐색 | WP2 연속 유지(s) | 장애물 | 경계이탈 | 접촉 (기록 파일 / 중계 노드) | 접촉·인지 토픽 연결 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | O | 513.4 | 6/6 | 6.4 O | O (3.6) | 3/3 | 6.4 O | O | X | 0 / 0 | O |
+| 2 | O | 514.2 | 6/6 | 8.5 O | O (4.0) | 3/3 | 5.8 O | O | X | 0 / 0 | O |
+
+전 항목 통과 2/2 · 완주 2/2 · 시간 평균 513.8 s ± 0.6
+
+회차 1 = v2(가제보 화면 + MATLAB GCS 녹화), 2 = r1(헤드리스).
+
+| 구현 | 반복 | 임무 시간 [s] | 접촉 | 탐색 부표 최근접 [m] (접촉 한계 2.95) |
+|---|---|---|---|---|
+| ROS 2 단독 기준 구현 (12-13) | 5/5 | 506.0 ± 0.6 | 0 | 3.13~3.18 |
+| Simulink 폐루프 — 고치기 전 (12-15) | 5/5 | 515.3 ± 1.0 | 0 | 3.01~3.09 → 여섯 번째 주행(v1)에서 노랑 부표 접촉 |
+| Simulink 폐루프 — 궤도 접선 진입 (12-16) | 2/2 | 513.8 ± 0.6 | 0 | 4.50~4.56 |
+
+- 12-15 의 "5/5 무접촉" 은 여유가 6~14 cm 뿐이었다. 궤도에 접선으로 진입하게 고쳐(`matlab/guide_fcn.m`) 여유를 1.5 m 이상으로 늘렸다. ROS 2 기준 구현은 고치지 않았다(같은 정면 진입, 최근접 3.13~3.18 m).
+- 실시간 플롯(MATLAB GCS, 실선 실제 · 점선 명령)의 RMS — 녹화 회차 `v2`: 헤딩 정상상태 1.59° (기준 ≤ 5°, 전 구간 15.6°) · 전진속도 0.143 m/s (≤ 0.2) · 옆걸음 횡속도 0.048 m/s (≤ 0.15) · 위치유지 WP1 0.60 m / WP2 0.60 m (≤ 1.0).
+- 제한시간: 15 분 이내이지만 가산 기준 7 분 30 초(450 s)는 넘는다.
+
+### ROS 2 단독 기준 구현 (2026-12-13)
+
 대표 주행(영상 `media/demo_haeyang.mp4`, 기록 `output/rec_rec6_*`): **임무 시간 506.9 s**, 게이트 6/6, WP1·WP2 위치유지 성공(평균 거리 3.9 m), 베이 2 옆걸음 도킹(선수각 오차 최대 1.7°·|u| ≤ 0.08 m/s), 탐색 3/3(빨강 −461°·초록 −402°·노랑 +350°), 장애물 최소 여유 10.3 m, 경계 이탈 없음, **`/vrx/contacts` 접촉 0 건**.
 
 5 회 반복(`docs/repeat_table.md`): **완주 5/5 · 506.0 ± 0.6 s · 접촉 0 · ESCAPE 0** — 옆걸음 선수각 오차 최대 2.0~3.5°.
@@ -196,7 +257,7 @@ open_system('TP_auto_vrx')        %    Run — InitFcn 이 토픽·RTF 를 확�
 | 4 | O | 505.2 | 6/6 | O | O (2.0) | 3/3 | O | O | X | 0 | 0 |
 | 5 | O | 506.4 | 6/6 | O | O (3.5) | 3/3 | O | O | X | 0 | 0 |
 
-### 지정 표식 3 종 (B2 "3 색" 근거, 헤드리스 1 회씩 — `DOCK=색:모양 bash scripts/validate_haeyang.sh`)
+### 지정 표식 3 종 (A4 "지정 표식 베이 선택 일치" 근거 — ROS 2 기준 구현, 헤드리스 1 회씩 — `DOCK=색:모양 bash scripts/validate_haeyang.sh`)
 
 | 지정 표식 | 식별 베이 (투표) | 옆걸음 선수각 오차 최대 | 임무 시간 | 접촉 |
 |---|---|---|---|---|
@@ -212,4 +273,4 @@ open_system('TP_auto_vrx')        %    Run — InitFcn 이 토픽·RTF 를 확�
 
 ## 7. AI 에이전트 활용
 
-`docs/agent_log.md` — 프롬프트 기록, 초안→최종 diff 와 수정 사유(15 건), 에이전트가 자주 틀린 지점. 커밋 이력(`git log`)이 원본 기록이다.
+`docs/agent_log.md` — 프롬프트 기록, 초안→최종 diff 와 수정 사유(18 건), 에이전트가 자주 틀린 지점. 커밋 이력(`git log`)이 원본 기록이다.

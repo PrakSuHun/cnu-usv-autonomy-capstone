@@ -337,22 +337,26 @@ end
 function addGcs(m, pos)
     ss = newSub(m, 'GCS', pos);
     tags = busTags();   n = numel(tags);
-    add_block('simulink/Signal Routing/Mux', [ss '/Mux'], 'Inputs', num2str(n + 2), 'Position', [220 30 228 30 + (n + 2)*45]);
+    add_block('simulink/Signal Routing/Mux', [ss '/Mux'], 'Inputs', num2str(n + 5), 'Position', [220 30 228 30 + (n + 5)*45]);
     for k = 1:n
         f = F(ss, tags{k}, 60, 40 + (k-1)*45); L(ss, [f '/1'], sprintf('Mux/%d', k));
     end
     add_block('simulink/Sources/Digital Clock', [ss '/Clk'], 'Position', [60 40+n*45 130 65+n*45], 'SampleTime','Ts_tp');
     L(ss, 'Clk/1', sprintf('Mux/%d', n + 1));
     f = F(ss, 'mode_tag', 60, 40+(n+1)*45); L(ss, [f '/1'], sprintf('Mux/%d', n + 2));
+    cmds = {'u_d','v_d','psi_d'};          % Guidance 명령 — GCS 그래프에 점선으로 겹치고 log_tp 에도 남는다 (4-D4~D7)
+    for k = 1:3
+        f = F(ss, cmds{k}, 60, 40 + (n+1+k)*45); L(ss, [f '/1'], sprintf('Mux/%d', n + 2 + k));
+    end
     add_block('simulink/Discrete/Zero-Order Hold', [ss '/Hold'], 'Position', [300 365 340 395], 'SampleTime', 'Ts_tp');
     addFcn(ss, 'GcsFcn', [440 340 600 420], [ ...
 'function ok = GcsFcn(bus)'                                                       newline ...
 '%#codegen'                                                                      newline ...
-'% bus = [x_n y_n psi u v r FL FR FB X Y N x_true y_true valid  t  mode]'        newline ...
+'% bus = [x_n y_n psi u v r FL FR FB X Y N x_true y_true valid  t  mode  u_d v_d psi_d]' newline ...
 'coder.extrinsic(''TP_gcs'', ''TP_mode_label'');'                                newline ...
 'ok = 1;'                                                                        newline ...
 'TP_gcs(bus(1:15), bus(16));'                                                    newline ...
-'TP_mode_label(bus(17), bus(16));          % GCS 창 위에 현재 모드 글자 (Stateflow 상태와 같다)']);
+'TP_mode_label(bus(17), bus(16), bus(18:20), bus(1:6));   % 모드 글자(= Stateflow 상태) + 명령을 그래프에 점선으로']);
     add_block('simulink/Sinks/Terminator', [ss '/End'], 'Position', [680 370 700 390]);
     G(ss, 'bus_tp', 440, 480);
     L(ss, 'Mux/1', 'Hold/1'); L(ss, 'Hold/1', 'GcsFcn/1'); L(ss, 'Hold/1', 'Go_bus_tp/1'); L(ss, 'GcsFcn/1', 'End/1');

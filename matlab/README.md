@@ -6,15 +6,14 @@
 | `build_tp_auto.m` | 생성 스크립트: `TP_auto_vrx.slx` 를 만든다 (Perception · Navigation · **Mission(Stateflow)** · Guidance · Control · Allocation · Thrusters · GCS · Logging) 와 `img/` 캡처 |
 | `guide_fcn.m` | Guidance 블록의 MATLAB 함수 본문 — 파이썬 `mission_haeyang_node.py` 의 상태별 거동을 NED 로 옮긴 것 |
 | `TP_auto_init.m` | 모델 InitFcn — `setup` → 교수님 `TP_manual_init`(Domain ID·토픽 확인·RTF 페이싱·GCS 창) |
-| `TP_mode_label.m` | GCS 창 위에 현재 모드(Stateflow 상태)와 경과 시간을 띄운다 (4-D3) |
+| `TP_mode_label.m` | 교수님 GCS(`TP_gcs.m`, 고치지 않음) 창 위에 덧그린다: 현재 모드(= Stateflow 상태)와 경과 시간(4-D3), 그래프에 **명령값 점선**(ψ_cmd · u_cmd · v_cmd · 위치유지 정지점 x_cmd y_cmd — 4-D4~D7). 명령·실제 기록도 모아 둔다 |
 | `test_guide_offline.m` | Simulink 없이 유도 함수를 운동학 모델로 끝까지 돌리는 오프라인 검증 (MATLAB·Octave 공용) → `img/offline_track.png` |
 | `TP_auto_vrx.slx` | 생성된 모델 (`build_tp_auto` 가 만든다; 생성 결과도 저장소에 넣음) |
 | `build_tp_tcp.m` | **Mac + Docker 검증 하네스** 생성 스크립트: `TP_auto_vrx.slx` 를 복사해 ROS 블록이 든 상자 셋(Perception · Navigation · Thrusters)의 속만 TCP 로 바꾼 `TP_auto_tcp.slx` 를 만든다. Mission(Stateflow) · Guidance · Control · Allocation · GCS · Logging 은 그대로다 |
 | `tcp_io.m` | MATLAB ↔ 컨테이너 `tcp_bridge_node` 통신 (한 줄 JSON). 자료에 붙어 오는 가제보 시각에 모델 시각을 맞춘다 |
 | `TP_tcp_init.m` · `TP_tcp_stop.m` · `TP_tcp_write.m` | 하네스 모델의 InitFcn(파라미터·GCS 창·접속) · StopFcn(추력 0·요약) · 추력 송신(DONE 3 s 뒤 모델 정지) |
-| `run_tp_tcp.m` | 하네스 모델을 끝까지 돌리고 GCS 기록을 `output/sl_<태그>_simulink.mat` 에 남긴다. 둘째 인자 `true` 면 GCS 창을 2 s 마다 캡처 |
+| `run_tp_tcp.m` | 하네스 모델을 끝까지 돌리고 GCS 기록을 `output/sl_<태그>_simulink.mat`, 명령·실제 기록을 `output/sl_<태그>_cmd.csv`(→ `tools/rms_check.py`) 에 남긴다. 둘째 인자 `true` 면 GCS 창을 2 s 마다 캡처 |
 | `TP_auto_tcp.slx` | 생성된 하네스 모델 |
-| `fastdds_superclient.xml` | Mac MATLAB ↔ Docker 통신 시도용 Fast-DDS 수퍼클라이언트 프로필 (같은 호스트에서는 불필요) |
 | `img/` | Simulink 캡처(최상위·각 상자·Stateflow 차트) 와 오프라인 검증 궤적 |
 
 ## 실행
@@ -39,7 +38,7 @@ open_system('TP_auto_vrx'); % Run — InitFcn 이 Domain ID(7)·토픽을 확인
    Mission (Stateflow 12 상태) ──mode──▶ Guidance ──u_d v_d psi_d──▶ Control ──X Y N──▶ Allocation ──FL FR FB──▶ Thrusters
             ▲                               │ done (구간 완료 번호, Unit Delay 로 되먹임)
             └───────────────────────────────┘
-   GCS (TP_gcs.m 위성지도·플롯 + TP_mode_label 모드 글자) · Logging (log_tp)
+   GCS (TP_gcs.m 위성지도·플롯 + TP_mode_label 모드 글자·명령값 점선) · Logging (log_tp: 측위 6 + 추력·명령 + t + mode + u_d v_d psi_d)
 ```
 
 - 파이썬 쪽 `percep_bridge_node` 가 `/usv/scan`·`/usv/placards` 를 숫자 네 개로 요약해 준다 (인지). 어느 점으로 갈지·언제 구간을 넘길지는 전부 Simulink/Stateflow 가 정한다.
@@ -55,7 +54,9 @@ Mac 의 MATLAB 과 Docker(OrbStack) 컨테이너 사이에는 ROS 2(DDS) 가 통
 
 ```bash
 bash scripts/sl_cycle.sh a1            # 한 번에: 컨테이너 시뮬레이터(autonomy:=false) → MATLAB run_tp_tcp → 시뮬레이터 기록 분석
-bash scripts/sl_cycle.sh a2 gui rec    # 가제보 화면 녹화 + GCS 창 캡처까지 → python3 tools/make_simulink_video.py a2 (컨테이너에서)
+bash scripts/sl_cycle.sh a2 gui rec    # 가제보 화면 녹화(구간마다 시점 전환) + GCS 창 캡처까지
+docker exec usv bash -c 'cd ~ && python3 tools/make_demo_video.py a2 10'   # → output/sl_a2_demo.mp4 (10 배속; 배속을 빼면 원본 길이)
+python3 tools/rms_check.py output/sl_a2_cmd.csv                          # 명령 대비 실제 RMS (D4~D7)
 ```
 ```matlab
 % 따로 돌릴 때: 컨테이너에서  bash ~/scripts/run_simulink_mode.sh a1  을 띄운 뒤, MATLAB 창에서
@@ -67,20 +68,22 @@ cd matlab; run_tp_tcp('a1')            % GCS 창(위성지도·항적·선수방
 - 위치·속도 입력이 다르다: 제출 모델의 Navigation 은 교수님 것(GPS 위치 + 오도메트리 선수각·속도)이고, 하네스는 파이썬 측위 노드의 `/usv/odom`(GPS + IMU, 속도는 위치 미분)을 받는다. 파이썬 기준 구현이 쓰던 것과 같은 입력이다.
 - 빠르기: 페이싱 대신 `tcp_io('read')` 가 가제보 시각을 기다린다. 모델이 가제보보다 앞서 가지 않는다.
 
-## 상태 (2026-12-15)
+## 상태 (2026-12-16)
 
-Mac 의 Simulink(`TP_auto_tcp.slx`: Stateflow 12 상태 차트 · 유도 · 제어 · 추력배분)가 컨테이너 속 가제보 배를 몰아 **7 구간을 5/5 완주**했다 (임무 시간 515.3 ± 1.0 s, 접촉 0, 경계 이탈 0, 위치유지는 참값 속력 기준 연속 5 s 이상; 가제보 화면 녹화 1 회 + 헤드리스 4 회, `docs/repeat_table.md`). 판정은 시뮬레이터 기록(`/usv/status` 형식 기록 · `/vrx/contacts`)으로 했다. 영상 `media/demo_simulink.mp4`(왼쪽 가제보 · 오른쪽 MATLAB GCS, 20 배속 `demo_simulink_20x.mp4`), GCS 화면 `matlab/img/TP_gcs_run.png`. 통신만 TCP 중계 하네스로 바꿨고 판단·유도·제어 블록은 제출 모델과 같다.
+Mac 의 Simulink(`TP_auto_tcp.slx`: Stateflow 12 상태 차트 · 유도 · 제어 · 추력배분)가 컨테이너 속 가제보 배를 몰아 **7 구간을 2/2 전 항목 통과**했다 (임무 시간 513.8 ± 0.6 s, 접촉 0, 경계 이탈 0, 위치유지는 참값 속력 기준 연속 5.8 s 이상, 탐색 부표 최근접 4.50~4.56 m; 가제보 화면 녹화 1 회 + 헤드리스 1 회, `docs/repeat_table.md`). 판정은 시뮬레이터 기록(`/usv/status` 형식 기록 · `/vrx/contacts`)으로 했다. MATLAB GCS 그래프에 명령값을 점선으로 겹쳐 주행 중에 그리고(4-D4~D7), 명령 대비 실제 RMS 는 헤딩 정상상태 1.59° (기준 ≤ 5°, 전 구간 15.6°) · 전진속도 0.143 m/s (≤ 0.2) · 옆걸음 횡속도 0.048 m/s (≤ 0.15) · 위치유지 WP1 0.60 m / WP2 0.60 m (≤ 1.0) 이다(`tools/rms_check.py`, 녹화 회차). 영상 `media/demo_simulink.mp4`(끊김 없는 원본 — 왼쪽 가제보 · 오른쪽 MATLAB GCS · 구간 체크리스트), 20 배속 `media/demo_simulink_20x.mp4`, GCS 화면 `matlab/img/TP_gcs_run.png`.
 
 **아직 검증하지 못한 것**: 제출 모델 `TP_auto_vrx.slx` 의 ROS 2 Subscribe/Publish 블록으로 가제보에 직접 붙는 실행. 컴파일(Update Diagram)까지만 통과했다. 같은 호스트(Windows MATLAB + WSL)에서는 교수님 `TP_manual` 과 같은 방식으로 연결된다.
 
-실제로 돌려 보고 고친 것(모두 파이썬 기준 구현과 달랐던 곳, `docs/agent_log.md` 2-10~2-13):
+실제로 돌려 보고 고친 것(`docs/agent_log.md` 2-10~2-17):
 1. Control 전진 PI 게인이 절반 — 파이썬은 추진기 한 쪽 기준, Simulink 는 합력에 같은 숫자를 썼다. 정지점에 0.7 m 못 미쳐 서고 WP2 부표에 접촉 1 회.
 2. 회피 감속 기준 — 파이썬은 전방 ±60° 최소 거리로 줄이는데 Simulink 로는 ±20° 값만 넘어갔다. `avoid_clear` 를 같은 기준으로 맞췄다.
 3. 위치유지 시간 6 → 8 s — 유도가 보는 속력(GPS 미분)이 참값보다 늦어, 참값 기준 연속 유지가 4.8 s 인 실행이 있었다.
 4. 탐색 부표를 떠날 때 — 다음 지점으로 가는 직선이 부표를 3.5 m 안으로 스치면 궤도를 더 돈 뒤 떠난다(노랑 부표 접촉 1 회).
+5. 탐색 부표 궤도 진입 — 부표를 정면으로 보고 들어가 궤도 위에서 꺾으면 안쪽으로 쓸려 부표 중심 3.0~3.1 m 까지 붙는다(통과로 집계한 다섯 번 전부, 여섯 번째에 접촉). 궤도에 **접선으로 진입**하게 바꿔 최근접 4.50~4.56 m.
+6. GCS 그래프에 명령값이 없었다 — `TP_mode_label.m` 이 Guidance 명령을 점선으로 덧그리고 `output/sl_<태그>_cmd.csv` 로 남긴다. RMS: 헤딩 정상상태 1.59° (기준 ≤ 5°, 전 구간 15.6°) · 전진속도 0.143 m/s (≤ 0.2) · 옆걸음 횡속도 0.048 m/s (≤ 0.15) · 위치유지 WP1 0.60 m / WP2 0.60 m (≤ 1.0).
 
 ### DDS 시도 내역 (Mac ↔ Docker, 실패)
 
-Fast-DDS 디스커버리 서버(`fastdds_superclient.xml`, UDP 전용 프로필 — 컨테이너 안에서는 동작, Mac→컨테이너는 등록 안 됨), `ROS_STATIC_PEERS`, Cyclone DDS 유니캐스트 피어(`cyclonedds_mac.xml` — 컨테이너 쪽 Cyclone 이 외부 주소로 UDP 쓰기 실패). 원인은 가상화 네트워크(멀티캐스트 불가·브리지 별칭 미전달)이지 모델이 아니다.
+Fast-DDS 디스커버리 서버(수퍼클라이언트 UDP 전용 프로필 — 컨테이너 안에서는 동작, Mac→컨테이너는 등록 안 됨), `ROS_STATIC_PEERS`, Cyclone DDS 유니캐스트 피어(컨테이너 쪽 Cyclone 이 외부 주소로 UDP 쓰기 실패). 시도에 쓴 프로필 파일(`fastdds_superclient.xml`, `cyclonedds_mac.xml`)은 쓰이지 않아 저장소에서 지웠다(커밋 `5ce55f3` 까지의 이력에 있다). 원인은 가상화 네트워크(멀티캐스트 불가·브리지 별칭 미전달)이지 모델이 아니다.
 
 유도 함수 `guide_fcn.m` 은 `test_guide_offline.m`(운동학 모델, 장애물 없음)으로도 12 상태 전이·종료 게이트 도달(436 s)을 확인한다.

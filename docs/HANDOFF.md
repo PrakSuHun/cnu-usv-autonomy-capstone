@@ -9,7 +9,7 @@
 ## 0. 한 줄 요약
 
 충남대 캡스톤 텀프로젝트(USV 7 구간 자율운항)는 **제출 가능한 상태로 완성·푸시됨** (https://github.com/PrakSuHun/cnu-usv-autonomy-capstone).
-2026-12-15 밤에 §4(TCP 중계 하네스)를 끝냈다: **Mac 의 Simulink 가 컨테이너 속 가제보 배를 몰아 7 구간 5/5 완주(515.3 ± 1.0 s, 접촉 0)**, MATLAB GCS 녹화 `media/demo_simulink.mp4`.
+2026-12-15 밤에 §4(TCP 중계 하네스)를 끝냈고, 12-16 새벽에 부표 궤도 접선 진입 · MATLAB GCS 명령값 겹침 · 영상 재녹화 · 발표자료 10 장 재구성을 했다: **Simulink 폐루프 2/2 전 항목 통과(513.8 ± 0.6 s, 접촉 0, 부표 최근접 4.50 m 이상)**, 영상 `media/demo_simulink.mp4`.
 남은 미검증은 제출 모델 `TP_auto_vrx.slx` 의 **ROS 2 블록 직접 연동**(Windows MATLAB + WSL 에서만 확인 가능)뿐이다. "바로 시작해" 로 할 일은 §4-5 를 볼 것.
 
 ## 1. 지금 상태 (무엇이 되어 있나)
@@ -17,12 +17,12 @@
 | 제출물 (요구조건 8-1) | 상태 | 위치 |
 |---|---|---|
 | ROS 2 자율운항 (7 구간 완주, 5 회 반복 5/5, 506.0 ± 0.6 s, 접촉 0, 표식 3 색 모두 정답) | ✅ | `ros2_ws/src/usv_mission`, `run_all.sh`, `stop.sh` |
-| 연속 완주 영상 (2 칸: 가제보 + 파이썬 GCS, 경과 시간 표시, rec6) | ✅ | `media/demo_haeyang.mp4` (원본 553 s), `media/demo_presentation_20x.mp4` (20 배속 27 s) |
-| 발표자료 10 장 (3 장에 20 배속 영상 내장, 발표자 노트, 채점표 자기평가 96/100 — 12-15 밤 Simulink 폐루프 완주를 반영해 C 9→13, D 12→14 로 올림. 사용자가 다시 정할 수 있음) | ✅ | `media/presentation.pptx` (생성기 `tools/slides/make_slides.js` + `embed_video.py`) |
+| 연속 완주 영상 (2 칸: 가제보 + 파이썬 GCS, 경과 시간 표시, rec6) | ✅ | `media/demo_haeyang.mp4` (원본 553 s — ROS 2 기준 구현) |
+| 발표자료 10 장 (발표 5 분 이내 · 10 장 이내 — 사용자 지시. 3 장에 Simulink 주행 20 배속 영상 내장, 발표자 노트 4 분 27 초, 마지막 장 채점표 자기평가 96/100: B 19(제한시간 초과) · C 13 · D 15 · E 9. 점수는 사용자가 다시 정할 수 있음) | ✅ | `media/presentation.pptx` (`tools/slides/`: `sl_results.py` → `prep_assets.py` → `make_slides.js` → `embed_video.py` → `write_script.py`) |
 | 발표 스크립트 | ✅ | `docs/presentation_script.md` |
 | README (ROS 2/Simulink 실행법, 파일별 기능), 보고서, 반복 집계표, AI 활용 기록 | ✅ | `README.md`, `docs/report.md`, `docs/repeat_table.md`, `docs/agent_log.md` |
 | Simulink/Stateflow 모델 `.slx` + 생성 `.m` + `setup.m` + 캡처 | ✅ 생성·컴파일 검증 | `matlab/` (`build_tp_auto.m`, `TP_auto_vrx.slx`, `img/`) |
-| **Simulink 가 가제보를 실제로 모는 실행·녹화, MATLAB GCS 화면** | ✅ 5/5 (TCP 중계 하네스) | `matlab/TP_auto_tcp.slx`, `scripts/sl_cycle.sh`, `media/demo_simulink.mp4`, `matlab/img/TP_gcs_run.png`, `docs/repeat_table.md` |
+| **Simulink 가 가제보를 실제로 모는 실행·녹화, MATLAB GCS 화면** | ✅ 2/2 (TCP 중계 하네스, 12-16 재검증) | `matlab/TP_auto_tcp.slx`, `scripts/sl_cycle.sh`, `media/demo_simulink.mp4`, `matlab/img/TP_gcs_run.png`, `docs/repeat_table.md` |
 | 제출 모델 `TP_auto_vrx.slx` 의 ROS 2 블록 직접 연동 | ❌ 미검증 (컴파일만) | Windows MATLAB + WSL 필요 |
 | 교수님(`wkyouncnu`) collaborator 초대 | ⏳ 수락 대기 | 사용자가 확인 |
 
@@ -67,13 +67,14 @@ Mac 의 MATLAB 과 OrbStack 컨테이너 사이 **DDS 가 안 통한다**. 시�
 ```bash
 bash scripts/sl_cycle.sh a1             # 헤드리스 1 회: 컨테이너 시뮬 → MATLAB -batch run_tp_tcp → 분석 (약 10 분)
 bash scripts/sl_cycle.sh a2 gui rec     # 가제보 GUI 녹화 + GCS 캡처. 끝난 뒤 컨테이너에서:
-docker exec usv bash -c 'cd ~ && python3 tools/make_simulink_video.py a2'   # → output/sl_a2_2pane.mp4 (Mac ffmpeg 는 x265 dylib 가 깨져 있어 컨테이너에서)
+docker exec usv bash -c 'cd ~ && python3 tools/make_demo_video.py a2 20'   # → output/sl_a2_demo.mp4 (20 배속; Mac ffmpeg 는 x265 dylib 가 깨져 있어 컨테이너에서)
+python3 tools/rms_check.py output/sl_a2_cmd.csv                              # 명령 대비 실제 RMS (D4~D7)
 python3 tools/sl_table.py output/sl_f?_status.csv                            # 집계표
 ```
 사용자가 화면으로 직접 보려면: 컨테이너에서 `bash ~/scripts/run_simulink_mode.sh a3 1200 gui` → noVNC(http://localhost:6080/vnc.html) 로 가제보, 열려 있는 MATLAB 창에서 `cd matlab; run_tp_tcp('a3')` → GCS 창이 Mac 화면에 뜬다. (`-batch` 로 돌리면 GCS 창은 화면에 안 보이고 캡처만 남는다.)
 
 ### 4-3. 결과
-5/5 전 항목 통과, 임무 시간 515.3 ± 1.0 s, 접촉 0. 표는 `docs/repeat_table.md` 끝. 영상은 f1(1 회차).
+12-16 최종: 2/2 전 항목 통과, 임무 시간 513.8 ± 0.6 s, 접촉 0, 부표 최근접 4.50~4.56 m. RMS: 헤딩 정상상태 1.59° (기준 ≤ 5°, 전 구간 15.6°) · 전진속도 0.143 m/s (≤ 0.2) · 옆걸음 횡속도 0.048 m/s (≤ 0.15) · 위치유지 WP1 0.60 m / WP2 0.60 m (≤ 1.0). 표는 `docs/repeat_table.md` 끝. 영상은 v2(1 회차). (12-15 의 5/5 는 부표 여유 3.0 m 대라 참고용으로만 남김. 고친 뒤 반복은 사용자 지시로 2 회에서 멈춤 — 시간이 나면 `bash scripts/sl_cycle.sh r2` 로 더 채울 것.)
 
 ### 4-4. 돌려 보고 고친 것 (다시 틀리지 말 것 — `docs/agent_log.md` 2-10~2-14)
 1. Control 전진 PI 게인: 파이썬 숫자는 추진기 한 쪽 기준 → Simulink 합력에는 2 배.
@@ -82,11 +83,14 @@ python3 tools/sl_table.py output/sl_f?_status.csv                            # �
 4. 탐색 부표를 떠날 때 직선이 부표 3.5 m 안이면 궤도를 더 돈다 (`guide_fcn.m`).
 5. `ros2 topic echo` 기록은 조용히 빌 수 있다 → 중계 노드가 직접 쓰고 `contact_pub ≥ 1` 로 접촉 토픽 연결을 증명.
 6. zsh 는 `for t in "a b"; do cmd $t` 에서 단어를 나누지 않는다. 반복은 `bash -c '…'` 안에서.
+7. 탐색 부표 궤도는 **접선으로 진입**한다(`guide_fcn.m`). 정면 진입은 접촉 0 이어도 여유가 6~14 cm 였다 — 접촉 수와 함께 최근접 거리를 잰다(`tools/slides/sl_results.py`).
+8. 녹화 중에는 컨테이너에서 무거운 작업(영상 합성)을 같이 돌리지 않는다(제어 스텝이 밀린다).
 
 ### 4-5. 남은 일 (우선순위 순)
-1. (선택, 30 분) MATLAB GCS 그래프에 **명령값 겹쳐 그리기**(D4~D6: ψ_cmd·u_cmd·v_cmd — Guidance 가 태그 `psi_d`·`u_d`·`v_d` 를 이미 낸다). `build_tp_auto.m` 의 GCS 상자 Mux 에 셋을 더하고 `TP_mode_label.m` 에서 TP_gcs 축에 점선을 그리면 된다. 그 뒤 `build_tp_auto; build_tp_tcp`, 녹화 1 회.
+1. (완료 12-16) MATLAB GCS 명령값 겹침 + RMS (`TP_mode_label.m`, `tools/rms_check.py`).
 2. Windows MATLAB + WSL 이 생기면 `AUTONOMY=0 bash run_all.sh` + `TP_auto_vrx.slx` Run 으로 ROS 2 블록 직접 연동 확인.
-3. 발표자료는 `node tools/slides/make_slides.js` → `embed_video.py` 로 다시 만든다(§2). 3 장 내장 영상은 파이썬 주행(rec6) 그대로다.
+3. 발표자료를 다시 만들 때: `python3 tools/slides/sl_results.py 20 33 v2 r1` → `python3 tools/slides/prep_assets.py matlab/img/TP_gcs_run.png <영상 한 장면.jpg>` → `node tools/slides/make_slides.js` → `python3 tools/slides/embed_video.py output/ppt-redesign/draft.pptx media/presentation.pptx` → `python3 tools/slides/write_script.py`.
+4. (선택) ROS 2 기준 구현(`mission_haeyang_node.py`)의 탐색 진입도 접선으로 — 지금은 부표 여유 3.13~3.18 m.
 
 ## 5. 좌표·판정 요약 (코드와 같은 숫자)
 - ENU(파이썬·가제보): x 동, y 북, yaw 반시계 +. NED(MATLAB): x_n 북, y_n 동, psi 시계 +, v 우현 +.
