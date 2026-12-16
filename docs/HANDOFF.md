@@ -18,8 +18,8 @@
 |---|---|---|
 | ROS 2 자율운항 (7 구간 완주, 5 회 반복 5/5, 506.0 ± 0.6 s, 접촉 0, 표식 3 색 모두 정답) | ✅ | `ros2_ws/src/usv_mission`, `run_all.sh`, `stop.sh` |
 | 연속 완주 영상 (2 칸: 가제보 + 파이썬 GCS, 경과 시간 표시, rec6) | ✅ | `media/demo_haeyang.mp4` (원본 553 s — ROS 2 기준 구현) |
-| 발표자료 10 장 (발표 5 분 이내 · 10 장 이내 — 사용자 지시. 순서는 요구조건 8-2 절: 영상(2 장, 20 배속 내장) → Simulink 구조 2 장 → Stateflow → 파이썬 인지 → 실시간 플롯·RMS → 실패·대책 → 수업자료 대비 구현 범위 → 채점표. 글꼴은 맑은 고딕(발표 PC 가 Windows — 다른 글꼴로 바꾸지 말 것), 본문은 개조식 문어체·글자 수 최소, 넘침 확인은 실제 PowerPoint 로 PDF 를 뽑아서 한다(생성기 미리보기 PNG 는 글꼴 폭이 달라 믿을 수 없음). 발표자 노트 4 분 30 초, 마지막 장 채점표 자기평가 93/100 (사용자 결정): A 40 · B 19(제한시간 초과 −1) · C 12 · D 14 · E 8(재현 미확인 · 반복 3 회). 값은 `tools/slides/sl_results.py` 의 score) | ✅ | `media/presentation.pptx` (`tools/slides/`: `sl_results.py` → `prep_assets.py` → `make_slides.js` → `embed_video.py` → `write_script.py`) |
-| 발표 스크립트 | ✅ | `docs/presentation_script.md` |
+| 발표자료 10 장 (발표 5 분 이내 · 10 장 이내 — 사용자 지시. 순서는 요구조건 8-2 절: 영상(2 장, 20 배속 내장) → Simulink 구조 2 장 → Stateflow → 파이썬 인지 → 실시간 플롯·RMS → 실패·대책 → 수업자료 대비 구현 범위 → 채점표. 글꼴은 맑은 고딕(발표 PC 가 Windows — 다른 글꼴로 바꾸지 말 것), 본문은 개조식 문어체·글자 수 최소, 넘침 확인은 실제 PowerPoint 로 PDF 를 뽑아서 한다(생성기 미리보기 PNG 는 글꼴 폭이 달라 믿을 수 없음). 발표자 노트 4 분 22 초, 마지막 장 채점표 자기평가 93/100 (사용자 결정): A 40 · B 19(제한시간 초과 −1) · C 12 · D 14 · E 8(재현 미확인 · 반복 3 회). 값은 `tools/slides/sl_results.py` 의 score) | ✅ | `media/presentation.pptx` — **2026-12-16 09:20 교체**: 사용자가 따로 디자인한 덱(어두운 바다 배경, AI 생성 콘셉트 이미지 — 표지에 표기)의 글꼴 Pretendard 를 맑은 고딕으로 바꾼 것(3,813 곳, 8 장 표 항목 이름 3 개만 15→14 pt). 실제 PowerPoint 렌더로 10 장 넘침 없음 확인, 내장 영상 = `media/demo_simulink_20x.mp4`. Windows PowerPoint 표시 · 영상 재생은 미확인. `tools/slides/` 생성기(`sl_results.py` → `prep_assets.py` → `make_slides.js` → `embed_video.py` → `write_script.py`)는 이전 판을 만들며 수치 출처(`results.json`)로 남긴다 — 그 출력으로 `media/presentation.pptx` 를 덮어쓰지 말 것 |
+| 발표 스크립트 | ✅ | `docs/presentation_script.md` (손으로 쓴 대본 4 분 22 초, 발표자 노트와 같은 문장) |
 | README (ROS 2/Simulink 실행법, 파일별 기능), 보고서, 반복 집계표, AI 활용 기록 | ✅ | `README.md`, `docs/report.md`, `docs/repeat_table.md`, `docs/agent_log.md` |
 | Simulink/Stateflow 모델 `.slx` + 생성 `.m` + `setup.m` + 캡처 | ✅ 생성·컴파일 검증 | `matlab/` (`build_tp_auto.m`, `TP_auto_vrx.slx`, `img/`) |
 | **Simulink 가 가제보를 실제로 모는 실행·녹화, MATLAB GCS 화면** | ✅ 3/3 (TCP 중계 하네스, 12-16 재검증) | `matlab/TP_auto_tcp.slx`, `scripts/sl_cycle.sh`, `media/demo_simulink.mp4`, `matlab/img/TP_gcs_run.png`, `docs/repeat_table.md` |
@@ -37,7 +37,7 @@
   - 2 칸 녹화: `docker exec usv bash /home/cnu/scripts/record_haeyang.sh <태그>` → `output/rec_<태그>.mp4`
   - Simulink 모드(판단·제어 노드 없이 측위·인지만 + 인지 요약 브리지 `/usv/percep/*`): `docker exec -d usv bash -c 'source …; export USV_REPO=$HOME/repo ROS_DOMAIN_ID=7; exec ros2 launch usv_mission haeyang_bringup.launch.py headless:=true autonomy:=false > ~/output/simulink_mode.log 2>&1'`
 - **MATLAB**: `/Applications/MATLAB_R2026b.app/bin/matlab -batch "…"` (Simulink·Stateflow·ROS Toolbox·Mapping·Control 설치됨). `cd matlab; setup` 이 경로·파라미터를 깐다. GNU Octave 11.3 도 있음(`octave`).
-- **발표자료 재생성**: `node tools/slides/make_slides.js` (약 5 분, Codex artifact-tool 런타임 사용) → `python3 tools/slides/embed_video.py output/ppt-redesign/draft.pptx media/presentation.pptx` → 검증 `docker exec usv bash -c 'cd ~/output && cp … ; python3 ~/pptx_scripts/office/validate.py presentation.pptx'`.
+- **발표자료(생성기 판) 재생성** — 최종 `media/presentation.pptx` 는 따로 디자인한 덱이라 여기서 만들지 않는다: `node tools/slides/make_slides.js` (약 5 분, Codex artifact-tool 런타임 사용) → `python3 tools/slides/embed_video.py output/ppt-redesign/draft.pptx output/ppt-redesign/presentation_generated.pptx` → 검증 `docker exec usv bash -c 'cd ~/output && cp … ; python3 ~/pptx_scripts/office/validate.py presentation.pptx'`.
 
 ### 2-1. 함정 (이미 겪은 것 — 반복하지 말 것)
 1. `docker exec usv bash -c '…'` 의 명령줄에 `ros2`, `_node`, `topic echo`, `timeout 25 python3` 같은 문자열이 있으면 `stop_sim.sh`/`pkill -f` 가 **자기 셸을 죽인다**(exit 137/143). 정지는 `docker exec usv bash /home/cnu/scripts/stop_sim.sh` 를 **단독**으로, 패턴은 `[t]opic echo` 식으로.
@@ -89,7 +89,7 @@ python3 tools/sl_table.py output/sl_f?_status.csv                            # �
 ### 4-5. 남은 일 (우선순위 순)
 1. (완료 12-16) MATLAB GCS 명령값 겹침 + RMS (`TP_mode_label.m`, `tools/rms_check.py`).
 2. Windows MATLAB + WSL 이 생기면 `AUTONOMY=0 bash run_all.sh` + `TP_auto_vrx.slx` Run 으로 ROS 2 블록 직접 연동 확인.
-3. 발표자료를 다시 만들 때: `python3 tools/slides/sl_results.py 20 33 v3 v2 r1` → `python3 tools/slides/prep_assets.py matlab/img/TP_gcs_run.png <영상 한 장면.jpg>` → `node tools/slides/make_slides.js` → `python3 tools/slides/embed_video.py output/ppt-redesign/draft.pptx media/presentation.pptx` → `python3 tools/slides/write_script.py`.
+3. 수치가 바뀌면 `sl_results.py` 로 `results.json` 을 갱신하고 최종 덱(`media/presentation.pptx`)의 숫자를 PowerPoint 에서 손으로 고친다. 생성기 판을 다시 만들 때: `python3 tools/slides/sl_results.py 20 33 v3 v2 r1` → `python3 tools/slides/prep_assets.py matlab/img/TP_gcs_run.png <영상 한 장면.jpg>` → `node tools/slides/make_slides.js` → `python3 tools/slides/embed_video.py output/ppt-redesign/draft.pptx output/ppt-redesign/presentation_generated.pptx` → `python3 tools/slides/write_script.py`.
 4. (선택) ROS 2 기준 구현(`mission_haeyang_node.py`)의 탐색 진입도 접선으로 — 지금은 부표 여유 3.13~3.18 m.
 
 ## 5. 좌표·판정 요약 (코드와 같은 숫자)

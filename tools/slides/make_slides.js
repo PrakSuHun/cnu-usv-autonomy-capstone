@@ -1,6 +1,7 @@
 // Editable 10-slide PPTX (talk within 5 minutes; slide order follows official/텀프로젝트_요구조건.md 8-2).
 // Before: python3 tools/slides/prep_assets.py  (crops captures, video poster). Run with Node and the Codex artifact-tool runtime.
-// python3 tools/slides/embed_video.py output/ppt-redesign/draft.pptx media/presentation.pptx
+// python3 tools/slides/embed_video.py output/ppt-redesign/draft.pptx output/ppt-redesign/presentation_generated.pptx
+// (media/presentation.pptx is the hand-designed final deck now — do not overwrite it with this generator's output.)
 const fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os');
 const {pathToFileURL}=require('node:url');
 const ROOT=path.resolve(__dirname,'../..'), BUILD=path.join(ROOT,'output/ppt-redesign');

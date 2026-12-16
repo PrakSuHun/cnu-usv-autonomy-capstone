@@ -16,7 +16,7 @@
 | ⑥ | 장애물회피 | 차단벽 4 열(남·북 교대) 사이를 **무접촉** 통과, 가상경계(동 −70~−30 · 북 −46~−8) 이탈 금지 | 2D LiDAR 히스토그램(VFH) |
 | ⑦ | 종료 | 종료 게이트(동 −70, 북 −34/−44) 통과 | GPS |
 
-> 📑 발표자료 `media/presentation.pptx` · 📹 녹화영상 `media/demo_simulink.mp4` (Simulink 가 모는 연속 완주, 끊김 없는 원본 — 왼쪽 가제보 · 오른쪽 MATLAB GCS), `media/demo_simulink_20x.mp4` (20 배속), `media/demo_haeyang.mp4` (ROS 2 단독 기준 구현) · 🗺 궤적 `media/trajectory_simulink.png` (Simulink 주행) · `media/trajectory_haeyang.png` (ROS 2 기준 구현)
+> 📑 발표자료 `media/presentation.pptx` (10 장, 맑은 고딕, 2 장에 20 배속 영상 내장. 배경의 배 · 바다 · 부표 그림은 AI 생성 콘셉트 이미지이고 실험 화면 · 수치는 주행 기록 그대로) · 📹 녹화영상 `media/demo_simulink.mp4` (Simulink 가 모는 연속 완주, 끊김 없는 원본 — 왼쪽 가제보 · 오른쪽 MATLAB GCS), `media/demo_simulink_20x.mp4` (20 배속), `media/demo_haeyang.mp4` (ROS 2 단독 기준 구현) · 🗺 궤적 `media/trajectory_simulink.png` (Simulink 주행) · `media/trajectory_haeyang.png` (ROS 2 기준 구현)
 > 📊 반복 집계 `docs/repeat_table.md` · 📄 보고서 `docs/report.md` · 🎤 발표 스크립트 `docs/presentation_script.md` · 📝 AI 에이전트 활용 기록 `docs/agent_log.md`
 
 > ⚠️ **정직한 고지 — 인지 입력에 가상 센서를 사용했습니다.**
@@ -197,7 +197,7 @@ cd matlab; run_tp_tcp('a3')       % MATLAB 창에서 실행 — GCS 창(위성�
 | `tools/plot_haeyang.py` | 위성지도 위 상태별 궤적, 속력·선수각·여유 시계열 |
 | `tools/gcs_panel.py` | GCS(파이썬판): 위성지도 항적·선수방향·모드 + ψ/u/v/추력 실시간 플롯 (영상 오른쪽 칸) |
 | `tools/make_basemap.py` | Esri World Imagery 타일 → ENU 바탕지도 `basemap_haeyang.png` |
-| `tools/slides/` | 발표자료 생성: `sl_results.py`(주행 기록 → 수치 `results.json`) · `prep_assets.py`(캡처 자르기) · `make_slides.js`(pptx) · `embed_video.py`(영상 삽입) · `write_script.py`(발표 스크립트) |
+| `tools/slides/` | 발표자료 수치 추출과 이전 판 생성기(최종 `media/presentation.pptx` 는 따로 디자인한 덱이며, 수치는 여기 `results.json` 과 같다): `sl_results.py`(주행 기록 → 수치 `results.json`) · `prep_assets.py`(캡처 자르기) · `make_slides.js`(pptx) · `embed_video.py`(영상 삽입) · `write_script.py`(생성기 판 스크립트 → `output/`) |
 | `docker/` | Ubuntu 22.04 + ROS 2 Humble + Gazebo Garden + VRX 이미지, noVNC 데스크톱 |
 | `official/` | 교수님 레포 동봉분: 요구조건·녹화 지침·월드(`TP_haeyang`)·배(`TP_vrx_lite`)·MATLAB 수동조종/GCS(`TP_manual`) |
 | `docs/agent_log.md` | AI 에이전트 프롬프트 기록, 초안→최종 수정 사유, 자주 틀린 지점 |
