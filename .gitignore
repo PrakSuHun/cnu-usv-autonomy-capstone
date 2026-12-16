@@ -24,3 +24,8 @@ matlab/slprj/
 _local/
 CLAUDE.md
 docs/HANDOFF.md
+
+# MATLAB 캐시
+matlab/slprj/
+*.slxc
+*.asv
