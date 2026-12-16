@@ -29,3 +29,7 @@ docs/HANDOFF.md
 matlab/slprj/
 *.slxc
 *.asv
+
+# 발표자료 디자인 원본(제출 불필요)
+media/USV_A.pptx
+media/design/
