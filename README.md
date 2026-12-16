@@ -17,7 +17,7 @@
 | ⑦ | 종료 | 종료 게이트(동 −70, 북 −34/−44) 통과 | GPS |
 
 > 📑 발표자료 `media/presentation.pptx` (10 장, 맑은 고딕, 2 장에 20 배속 영상 내장. 배경의 배 · 바다 · 부표 그림은 AI 생성 콘셉트 이미지이고 실험 화면 · 수치는 주행 기록 그대로) · 📹 녹화영상 `media/demo_simulink.mp4` (Simulink 가 모는 연속 완주, 끊김 없는 원본 — 왼쪽 가제보 · 오른쪽 MATLAB GCS), `media/demo_simulink_20x.mp4` (20 배속), `media/demo_haeyang.mp4` (ROS 2 단독 기준 구현) · 🗺 궤적 `media/trajectory_simulink.png` (Simulink 주행) · `media/trajectory_haeyang.png` (ROS 2 기준 구현)
-> 📊 반복 집계 `docs/repeat_table.md` · 📄 보고서 `docs/report.md` · 🎤 발표 스크립트 `docs/presentation_script.md` · 📝 AI 에이전트 활용 기록 `docs/agent_log.md`
+> 📊 반복 집계 `docs/repeat_table.md` · 📄 보고서 `docs/report.md` · 📝 AI 에이전트 활용 기록 `docs/agent_log.md`
 
 > ⚠️ **정직한 고지 — 인지 입력에 가상 센서를 사용했습니다.**
 > 개발 PC(Mac, GPU 없음)의 Docker 소프트웨어 렌더링(llvmpipe)에서는 Gazebo GPU LiDAR/카메라가 동작하지 않아(ogre2: 출력 없음, ogre: ~1 Hz 에 시뮬레이션 정지),
@@ -203,7 +203,7 @@ cd matlab; run_tp_tcp('a3')       % MATLAB 창에서 실행 — GCS 창(위성�
 | `docs/agent_log.md` | AI 에이전트 프롬프트 기록, 초안→최종 수정 사유, 자주 틀린 지점 |
 | `matlab/` | Simulink · Stateflow 모델과 생성 스크립트, GCS 덧그림, TCP 하네스 — 파일별 설명은 `matlab/README.md` |
 | `media/` | 발표자료(`presentation.pptx`) · 시연 영상 · 궤적 그림 |
-| `docs/` | 보고서(`report.md`) · 반복 집계표(`repeat_table.md`) · 발표 스크립트 · AI 활용 기록 · 인수인계서(`HANDOFF.md`) |
+| `docs/` | 보고서(`report.md`) · 반복 집계표(`repeat_table.md`) · AI 활용 기록(`agent_log.md`) |
 
 ---
 

@@ -19,3 +19,8 @@ output/*
 # Simulink 캐시 (모델을 열면 다시 만들어진다)
 matlab/slprj/
 *.slxc
+
+# 발표 대본·인수인계 등 내부 메모 (교수님 제출 레포에 올리지 않음)
+_local/
+CLAUDE.md
+docs/HANDOFF.md
